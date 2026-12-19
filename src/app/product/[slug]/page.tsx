@@ -8,6 +8,8 @@ import { ProductVisual, Breadcrumbs, SampleNotice, Stars, EmptyState } from "@/c
 import { SaveButtons, ProductCard } from "@/components/ProductCard";
 import { ButtonLink } from "@/components/common";
 import { ChevronRight } from "@/components/icons";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, productSchema } from "@/lib/schema";
 
 interface Params {
   params: Promise<{ slug: string }>;
@@ -22,7 +24,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const p = getProductBySlug(slug);
   if (!p) return {};
   const brand = getBrandName(p.brandId);
-  const title = `${p.name} — Specs, Price & Alternatives`;
+  const title = `${p.name} Specs, Features & Alternatives | ${brand}`;
   const description = `${p.name} by ${brand}: specifications, key features, pros and cons, reference price from ${formatINR(p.startingPriceINR)} and similar products on GizMatch.`;
   return {
     title,
@@ -70,6 +72,14 @@ export default async function ProductPage({ params }: Params) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10">
+      <JsonLd data={productSchema(product)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: getCategory(product.categoryId)?.name ?? "Products", path: getCategory(product.categoryId)?.path ?? "/" },
+          { name: product.name, path: `/product/${product.slug}` },
+        ])}
+      />
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },

@@ -6,6 +6,8 @@ import { ProductBrowser } from "@/components/ProductBrowser";
 import { Breadcrumbs, ButtonLink, SampleNotice } from "@/components/common";
 import { CategoryIcon } from "@/components/icons";
 import type { CategoryId } from "@/types";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, categorySchema, CATEGORY_SEARCH_TERMS } from "@/lib/schema";
 
 interface Params {
   params: Promise<{ category: string }>;
@@ -20,10 +22,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const c = getCategory(category);
   if (!c) return {};
   return {
-    title: c.name,
-    description: `${c.description} Compare specifications, filter by budget and brand, and get personalised matches on GizMatch.`,
+    title: `Compare ${c.name} in India: Specs, Prices & Best Matches`,
+    description: `Compare ${CATEGORY_SEARCH_TERMS[c.id] ?? c.name} in India side by side. Filter by budget, brand and specs, and get personalised matches on GizMatch.`,
     alternates: { canonical: c.path },
-    openGraph: { title: `${c.name} | GizMatch`, description: c.description },
+    openGraph: { title: `Compare ${c.name} in India | GizMatch`, description: c.description },
   };
 }
 
@@ -37,6 +39,8 @@ export default async function CategoryPage({ params }: Params) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10">
+      <JsonLd data={categorySchema(c, products)} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: c.name, path: c.path }])} />
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: c.name }]} />
 
       <div className="mt-4 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">

@@ -1,9 +1,19 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { BRANDS, CATEGORIES, PRODUCTS, getProductsByCategory } from "@/lib/data";
 import { SearchBox } from "@/components/SearchBox";
 import { CategoryIcon, ScaleIcon, ChevronRight } from "@/components/icons";
 import { ProductCard } from "@/components/ProductCard";
 import { SampleNotice } from "@/components/common";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "GizMatch: Compare Mobile Phones, Laptops & Electronics in India | Find Your Perfect Match",
+  },
+  description:
+    "GizMatch (Giz Match) helps you compare mobile phones, laptops, tablets, smartwatches, headphones, gaming consoles and accessories in India. Filter by budget and specs, and get a personalised match.",
+  alternates: { canonical: "/" },
+};
 
 function Section({ id, title, action, children }: { id: string; title: string; action?: { href: string; label: string }; children: React.ReactNode }) {
   return (
