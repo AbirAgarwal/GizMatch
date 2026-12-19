@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# testing
+coverage/
+
+# secrets
+.env
+.env*.local
+.vercel
+
+# local-only reference material (not part of the product)
+public/branding/reference/
+GizMatch_Exact_Concept_Assets/
+GizMatch_Brand_Assets.zip
+
+# misc
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+npm-debug.log*
+.idea/
+.vscode/
