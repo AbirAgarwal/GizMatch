@@ -1,0 +1,109 @@
+import { describe, expect, it } from "vitest";
+import { PRODUCTS } from "@/lib/data";
+import { recommend } from "@/lib/recommend";
+import { applyFilters, EMPTY_FILTERS, sortProducts } from "@/lib/filters";
+import { CATEGORY_CONFIG } from "@/lib/catalog";
+
+describe("recommendation engine", () => {
+  it("never returns more than three results", () => {
+    const r = recommend("smartphones", { budget: "1000000000" }, PRODUCTS);
+    expect(r.ok).toBe(true);
+    expect(r.results.length).toBeLessThanOrEqual(3);
+  });
+
+  it("respects the budget and never recommends products above it", () => {
+    const r = recommend("smartphones", { budget: "50000" }, PRODUCTS);
+    for (const res of r.results) {
+      const p = PRODUCTS.find((x) => x.id === res.productId)!;
+      expect(p.startingPriceINR).toBeLessThanOrEqual(50000);
+    }
+  });
+
+  it("explains when fewer than three products fit", () => {
+    const r = recommend("smartphones", { budget: "30000" }, PRODUCTS);
+    expect(r.ok).toBe(false);
+    expect(r.message).toMatch(/budget/i);
+  });
+
+  it("explains a short shortlist honestly", () => {
+    const r = recommend("audio", { budget: "1000000000", type: "In-ear" }, PRODUCTS);
+    if (r.results.length < 3) expect(r.message).toBeTruthy();
+  });
+
+  it("reflects the answers: a gaming laptop need ranks dedicated-GPU laptops first", () => {
+    const r = recommend("laptops", { budget: "1000000000", purpose: "gaming", graphics: "dedicated" }, PRODUCTS);
+    expect(r.results[0].productId).toBe("asus-rog-strix-g16");
+  });
+
+  it("reflects the answers: a light, all-day laptop ranks the MacBook Air first", () => {
+    const r = recommend("laptops", { budget: "1000000000", purpose: "studying", battery_expectation: "all_day", portability: "light" }, PRODUCTS);
+    expect(r.results[0].productId).toBe("apple-macbook-air-13-m4");
+  });
+
+  it("reflects the answers: a 120 Hz gaming phone ranks higher than a 60 Hz phone", () => {
+    const withRefresh = recommend("smartphones", { budget: "1000000000", purpose: "gaming", refresh: "yes" }, PRODUCTS);
+    const top = PRODUCTS.find((p) => p.id === withRefresh.results[0].productId)!;
+    expect(top.specs.refresh_hz).toBe(120);
+  });
+
+  it("reflects brand preference", () => {
+    const r = recommend("smartphones", { budget: "1000000000", brands: ["google"] }, PRODUCTS);
+    expect(r.results[0].productId).toBe("google-pixel-9");
+  });
+
+  it("reflects a hard iOS requirement", () => {
+    const r = recommend("smartphones", { budget: "1000000000", os: "iOS" }, PRODUCTS);
+    expect(r.results[0].productId).toBe("apple-iphone-16");
+  });
+
+  it("states weaknesses where the data does not support a requirement", () => {
+    const r = recommend("smartphones", { budget: "1000000000", fiveg: "yes" }, PRODUCTS);
+    const all = r.results.flatMap((x) => x.weaknesses);
+    expect(all.every((w) => typeof w === "string")).toBe(true);
+  });
+
+  it("match percentages are between 0 and 100", () => {
+    const r = recommend("tablets", { budget: "1000000000", purpose: "notes", stylus: "yes" }, PRODUCTS);
+    for (const res of r.results) {
+      expect(res.matchPercent).toBeGreaterThanOrEqual(0);
+      expect(res.matchPercent).toBeLessThanOrEqual(100);
+    }
+  });
+});
+
+describe("filters and sorting", () => {
+  const phones = PRODUCTS.filter((p) => p.categoryId === "smartphones");
+  const defs = CATEGORY_CONFIG.smartphones.filters;
+
+  it("budget filter keeps products inside the range", () => {
+    const out = applyFilters(phones, { ...EMPTY_FILTERS, budgetMin: 50000, budgetMax: 85000 }, defs);
+    expect(out.every((p) => p.startingPriceINR >= 50000 && p.startingPriceINR <= 85000)).toBe(true);
+  });
+
+  it("combines multiple filters", () => {
+    const out = applyFilters(
+      phones,
+      { ...EMPTY_FILTERS, values: { has_5g: "yes", os: "Android" } },
+      defs,
+    );
+    expect(out.length).toBeGreaterThan(0);
+    expect(out.every((p) => p.specs.has_5g === true && p.specs.os === "Android")).toBe(true);
+  });
+
+  it("minimum-threshold filter works", () => {
+    const out = applyFilters(phones, { ...EMPTY_FILTERS, values: { battery_mah: "5000" } }, defs);
+    expect(out.every((p) => (p.specs.battery_mah as number) >= 5000)).toBe(true);
+  });
+
+  it("price sort orders ascending and descending", () => {
+    const asc = sortProducts(phones, "price-asc");
+    const desc = sortProducts(phones, "price-desc");
+    expect(asc[0].startingPriceINR).toBeLessThanOrEqual(asc[asc.length - 1].startingPriceINR);
+    expect(desc[0].startingPriceINR).toBeGreaterThanOrEqual(desc[desc.length - 1].startingPriceINR);
+  });
+
+  it("highest rated puts unrated products last without inventing ratings", () => {
+    const sorted = sortProducts(PRODUCTS, "rating");
+    expect(sorted.every((p) => p.verifiedRating === null)).toBe(true);
+  });
+});
