@@ -1,0 +1,204 @@
+[
+  {
+    "id": "apple-watch-series-10",
+    "slug": "apple-watch-series-10",
+    "name": "Apple Watch Series 10 (46 mm GPS)",
+    "brandId": "apple",
+    "categoryId": "smartwatches",
+    "model": "Watch Series 10 46mm",
+    "keywords": [
+      "apple watch",
+      "series 10",
+      "apple watch series 10",
+      "watch 10",
+      "iphone watch"
+    ],
+    "overview": "Apple's thinnest watch with a larger always-on display, GPS, ECG and sleep apnea notifications. Designed to pair with an iPhone.",
+    "keyFeatures": [
+      "Always-on Retina display",
+      "ECG and sleep apnea notifications",
+      "GPS",
+      "Water resistant to 50 m",
+      "Sleep score"
+    ],
+    "pros": [
+      "Best-in-class iPhone integration",
+      "Accurate health features",
+      "Thin and comfortable"
+    ],
+    "cons": [
+      "Only works with iPhone",
+      "Battery lasts about a day",
+      "Limited battery for long trips"
+    ],
+    "startingPriceINR": 46900,
+    "variants": [
+      {
+        "label": "46 mm GPS",
+        "priceINR": 46900
+      }
+    ],
+    "launchedOn": "2024-09-20",
+    "popularityRank": 1,
+    "verifiedRating": null,
+    "status": "current",
+    "specs": {
+      "display_in": 1.97,
+      "display_type": "OLED (always-on)",
+      "battery_life_hours": 18,
+      "gps": true,
+      "ecg": true,
+      "spo2": true,
+      "health_tracking": "Heart rate, ECG, SpO2, sleep, cycle tracking",
+      "compatibility": "iPhone",
+      "water_resistance_atm": 5,
+      "always_on_display": true,
+      "os": "watchOS"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "Apple official website, India (compiled, not yet checked against the product page)",
+      "url": "https://www.apple.com/in/"
+    },
+    "dataCompiledOn": "2026-12-20"
+  },
+  {
+    "id": "samsung-galaxy-watch-7",
+    "slug": "samsung-galaxy-watch-7",
+    "name": "Samsung Galaxy Watch7 (44 mm)",
+    "brandId": "samsung",
+    "categoryId": "smartwatches",
+    "model": "Galaxy Watch7 44mm",
+    "keywords": [
+      "galaxy watch 7",
+      "galaxy watch7",
+      "samsung watch",
+      "watch7",
+      "wear os watch"
+    ],
+    "overview": "A Wear OS watch with an always-on AMOLED display, GPS, sleep and body composition insights. Designed for Android phones.",
+    "keyFeatures": [
+      "Wear OS with Samsung One UI Watch",
+      "GPS",
+      "Sleep and heart tracking",
+      "Always-on AMOLED",
+      "Water resistant to 50 m"
+    ],
+    "pros": [
+      "Good Android integration",
+      "Accurate sleep tracking",
+      "Quick charging"
+    ],
+    "cons": [
+      "Requires Android phone",
+      "Battery life shorter than dedicated fitness watches",
+      "Health features vary by region"
+    ],
+    "startingPriceINR": 32999,
+    "variants": [
+      {
+        "label": "44 mm Bluetooth",
+        "priceINR": 32999
+      }
+    ],
+    "launchedOn": "2024-07-10",
+    "popularityRank": 2,
+    "verifiedRating": null,
+    "status": "current",
+    "specs": {
+      "display_in": 1.5,
+      "display_type": "AMOLED (always-on)",
+      "battery_life_hours": 40,
+      "gps": true,
+      "ecg": true,
+      "spo2": true,
+      "health_tracking": "Heart rate, ECG, SpO2, sleep, body composition",
+      "compatibility": "Android",
+      "water_resistance_atm": 5,
+      "always_on_display": true,
+      "os": "Wear OS"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma"
+    ],
+    "source": {
+      "name": "Samsung official website, India (compiled, not yet checked against the product page)",
+      "url": "https://www.samsung.com/in/"
+    },
+    "dataCompiledOn": "2026-12-20"
+  },
+  {
+    "id": "garmin-venu-3",
+    "slug": "garmin-venu-3",
+    "name": "Garmin Venu 3",
+    "brandId": "garmin",
+    "categoryId": "smartwatches",
+    "model": "Venu 3",
+    "keywords": [
+      "garmin venu 3",
+      "venu 3",
+      "garmin watch",
+      "fitness watch",
+      "garmin",
+      "running watch"
+    ],
+    "overview": "A fitness-focused smartwatch with a 1.4-inch AMOLED display, multi-day battery life and detailed training metrics. Works with both iPhone and Android.",
+    "keyFeatures": [
+      "Multi-day battery life",
+      "Built-in GPS",
+      "Training and recovery metrics",
+      "AMOLED display",
+      "Works with iPhone and Android"
+    ],
+    "pros": [
+      "Long battery life",
+      "Detailed training features",
+      "Compatible with iOS and Android"
+    ],
+    "cons": [
+      "Fewer smart app options than Apple or Wear OS",
+      "Display is smaller than Apple's",
+      "Premium price"
+    ],
+    "startingPriceINR": 44990,
+    "variants": [
+      {
+        "label": "45 mm",
+        "priceINR": 44990
+      }
+    ],
+    "launchedOn": "2023-09-01",
+    "popularityRank": 4,
+    "verifiedRating": null,
+    "status": "current",
+    "specs": {
+      "display_in": 1.4,
+      "display_type": "AMOLED",
+      "battery_life_hours": 336,
+      "gps": true,
+      "ecg": null,
+      "spo2": true,
+      "health_tracking": "Heart rate, SpO2, sleep, training readiness",
+      "compatibility": "Both",
+      "water_resistance_atm": 5,
+      "always_on_display": true,
+      "os": "Garmin OS"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "Garmin official website, India (compiled, not yet checked against the product page)",
+      "url": "https://www.garmin.co.in/"
+    },
+    "dataCompiledOn": "2026-12-20"
+  }
+]

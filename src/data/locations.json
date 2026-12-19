@@ -1,0 +1,15 @@
+[
+  { "id": "chennai", "name": "Chennai", "state": "Tamil Nadu", "isMetro": true },
+  { "id": "delhi", "name": "Delhi NCR", "state": "Delhi", "isMetro": true },
+  { "id": "mumbai", "name": "Mumbai", "state": "Maharashtra", "isMetro": true },
+  { "id": "bengaluru", "name": "Bengaluru", "state": "Karnataka", "isMetro": true },
+  { "id": "hyderabad", "name": "Hyderabad", "state": "Telangana", "isMetro": true },
+  { "id": "kolkata", "name": "Kolkata", "state": "West Bengal", "isMetro": true },
+  { "id": "pune", "name": "Pune", "state": "Maharashtra", "isMetro": true },
+  { "id": "ahmedabad", "name": "Ahmedabad", "state": "Gujarat", "isMetro": true },
+  { "id": "jaipur", "name": "Jaipur", "state": "Rajasthan", "isMetro": false },
+  { "id": "lucknow", "name": "Lucknow", "state": "Uttar Pradesh", "isMetro": false },
+  { "id": "kochi", "name": "Kochi", "state": "Kerala", "isMetro": false },
+  { "id": "chandigarh", "name": "Chandigarh", "state": "Chandigarh", "isMetro": false },
+  { "id": "other", "name": "Other city / PIN code", "state": "India", "isMetro": false }
+]

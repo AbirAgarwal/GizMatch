@@ -1,0 +1,65 @@
+[
+  {
+    "id": "smartphones",
+    "name": "Smartphones",
+    "shortName": "Phones",
+    "path": "/smartphones",
+    "description": "Flagship and mid-range phones from Apple, Samsung, Google and more.",
+    "icon": "phone",
+    "accent": "#2563EB"
+  },
+  {
+    "id": "laptops",
+    "name": "Laptops",
+    "shortName": "Laptops",
+    "path": "/laptops",
+    "description": "Everyday, creator and gaming laptops for students, professionals and gamers.",
+    "icon": "laptop",
+    "accent": "#8B5CF6"
+  },
+  {
+    "id": "tablets",
+    "name": "Tablets",
+    "shortName": "Tablets",
+    "path": "/tablets",
+    "description": "iPads and Android tablets for reading, notes, media and light work.",
+    "icon": "tablet",
+    "accent": "#10B981"
+  },
+  {
+    "id": "smartwatches",
+    "name": "Smartwatches",
+    "shortName": "Watches",
+    "path": "/smartwatches",
+    "description": "Health, fitness and smart notification watches for every phone.",
+    "icon": "watch",
+    "accent": "#2563EB"
+  },
+  {
+    "id": "audio",
+    "name": "Earbuds & Headphones",
+    "shortName": "Audio",
+    "path": "/audio",
+    "description": "Earbuds, headphones and speakers for commuting, calls and focus.",
+    "icon": "headphones",
+    "accent": "#8B5CF6"
+  },
+  {
+    "id": "gaming",
+    "name": "Gaming Consoles",
+    "shortName": "Gaming",
+    "path": "/gaming",
+    "description": "Home and handheld consoles, compared on storage, output and price.",
+    "icon": "gamepad",
+    "accent": "#10B981"
+  },
+  {
+    "id": "accessories",
+    "name": "Computer Accessories",
+    "shortName": "Accessories",
+    "path": "/accessories",
+    "description": "Mice, keyboards, SSDs and other accessories for work and play.",
+    "icon": "mouse",
+    "accent": "#2563EB"
+  }
+]

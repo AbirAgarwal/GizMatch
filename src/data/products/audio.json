@@ -1,0 +1,205 @@
+[
+  {
+    "id": "sony-wh-1000xm5",
+    "slug": "sony-wh-1000xm5",
+    "name": "Sony WH-1000XM5 Wireless Headphones",
+    "brandId": "sony",
+    "categoryId": "audio",
+    "model": "WH-1000XM5",
+    "keywords": [
+      "sony headphones",
+      "wh-1000xm5",
+      "xm5",
+      "noise cancelling headphones",
+      "sony wireless headphones",
+      "over ear"
+    ],
+    "overview": "Over-ear wireless headphones with strong active noise cancelling, LDAC high-resolution audio and around 30 hours of battery life. A strong choice for travel, work and long listening sessions.",
+    "keyFeatures": [
+      "Active noise cancelling",
+      "LDAC codec support",
+      "Around 30 hours battery",
+      "Multipoint connection",
+      "USB-C charging"
+    ],
+    "pros": [
+      "Excellent noise cancelling",
+      "Long battery life",
+      "Comfortable for long sessions"
+    ],
+    "cons": [
+      "Foldable design is less compact than some rivals",
+      "No IP water rating",
+      "Touch controls can be sensitive"
+    ],
+    "startingPriceINR": 26990,
+    "variants": [
+      {
+        "label": "Black / Silver",
+        "priceINR": 26990
+      }
+    ],
+    "launchedOn": "2022-05-12",
+    "popularityRank": 1,
+    "verifiedRating": null,
+    "status": "current",
+    "specs": {
+      "type": "Over-ear",
+      "anc": true,
+      "battery_hours": 30,
+      "ldac": true,
+      "multipoint": true,
+      "weight_g": 250,
+      "bluetooth": "5.2",
+      "water_resistance": null,
+      "usb_c": true,
+      "spatial_audio": true
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "Sony official website, India (compiled, not yet checked against the product page)",
+      "url": "https://www.sony.co.in/"
+    },
+    "dataCompiledOn": "2026-12-20"
+  },
+  {
+    "id": "apple-airpods-pro-2-usb-c",
+    "slug": "apple-airpods-pro-2-usb-c",
+    "name": "Apple AirPods Pro (2nd generation, USB-C)",
+    "brandId": "apple",
+    "categoryId": "audio",
+    "model": "AirPods Pro 2 USB-C",
+    "keywords": [
+      "airpods pro",
+      "airpods pro 2",
+      "airpods",
+      "apple earbuds",
+      "usb-c airpods",
+      "noise cancelling earbuds"
+    ],
+    "overview": "In-ear wireless earbuds with adaptive noise cancelling and transparency, built for seamless pairing with Apple devices.",
+    "keyFeatures": [
+      "Active noise cancelling",
+      "Adaptive transparency",
+      "Spatial audio",
+      "IP54 dust and sweat resistance",
+      "USB-C charging case"
+    ],
+    "pros": [
+      "Seamless Apple device pairing",
+      "Strong noise cancelling for in-ear",
+      "Comfortable fit for many ears"
+    ],
+    "cons": [
+      "Shorter battery per charge",
+      "Best experience with Apple devices",
+      "Premium price for earbuds"
+    ],
+    "startingPriceINR": 24900,
+    "variants": [
+      {
+        "label": "USB-C",
+        "priceINR": 24900
+      }
+    ],
+    "launchedOn": "2023-09-22",
+    "popularityRank": 2,
+    "verifiedRating": null,
+    "status": "current",
+    "specs": {
+      "type": "In-ear",
+      "anc": true,
+      "battery_hours": 6,
+      "ldac": false,
+      "multipoint": true,
+      "weight_g": 5.3,
+      "bluetooth": "5.3",
+      "water_resistance": "IP54",
+      "usb_c": true,
+      "spatial_audio": true
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "Apple official website, India (compiled, not yet checked against the product page)",
+      "url": "https://www.apple.com/in/"
+    },
+    "dataCompiledOn": "2026-12-20"
+  },
+  {
+    "id": "sony-wf-1000xm5",
+    "slug": "sony-wf-1000xm5",
+    "name": "Sony WF-1000XM5 True Wireless Earbuds",
+    "brandId": "sony",
+    "categoryId": "audio",
+    "model": "WF-1000XM5",
+    "keywords": [
+      "sony earbuds",
+      "wf-1000xm5",
+      "xm5 earbuds",
+      "true wireless",
+      "sony buds",
+      "noise cancelling earbuds"
+    ],
+    "overview": "Compact true wireless earbuds with industry-leading noise cancelling in a small package, IPX4 splash protection and LDAC support.",
+    "keyFeatures": [
+      "Active noise cancelling",
+      "LDAC support",
+      "IPX4 water resistance",
+      "Multipoint connection",
+      "Compact case"
+    ],
+    "pros": [
+      "Very small and light",
+      "Strong noise cancelling",
+      "LDAC and multipoint support"
+    ],
+    "cons": [
+      "Battery shorter than some rivals",
+      "Case is larger than some compact rivals",
+      "Premium price"
+    ],
+    "startingPriceINR": 24990,
+    "variants": [
+      {
+        "label": "Black / Silver",
+        "priceINR": 24990
+      }
+    ],
+    "launchedOn": "2023-06-01",
+    "popularityRank": 3,
+    "verifiedRating": null,
+    "status": "current",
+    "specs": {
+      "type": "In-ear",
+      "anc": true,
+      "battery_hours": 8,
+      "ldac": true,
+      "multipoint": true,
+      "weight_g": 5.9,
+      "bluetooth": "5.3",
+      "water_resistance": "IPX4",
+      "usb_c": true,
+      "spatial_audio": true
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma"
+    ],
+    "source": {
+      "name": "Sony official website, India (compiled, not yet checked against the product page)",
+      "url": "https://www.sony.co.in/"
+    },
+    "dataCompiledOn": "2026-12-20"
+  }
+]

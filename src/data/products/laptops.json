@@ -1,0 +1,296 @@
+[
+  {
+    "id": "apple-macbook-air-13-m4",
+    "slug": "apple-macbook-air-13-m4",
+    "name": "Apple MacBook Air 13-inch (M4)",
+    "brandId": "apple",
+    "categoryId": "laptops",
+    "model": "MacBook Air 13 M4",
+    "keywords": [
+      "macbook air",
+      "macbook air m4",
+      "macbook",
+      "apple laptop",
+      "m4",
+      "13 inch macbook"
+    ],
+    "overview": "A thin, fanless ultraportable with Apple's M4 chip, a 13.6-inch Liquid Retina display and up to 18 hours of claimed video playback. Excellent for students, writers and developers who value battery life and portability.",
+    "keyFeatures": [
+      "Apple M4 chip (10-core CPU)",
+      "Fanless, silent design",
+      "13.6-inch Liquid Retina display",
+      "Up to 18 hours claimed battery life",
+      "1.24 kg"
+    ],
+    "pros": [
+      "Outstanding battery life",
+      "Silent operation",
+      "Very light for its class"
+    ],
+    "cons": [
+      "Base storage 256 GB",
+      "Single external display on base model",
+      "Not suited to heavy gaming"
+    ],
+    "startingPriceINR": 99900,
+    "variants": [
+      {
+        "label": "16 GB / 256 GB",
+        "priceINR": 99900
+      },
+      {
+        "label": "16 GB / 512 GB",
+        "priceINR": 119900
+      }
+    ],
+    "launchedOn": "2025-03-05",
+    "popularityRank": 1,
+    "verifiedRating": null,
+    "status": "current",
+    "specs": {
+      "processor": "Apple M4 (10-core CPU)",
+      "processor_brand": "Apple",
+      "ram_gb": 16,
+      "storage_gb": 256,
+      "graphics": "Apple M4 (10-core GPU)",
+      "dedicated_gpu": false,
+      "display_in": 13.6,
+      "display_type": "IPS LCD (Liquid Retina)",
+      "refresh_hz": 60,
+      "battery_wh": 53.8,
+      "weight_kg": 1.24,
+      "os": "macOS",
+      "laptop_type": "Ultraportable",
+      "touchscreen": false,
+      "backlit_keyboard": true
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "Apple official website, India (compiled, not yet checked against the product page)",
+      "url": "https://www.apple.com/in/"
+    },
+    "dataCompiledOn": "2026-12-20"
+  },
+  {
+    "id": "hp-pavilion-15",
+    "slug": "hp-pavilion-15",
+    "name": "HP Pavilion 15 (Intel Core Ultra 5)",
+    "brandId": "hp",
+    "categoryId": "laptops",
+    "model": "Pavilion 15",
+    "keywords": [
+      "hp pavilion",
+      "hp pavilion 15",
+      "pavilion 15",
+      "hp laptop",
+      "core ultra 5",
+      "student laptop"
+    ],
+    "overview": "A mainstream 15.6-inch Windows laptop built for everyday study, office work and browsing, with an Intel Core Ultra 5 processor and 16 GB of memory.",
+    "keyFeatures": [
+      "Intel Core Ultra 5 processor",
+      "16 GB RAM",
+      "512 GB SSD",
+      "15.6-inch full HD display",
+      "Windows 11"
+    ],
+    "pros": [
+      "Good value for everyday work",
+      "Roomy keyboard and display",
+      "Plenty of memory for multitasking"
+    ],
+    "cons": [
+      "Integrated graphics only",
+      "Heavier than ultraportables",
+      "Battery life moderate"
+    ],
+    "startingPriceINR": 59990,
+    "variants": [
+      {
+        "label": "16 GB / 512 GB",
+        "priceINR": 59990
+      }
+    ],
+    "launchedOn": "2024-06-01",
+    "popularityRank": 3,
+    "verifiedRating": null,
+    "status": "current",
+    "specs": {
+      "processor": "Intel Core Ultra 5 125U",
+      "processor_brand": "Intel",
+      "ram_gb": 16,
+      "storage_gb": 512,
+      "graphics": "Intel Graphics (integrated)",
+      "dedicated_gpu": false,
+      "display_in": 15.6,
+      "display_type": "IPS",
+      "refresh_hz": 60,
+      "battery_wh": 41,
+      "weight_kg": 1.75,
+      "os": "Windows 11",
+      "laptop_type": "Everyday",
+      "touchscreen": false,
+      "backlit_keyboard": true
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma"
+    ],
+    "source": {
+      "name": "HP official website, India (compiled, not yet checked against the product page)",
+      "url": "https://www.hp.com/in-en/"
+    },
+    "dataCompiledOn": "2026-12-20"
+  },
+  {
+    "id": "lenovo-ideapad-slim-3",
+    "slug": "lenovo-ideapad-slim-3",
+    "name": "Lenovo IdeaPad Slim 3 (Ryzen 5)",
+    "brandId": "lenovo",
+    "categoryId": "laptops",
+    "model": "IdeaPad Slim 3",
+    "keywords": [
+      "ideapad slim 3",
+      "lenovo ideapad",
+      "ideapad",
+      "ryzen 5",
+      "amd laptop",
+      "lenovo laptop"
+    ],
+    "overview": "A budget-friendly 15.6-inch laptop with an AMD Ryzen 5 processor and 16 GB of memory, suited to office, study and light creative work.",
+    "keyFeatures": [
+      "AMD Ryzen 5 processor",
+      "16 GB RAM",
+      "512 GB SSD",
+      "Windows 11",
+      "Lightweight for its class"
+    ],
+    "pros": [
+      "Strong multi-core performance for the price",
+      "Good memory and storage",
+      "Affordable"
+    ],
+    "cons": [
+      "Integrated graphics only",
+      "Display brightness is average",
+      "Plastic build"
+    ],
+    "startingPriceINR": 44990,
+    "variants": [
+      {
+        "label": "16 GB / 512 GB",
+        "priceINR": 44990
+      }
+    ],
+    "launchedOn": "2024-05-01",
+    "popularityRank": 5,
+    "verifiedRating": null,
+    "status": "current",
+    "specs": {
+      "processor": "AMD Ryzen 5 7530U",
+      "processor_brand": "AMD",
+      "ram_gb": 16,
+      "storage_gb": 512,
+      "graphics": "AMD Radeon integrated",
+      "dedicated_gpu": false,
+      "display_in": 15.6,
+      "display_type": "IPS",
+      "refresh_hz": 60,
+      "battery_wh": 42,
+      "weight_kg": 1.65,
+      "os": "Windows 11",
+      "laptop_type": "Everyday",
+      "touchscreen": false,
+      "backlit_keyboard": false
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "Lenovo official website, India (compiled, not yet checked against the product page)",
+      "url": "https://www.lenovo.com/in/en/"
+    },
+    "dataCompiledOn": "2026-12-20"
+  },
+  {
+    "id": "asus-rog-strix-g16",
+    "slug": "asus-rog-strix-g16",
+    "name": "ASUS ROG Strix G16 (RTX 4060)",
+    "brandId": "asus",
+    "categoryId": "laptops",
+    "model": "ROG Strix G16",
+    "keywords": [
+      "rog strix g16",
+      "rog",
+      "asus gaming laptop",
+      "rtx 4060",
+      "gaming laptop",
+      "strix"
+    ],
+    "overview": "A 16-inch gaming laptop with an Intel Core i7 HX processor, an NVIDIA GeForce RTX 4060 and a 165 Hz display, built for high-frame-rate gaming and demanding creative work.",
+    "keyFeatures": [
+      "Intel Core i7 HX processor",
+      "NVIDIA GeForce RTX 4060 GPU",
+      "165 Hz display",
+      "16 GB RAM",
+      "512 GB SSD"
+    ],
+    "pros": [
+      "Strong gaming performance",
+      "High refresh display",
+      "Good cooling for sustained loads"
+    ],
+    "cons": [
+      "Heavy and bulky to carry",
+      "Short battery life on demanding tasks",
+      "Loud fans under load"
+    ],
+    "startingPriceINR": 129990,
+    "variants": [
+      {
+        "label": "16 GB / 512 GB / RTX 4060",
+        "priceINR": 129990
+      }
+    ],
+    "launchedOn": "2024-02-01",
+    "popularityRank": 7,
+    "verifiedRating": null,
+    "status": "current",
+    "specs": {
+      "processor": "Intel Core i7-13650HX",
+      "processor_brand": "Intel",
+      "ram_gb": 16,
+      "storage_gb": 512,
+      "graphics": "NVIDIA GeForce RTX 4060 (8 GB)",
+      "dedicated_gpu": true,
+      "display_in": 16,
+      "display_type": "IPS-level",
+      "refresh_hz": 165,
+      "battery_wh": 90,
+      "weight_kg": 2.5,
+      "os": "Windows 11",
+      "laptop_type": "Gaming",
+      "touchscreen": false,
+      "backlit_keyboard": true
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "ASUS official website, India (compiled, not yet checked against the product page)",
+      "url": "https://www.asus.com/in/"
+    },
+    "dataCompiledOn": "2026-12-20"
+  }
+]

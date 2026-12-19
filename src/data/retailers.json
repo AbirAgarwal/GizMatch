@@ -1,0 +1,6 @@
+[
+  { "id": "amazon-in", "name": "Amazon India", "homepage": "https://www.amazon.in/" },
+  { "id": "flipkart", "name": "Flipkart", "homepage": "https://www.flipkart.com/" },
+  { "id": "croma", "name": "Croma", "homepage": "https://www.croma.com/" },
+  { "id": "reliance-digital", "name": "Reliance Digital", "homepage": "https://www.reliancedigital.in/" }
+]
