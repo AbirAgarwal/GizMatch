@@ -10,7 +10,7 @@ function applyTheme(theme: Theme) {
 }
 
 /** Inline script run before paint so the saved theme never flashes. Keep in sync with STORAGE_KEYS.theme. */
-export const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("${STORAGE_KEYS.theme}");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.classList.add("dark");}catch(e){}})();`;
+export const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("${STORAGE_KEYS.theme}");var d=t==="dark";if(d)document.documentElement.classList.add("dark");}catch(e){}})();`;
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
@@ -18,7 +18,8 @@ export function ThemeToggle() {
 
   useEffect(() => {
     const saved = readJSON<Theme | null>(STORAGE_KEYS.theme, null);
-    const initial: Theme = saved ?? (document.documentElement.classList.contains("dark") ? "dark" : "light");
+    // Light is the default; dark applies only when the visitor has chosen it.
+    const initial: Theme = saved ?? "light";
     setTheme(initial);
     setReady(true);
   }, []);
