@@ -20,7 +20,7 @@ export default function FindIndexPage() {
         {CATEGORIES.map((c) => (
           <li key={c.id}>
             <Link href={`/find/${c.id}`} className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 hover:border-electric">
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-surface-2 text-electric">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-surface-2 text-accent">
                 <CategoryIcon id={c.id} className="h-6 w-6" />
               </span>
               <span>

@@ -46,7 +46,7 @@ export function SearchResults() {
             <div className="flex items-center justify-between">
               <h2 id="recent-heading" className="text-base font-bold">Recent searches</h2>
               {history.length > 0 && (
-                <button type="button" onClick={clearSearchHistory} className="text-sm font-semibold text-electric hover:underline">Clear</button>
+                <button type="button" onClick={clearSearchHistory} className="text-sm font-semibold text-accent hover:underline">Clear</button>
               )}
             </div>
             {history.length === 0 ? (

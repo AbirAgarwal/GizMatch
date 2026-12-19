@@ -11,7 +11,7 @@ function Section({ id, title, action, children }: { id: string; title: string; a
       <div className="mb-5 flex items-end justify-between gap-4">
         <h2 id={id} className="text-xl font-bold sm:text-2xl">{title}</h2>
         {action && (
-          <Link href={action.href} className="inline-flex items-center gap-1 text-sm font-semibold text-electric hover:underline">
+          <Link href={action.href} className="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline">
             {action.label} <ChevronRight className="h-4 w-4" />
           </Link>
         )}
@@ -47,7 +47,7 @@ export default function HomePage() {
       {/* Search-first opener: the catalogue is the focus, not marketing copy. */}
       <section aria-label="Search GizMatch" className="border-b border-line bg-gradient-to-b from-surface to-page">
         <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:pt-12">
-          <p className="text-sm font-semibold text-electric">Find Your Perfect Match.</p>
+          <p className="text-sm font-semibold text-accent">Find Your Perfect Match.</p>
           <h1 className="mt-2 max-w-3xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
             Discover, compare and choose the electronics that fit your life and budget.
           </h1>
@@ -64,7 +64,7 @@ export default function HomePage() {
                     href={c.path}
                     className="flex h-full flex-col items-start gap-3 rounded-2xl border border-line bg-page p-4 transition-colors hover:border-electric"
                   >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-2 text-electric">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-2 text-accent">
                       <CategoryIcon id={c.id} className="h-5 w-5" />
                     </span>
                     <span className="text-sm font-semibold leading-tight">{c.shortName}</span>
@@ -80,7 +80,7 @@ export default function HomePage() {
       <Section id="find-match" title="Find Your Perfect Match">
         <div className="grid gap-5 rounded-3xl bg-navy p-6 text-white sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
-            <p className="text-sm font-semibold text-mint">Guided recommendations</p>
+            <p className="text-sm font-semibold text-success">Guided recommendations</p>
             <h3 className="mt-2 text-2xl font-bold">Answer a few questions. Get the three best matches.</h3>
             <p className="mt-2 max-w-2xl text-sm text-slate">
               Our advisor asks only the questions that matter for your category, then scores every product in the catalogue against your answers, with the reasons spelled out.
@@ -121,11 +121,11 @@ export default function HomePage() {
             <li key={brand.id}>
               <Link
                 href={`/search?q=${encodeURIComponent(brand.name)}`}
-                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold hover:border-electric hover:text-electric"
+                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold hover:border-electric hover:text-accent"
               >
                 {brand.name}
                 <span className="text-xs font-normal text-muted">{count}</span>
-                {brand.origin === "Indian" && <span className="rounded bg-mint/15 px-1.5 text-[10px] font-semibold text-mint">Indian</span>}
+                {brand.origin === "Indian" && <span className="rounded bg-mint/15 px-1.5 text-[10px] font-semibold text-success">Indian</span>}
               </Link>
             </li>
           ))}
@@ -138,7 +138,7 @@ export default function HomePage() {
 
       <Section id="compare-intro" title="Compare before you choose">
         <div className="grid gap-6 rounded-3xl border border-line bg-surface p-6 sm:p-8 lg:grid-cols-[auto_1fr] lg:items-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-violet/15 text-violet">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-violet/15 text-accent2">
             <ScaleIcon className="h-7 w-7" />
           </span>
           <div>

@@ -38,7 +38,7 @@ export function RecommendationResults({ result, categoryId }: { result: Recommen
                     <p className="text-sm text-muted">From {formatINR(p.startingPriceINR)} (reference price)</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-2xl font-bold text-electric" aria-label={`${r.matchPercent} percent match`}>{r.matchPercent}%</p>
+                    <p className="text-2xl font-bold text-accent" aria-label={`${r.matchPercent} percent match`}>{r.matchPercent}%</p>
                     <p className="text-xs text-muted">match</p>
                   </div>
                 </div>
@@ -57,7 +57,7 @@ export function RecommendationResults({ result, categoryId }: { result: Recommen
 
                 <div className="mt-4 grid gap-4 md:grid-cols-2">
                   <div>
-                    <h4 className="text-sm font-semibold text-mint">Strengths</h4>
+                    <h4 className="text-sm font-semibold text-success">Strengths</h4>
                     {r.strengths.length ? (
                       <ul className="mt-1 space-y-0.5 text-sm">{r.strengths.map((s) => <li key={s}>+ {s}</li>)}</ul>
                     ) : <p className="mt-1 text-sm text-muted">None stand out for your answers.</p>}

@@ -22,10 +22,10 @@ export function Header() {
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-5 text-sm font-medium lg:flex">
-          <Link href="/find/smartphones" className="text-electric hover:underline">Find your perfect match</Link>
-          <Link href="/smartphones" className="hover:text-electric">Phones</Link>
-          <Link href="/laptops" className="hover:text-electric">Laptops</Link>
-          <Link href="/about" className="hover:text-electric">About</Link>
+          <Link href="/find/smartphones" className="text-accent hover:underline">Find your perfect match</Link>
+          <Link href="/smartphones" className="hover:text-accent">Phones</Link>
+          <Link href="/laptops" className="hover:text-accent">Laptops</Link>
+          <Link href="/about" className="hover:text-accent">About</Link>
         </nav>
 
         <div className="ml-auto hidden flex-1 justify-end md:flex md:max-w-md lg:max-w-sm">
@@ -77,7 +77,7 @@ export function Header() {
       {open && (
         <div id="mobile-nav" className="border-t border-line bg-page lg:hidden">
           <nav aria-label="Mobile" className="mx-auto grid max-w-7xl gap-1 px-4 py-3 text-sm">
-            <Link href="/find/smartphones" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 font-semibold text-electric hover:bg-surface-2">
+            <Link href="/find/smartphones" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 font-semibold text-accent hover:bg-surface-2">
               Find your perfect match
             </Link>
             {CATEGORIES.map((c) => (

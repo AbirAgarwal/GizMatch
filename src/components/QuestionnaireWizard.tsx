@@ -82,7 +82,7 @@ export function QuestionnaireWizard({ categoryId }: Props) {
     <div className="mx-auto max-w-3xl">
       <div className="rounded-3xl border border-line bg-surface p-5 sm:p-8">
         <div className="flex items-center justify-between gap-4">
-          <p className="text-sm font-semibold text-electric">{category.name} advisor</p>
+          <p className="text-sm font-semibold text-accent">{category.name} advisor</p>
           <button type="button" onClick={restart} className="text-sm font-semibold text-muted hover:text-ink hover:underline">
             Restart
           </button>
@@ -107,7 +107,7 @@ export function QuestionnaireWizard({ categoryId }: Props) {
                   <p className="text-muted">{q.prompt}</p>
                   <p className="mt-0.5 font-semibold text-ink">{answerLabel(q, answers[q.id])}</p>
                 </div>
-                <button type="button" onClick={() => editStep(i)} className="min-h-9 rounded-full px-3 text-xs font-semibold text-electric hover:bg-surface-2">
+                <button type="button" onClick={() => editStep(i)} className="min-h-9 rounded-full px-3 text-xs font-semibold text-accent hover:bg-surface-2">
                   Change
                 </button>
               </li>
@@ -118,7 +118,7 @@ export function QuestionnaireWizard({ categoryId }: Props) {
         {!finished && current && (
           <div className="mt-6">
             <div className="rounded-2xl bg-surface-2 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-violet">Advisor</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-accent2">Advisor</p>
               <h2 className="mt-1 text-xl font-bold leading-snug">{current.prompt}</h2>
               {current.help && <p className="mt-1 text-sm text-muted">{current.help}</p>}
               {current.optional && <p className="mt-1 text-xs font-semibold text-muted">Optional</p>}

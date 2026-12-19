@@ -10,7 +10,7 @@
   { "id": "acer", "name": "Acer", "origin": "International", "website": "https://www.acer.com/in-en" },
   { "id": "garmin", "name": "Garmin", "origin": "International", "website": "https://www.garmin.co.in/" },
   { "id": "sony", "name": "Sony", "origin": "International", "website": "https://www.sony.co.in/" },
-  { "id": "nintendo", "name": "Nintendo", "origin": "International", "website": "https://www.nintendo.com/en-in/" },
+  { "id": "nintendo", "name": "Nintendo", "origin": "International", "website": "https://www.nintendo.com/" },
   { "id": "microsoft", "name": "Microsoft", "origin": "International", "website": "https://www.xbox.com/en-IN" },
   { "id": "logitech", "name": "Logitech", "origin": "International", "website": "https://www.logitech.com/en-in" },
   { "id": "boat", "name": "boAt", "origin": "Indian", "website": "https://www.boat-lifestyle.com/" },

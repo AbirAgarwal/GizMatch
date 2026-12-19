@@ -110,7 +110,7 @@ export function LocationSelector() {
               Retailer listings in this version are national. City selection does not fetch live city-specific prices or stock.
             </p>
             {error && <p role="alert" className="text-xs font-semibold text-red-600 dark:text-red-400">{error}</p>}
-            {saved && <p role="status" className="text-xs font-semibold text-mint">Saved on this browser.</p>}
+            {saved && <p role="status" className="text-xs font-semibold text-success">Saved on this browser.</p>}
             <button type="submit" className="min-h-10 rounded-full bg-electric px-4 text-sm font-semibold text-white hover:bg-electric/90">
               Save location
             </button>

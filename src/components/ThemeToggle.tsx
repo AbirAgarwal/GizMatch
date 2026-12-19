@@ -36,7 +36,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
       title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-      className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-line text-ink hover:border-electric hover:text-electric"
+      className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-line text-ink hover:border-electric hover:text-accent"
     >
       <span aria-hidden="true" className={ready ? "text-base" : "text-base opacity-0"}>
         {theme === "dark" ? "☀" : "☾"}

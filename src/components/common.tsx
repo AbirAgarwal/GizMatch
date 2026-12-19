@@ -11,7 +11,7 @@ export function ProductVisual({ product, size = "md" }: { product: Product; size
     <div
       role="img"
       aria-label={`${product.name} (illustrative placeholder, product photo not yet available)`}
-      className={`${box} relative flex w-full items-center justify-center overflow-hidden rounded-xl bg-surface-2 text-electric`}
+      className={`${box} relative flex w-full items-center justify-center overflow-hidden rounded-xl bg-surface-2 text-accent`}
     >
       <div className="absolute inset-x-0 top-0 h-px bg-line" />
       <CategoryIcon id={product.categoryId as CategoryId} className={`${icon} opacity-80`} />
@@ -37,7 +37,7 @@ export function Stars({ rating }: { rating: Product["verifiedRating"] }) {
 export function CategoryBadge({ categoryId }: { categoryId: CategoryId }) {
   const c = getCategory(categoryId);
   return (
-    <Link href={c?.path ?? "/"} className="text-xs font-medium text-electric hover:underline">
+    <Link href={c?.path ?? "/"} className="text-xs font-medium text-accent hover:underline">
       {c?.name}
     </Link>
   );
@@ -105,7 +105,7 @@ export function ButtonLink({
   const styles = {
     primary: "bg-electric text-white hover:bg-electric/90",
     ghost: "text-ink hover:bg-surface-2",
-    outline: "border border-line text-ink hover:border-electric hover:text-electric",
+    outline: "border border-line text-ink hover:border-electric hover:text-accent",
   }[variant];
   return (
     <Link

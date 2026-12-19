@@ -9,6 +9,12 @@
   --color-mint: #10b981;
   --color-slate: #94a3b8;
 
+  /* Text-safe variants: the brand blue, violet and mint are used for fills and large accents;
+     these tuned values keep text at WCAG AA contrast on light and dark surfaces. */
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent2);
+  --color-success: var(--success);
+
   --color-page: var(--page);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
@@ -26,6 +32,9 @@
   --ink: #0f172a;
   --muted: #475569;
   --line: #e2e8f0;
+  --accent: #1d4ed8;
+  --accent2: #6d28d9;
+  --success: #047857;
 }
 
 .dark {
@@ -36,6 +45,9 @@
   --ink: #f8fafc;
   --muted: #94a3b8;
   --line: #24314f;
+  --accent: #60a5fa;
+  --accent2: #a78bfa;
+  --success: #34d399;
 }
 
 html {

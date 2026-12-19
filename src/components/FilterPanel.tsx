@@ -81,7 +81,7 @@ export function FilterControls({ state, onChange, definitions, brandIds }: Props
                   className="h-4 w-4 accent-[#2563EB]"
                 />
                 <span>{b.name}</span>
-                {b.origin === "Indian" && <span className="rounded bg-mint/15 px-1.5 text-[10px] font-semibold text-mint">Indian brand</span>}
+                {b.origin === "Indian" && <span className="rounded bg-mint/15 px-1.5 text-[10px] font-semibold text-success">Indian brand</span>}
               </label>
             );
           })}

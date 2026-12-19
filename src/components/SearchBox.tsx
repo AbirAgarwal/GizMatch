@@ -90,7 +90,7 @@ export function SearchBox({ id, compact = false, initialQuery = "" }: { id: stri
           {showHistory && (
             <div className="flex items-center justify-between px-4 pt-3 text-xs font-semibold uppercase tracking-wide text-muted">
               <span>Recent searches</span>
-              <button type="button" className="text-electric hover:underline" onMouseDown={(e) => e.preventDefault()} onClick={() => clearSearchHistory()}>
+              <button type="button" className="text-accent hover:underline" onMouseDown={(e) => e.preventDefault()} onClick={() => clearSearchHistory()}>
                 Clear
               </button>
             </div>

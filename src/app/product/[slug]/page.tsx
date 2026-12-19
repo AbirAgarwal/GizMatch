@@ -129,7 +129,7 @@ export default async function ProductPage({ params }: Params) {
           </ul>
         </section>
         <section aria-labelledby="pros" className="rounded-2xl border border-line bg-surface p-5">
-          <h2 id="pros" className="text-base font-bold text-mint">Pros</h2>
+          <h2 id="pros" className="text-base font-bold text-success">Pros</h2>
           <ul className="mt-3 space-y-1.5 text-sm">{product.pros.map((f) => <li key={f}>+ {f}</li>)}</ul>
         </section>
         <section aria-labelledby="cons" className="rounded-2xl border border-line bg-surface p-5">
@@ -176,7 +176,7 @@ export default async function ProductPage({ params }: Params) {
                       href={r.homepage}
                       rel="noopener noreferrer nofollow"
                       target="_blank"
-                      className="inline-flex min-h-10 items-center justify-center rounded-full border border-line px-4 text-sm font-semibold hover:border-electric hover:text-electric"
+                      className="inline-flex min-h-10 items-center justify-center rounded-full border border-line px-4 text-sm font-semibold hover:border-electric hover:text-accent"
                     >
                       Visit {r.name}
                     </a>
@@ -192,7 +192,7 @@ export default async function ProductPage({ params }: Params) {
         <div className="mb-5 flex items-end justify-between gap-4">
           <h2 id="similar" className="text-xl font-bold">Similar products</h2>
           {category && (
-            <Link href={category.path} className="inline-flex items-center gap-1 text-sm font-semibold text-electric hover:underline">
+            <Link href={category.path} className="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline">
               All {category.name.toLowerCase()} <ChevronRight className="h-4 w-4" />
             </Link>
           )}

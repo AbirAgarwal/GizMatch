@@ -87,7 +87,7 @@ export function SaveButtons({ product, compact = false }: { product: Product; co
         aria-pressed={saved}
         aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
         className={`inline-flex h-9 min-w-9 items-center justify-center rounded-full border px-2.5 transition-colors ${
-          saved ? "border-violet bg-violet text-white" : "border-line text-ink hover:border-violet hover:text-violet"
+          saved ? "border-violet bg-violet text-white" : "border-line text-ink hover:border-violet hover:text-accent2"
         }`}
       >
         <HeartIcon filled={saved} className="h-4 w-4" />
@@ -110,7 +110,7 @@ export function ProductCard({ product }: { product: Product }) {
           {category ? ` · ${category.shortName}` : ""}
         </p>
         <h3 className="mt-1 text-base font-semibold leading-snug text-ink">
-          <Link href={`/product/${product.slug}`} className="hover:text-electric hover:underline">
+          <Link href={`/product/${product.slug}`} className="hover:text-accent hover:underline">
             {product.name}
           </Link>
         </h3>
@@ -124,7 +124,7 @@ export function ProductCard({ product }: { product: Product }) {
             <Stars rating={product.verifiedRating} />
           </div>
           <div className="mt-3 flex items-center justify-between gap-2">
-            <Link href={`/product/${product.slug}`} className="text-sm font-semibold text-electric hover:underline">
+            <Link href={`/product/${product.slug}`} className="text-sm font-semibold text-accent hover:underline">
               View details
             </Link>
             <SaveButtons product={product} compact />

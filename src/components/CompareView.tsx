@@ -94,7 +94,7 @@ export function CompareView() {
                 <th key={p.id} scope="col" className="border-b border-line bg-page p-3 text-left align-top">
                   <div className="grid gap-3">
                     <ProductVisual product={p} size="sm" />
-                    <Link href={`/product/${p.slug}`} className="font-semibold leading-snug hover:text-electric hover:underline">{p.name}</Link>
+                    <Link href={`/product/${p.slug}`} className="font-semibold leading-snug hover:text-accent hover:underline">{p.name}</Link>
                     <div className="flex flex-wrap gap-2">
                       <button type="button" onClick={() => remove(p.id)} className="min-h-9 rounded-full border border-line px-3 text-xs font-semibold hover:border-red-500">Remove</button>
                       <SaveButtons product={p} compact />
@@ -112,7 +112,7 @@ export function CompareView() {
                 <td key={p.id} className="border-b border-line p-3">
                   <p className="text-lg font-bold">{formatINR(p.startingPriceINR)}</p>
                   {i === cheapest && products.length > 1 && (
-                    <span className="mt-1 inline-block rounded-full bg-mint/15 px-2 py-0.5 text-xs font-semibold text-mint">Best value on price</span>
+                    <span className="mt-1 inline-block rounded-full bg-mint/15 px-2 py-0.5 text-xs font-semibold text-success">Best value on price</span>
                   )}
                   <p className="mt-1 text-xs text-muted">Curated sample, not live</p>
                 </td>
@@ -156,7 +156,7 @@ export function CompareView() {
                         ) : (
                           <span className="text-muted">Not in dataset</span>
                         )}
-                        {best === i && <span className="ml-2 rounded-full bg-mint/15 px-2 py-0.5 text-[11px] font-semibold text-mint">Best</span>}
+                        {best === i && <span className="ml-2 rounded-full bg-mint/15 px-2 py-0.5 text-[11px] font-semibold text-success">Best</span>}
                       </td>
                     );
                   })}

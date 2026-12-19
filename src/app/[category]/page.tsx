@@ -41,7 +41,7 @@ export default async function CategoryPage({ params }: Params) {
 
       <div className="mt-4 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div className="flex items-start gap-4">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-surface-2 text-electric">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-surface-2 text-accent">
             <CategoryIcon id={id} className="h-6 w-6" />
           </span>
           <div>

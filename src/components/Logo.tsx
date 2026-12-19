@@ -6,17 +6,20 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <>
       <img
-        src="/branding/logo/GizMatch_Primary_Light_Exact.png"
+        src="/branding/logo/web/GizMatch_Primary_Light_Exact.webp"
         alt="GizMatch — Find Your Perfect Match."
-        width={860}
-        height={255}
+        width={480}
+        height={142}
+        decoding="async"
         className={`${className} block dark:hidden`}
       />
       <img
-        src="/branding/logo/GizMatch_Logo_Dark_Background_Exact.png"
+        src="/branding/logo/web/GizMatch_Logo_Dark_Background_Exact.webp"
         alt="GizMatch — Find Your Perfect Match."
-        width={860}
-        height={255}
+        width={480}
+        height={200}
+        loading="lazy"
+        decoding="async"
         className={`${className} hidden rounded-md dark:block`}
       />
     </>
@@ -27,10 +30,12 @@ export function Logo({ className = "" }: { className?: string }) {
 export function GIcon({ className = "" }: { className?: string }) {
   return (
     <img
-      src="/branding/icons/GizMatch_Discovery_G_Icon_Exact.png"
+      src="/branding/icons/web/GizMatch_Discovery_G_Icon_Exact.webp"
       alt=""
-      width={256}
-      height={256}
+      width={160}
+      height={150}
+      loading="lazy"
+      decoding="async"
       className={className}
     />
   );
