@@ -1,200 +1,209 @@
-[
-  {
-    "id": "logitech-mx-master-3s",
-    "slug": "logitech-mx-master-3s",
-    "name": "Logitech MX Master 3S Wireless Mouse",
-    "brandId": "logitech",
-    "categoryId": "accessories",
-    "model": "MX Master 3S",
-    "keywords": [
-      "mx master 3s",
-      "mx master",
-      "logitech mouse",
-      "wireless mouse",
-      "productivity mouse"
-    ],
-    "overview": "A productivity mouse with a quiet click, an 8000 DPI sensor, a scroll wheel that switches modes and multi-device pairing for up to three computers.",
-    "keyFeatures": [
-      "8000 DPI sensor",
-      "Quiet clicks",
-      "Multi-device pairing",
-      "Rechargeable battery",
-      "USB-C charging"
-    ],
-    "pros": [
-      "Comfortable for long sessions",
-      "Works across computers",
-      "Excellent scroll wheel"
-    ],
-    "cons": [
-      "Large for small hands",
-      "Higher price than basic mice",
-      "Gaming features are limited"
-    ],
-    "startingPriceINR": 9995,
-    "variants": [
-      {
-        "label": "Graphite",
-        "priceINR": 9995
-      }
-    ],
-    "launchedOn": "2022-05-01",
-    "popularityRank": 1,
-    "verifiedRating": null,
-    "status": "current",
-    "specs": {
-      "type": "Mouse",
-      "connectivity": "Bluetooth and Logi Bolt USB receiver",
-      "wireless": true,
-      "weight_g": 141,
-      "dpi": 8000,
-      "rechargeable": true,
-      "capacity_gb": null,
-      "read_mbs": null,
-      "interface": null
+﻿[
+    {
+        "id":  "logitech-mx-master-3s",
+        "slug":  "logitech-mx-master-3s",
+        "name":  "Logitech MX Master 3S Wireless Mouse",
+        "brandId":  "logitech",
+        "categoryId":  "accessories",
+        "model":  "MX Master 3S",
+        "keywords":  [
+                         "mx master 3s",
+                         "mx master",
+                         "logitech mouse",
+                         "wireless mouse",
+                         "productivity mouse"
+                     ],
+        "overview":  "A productivity mouse with a quiet click, an 8000 DPI sensor, a scroll wheel that switches modes and multi-device pairing for up to three computers.",
+        "keyFeatures":  [
+                            "8000 DPI sensor",
+                            "Quiet clicks",
+                            "Multi-device pairing",
+                            "Rechargeable battery",
+                            "USB-C charging"
+                        ],
+        "pros":  [
+                     "Comfortable for long sessions",
+                     "Works across computers",
+                     "Excellent scroll wheel"
+                 ],
+        "cons":  [
+                     "Large for small hands",
+                     "Higher price than basic mice",
+                     "Gaming features are limited"
+                 ],
+        "startingPriceINR":  9995,
+        "variants":  [
+                         {
+                             "label":  "Graphite",
+                             "priceINR":  9995
+                         }
+                     ],
+        "launchedOn":  "2022-05-01",
+        "popularityRank":  1,
+        "verifiedRating":  null,
+        "status":  "current",
+        "specs":  {
+                      "type":  "Mouse",
+                      "connectivity":  "Bluetooth and Logi Bolt USB receiver",
+                      "wireless":  true,
+                      "weight_g":  141,
+                      "dpi":  8000,
+                      "rechargeable":  true,
+                      "capacity_gb":  null,
+                      "read_mbs":  null,
+                      "interface":  null
+                  },
+        "retailerIds":  [
+                            "amazon-in",
+                            "flipkart",
+                            "croma",
+                            "reliance-digital"
+                        ],
+        "source":  {
+                       "name":  "Logitech official website, India (compiled, not yet checked against the product page)",
+                       "url":  "https://www.logitech.com/en-in"
+                   },
+        "dataCompiledOn":  "2026-12-20",
+        "retailerRatings":  [
+                                {
+                                    "lastVerified":  "2026-12-21",
+                                    "score":  4.7,
+                                    "productUrl":  "https://www.flipkart.com/logitech-mx-master-3s-ergonomic-optical-mouse-8k-dpi-track-glass-quiet-clicks-ultra-fast-scroll/p/itm271ade01ff274",
+                                    "retailerId":  "flipkart",
+                                    "reviewCount":  2303
+                                }
+                            ]
     },
-    "retailerIds": [
-      "amazon-in",
-      "flipkart",
-      "croma",
-      "reliance-digital"
-    ],
-    "source": {
-      "name": "Logitech official website, India (compiled, not yet checked against the product page)",
-      "url": "https://www.logitech.com/en-in"
+    {
+        "id":  "logitech-g-pro-x-superlight-2",
+        "slug":  "logitech-g-pro-x-superlight-2",
+        "name":  "Logitech G Pro X Superlight 2 Gaming Mouse",
+        "brandId":  "logitech",
+        "categoryId":  "accessories",
+        "model":  "G Pro X Superlight 2",
+        "keywords":  [
+                         "superlight 2",
+                         "g pro x superlight",
+                         "logitech gaming mouse",
+                         "gaming mouse",
+                         "lightweight mouse",
+                         "esports mouse"
+                     ],
+        "overview":  "A very light wireless gaming mouse built for competitive play, with a high-precision sensor and a 2.4 GHz LIGHTSPEED connection.",
+        "keyFeatures":  [
+                            "Ultra-light design",
+                            "32000 DPI sensor",
+                            "LIGHTSPEED wireless",
+                            "Hybrid switches",
+                            "Long battery life"
+                        ],
+        "pros":  [
+                     "Very light for fast flicks",
+                     "Low-latency wireless",
+                     "Precise sensor"
+                 ],
+        "cons":  [
+                     "No Bluetooth",
+                     "Limited ergonomic support for large hands",
+                     "Premium price for a mouse"
+                 ],
+        "startingPriceINR":  15995,
+        "variants":  [
+                         {
+                             "label":  "Black",
+                             "priceINR":  15995
+                         }
+                     ],
+        "launchedOn":  "2024-03-01",
+        "popularityRank":  2,
+        "verifiedRating":  null,
+        "status":  "current",
+        "specs":  {
+                      "type":  "Mouse",
+                      "connectivity":  "2.4 GHz LIGHTSPEED",
+                      "wireless":  true,
+                      "weight_g":  60,
+                      "dpi":  32000,
+                      "rechargeable":  true,
+                      "capacity_gb":  null,
+                      "read_mbs":  null,
+                      "interface":  null
+                  },
+        "retailerIds":  [
+                            "amazon-in",
+                            "flipkart",
+                            "croma"
+                        ],
+        "source":  {
+                       "name":  "Logitech official website, India (compiled, not yet checked against the product page)",
+                       "url":  "https://www.logitech.com/en-in"
+                   },
+        "dataCompiledOn":  "2026-12-20"
     },
-    "dataCompiledOn": "2026-12-20"
-  },
-  {
-    "id": "logitech-g-pro-x-superlight-2",
-    "slug": "logitech-g-pro-x-superlight-2",
-    "name": "Logitech G Pro X Superlight 2 Gaming Mouse",
-    "brandId": "logitech",
-    "categoryId": "accessories",
-    "model": "G Pro X Superlight 2",
-    "keywords": [
-      "superlight 2",
-      "g pro x superlight",
-      "logitech gaming mouse",
-      "gaming mouse",
-      "lightweight mouse",
-      "esports mouse"
-    ],
-    "overview": "A very light wireless gaming mouse built for competitive play, with a high-precision sensor and a 2.4 GHz LIGHTSPEED connection.",
-    "keyFeatures": [
-      "Ultra-light design",
-      "32000 DPI sensor",
-      "LIGHTSPEED wireless",
-      "Hybrid switches",
-      "Long battery life"
-    ],
-    "pros": [
-      "Very light for fast flicks",
-      "Low-latency wireless",
-      "Precise sensor"
-    ],
-    "cons": [
-      "No Bluetooth",
-      "Limited ergonomic support for large hands",
-      "Premium price for a mouse"
-    ],
-    "startingPriceINR": 15995,
-    "variants": [
-      {
-        "label": "Black",
-        "priceINR": 15995
-      }
-    ],
-    "launchedOn": "2024-03-01",
-    "popularityRank": 2,
-    "verifiedRating": null,
-    "status": "current",
-    "specs": {
-      "type": "Mouse",
-      "connectivity": "2.4 GHz LIGHTSPEED",
-      "wireless": true,
-      "weight_g": 60,
-      "dpi": 32000,
-      "rechargeable": true,
-      "capacity_gb": null,
-      "read_mbs": null,
-      "interface": null
-    },
-    "retailerIds": [
-      "amazon-in",
-      "flipkart",
-      "croma"
-    ],
-    "source": {
-      "name": "Logitech official website, India (compiled, not yet checked against the product page)",
-      "url": "https://www.logitech.com/en-in"
-    },
-    "dataCompiledOn": "2026-12-20"
-  },
-  {
-    "id": "samsung-t7-portable-ssd-1tb",
-    "slug": "samsung-t7-portable-ssd-1tb",
-    "name": "Samsung T7 Portable SSD 1 TB",
-    "brandId": "samsung",
-    "categoryId": "accessories",
-    "model": "T7 1TB",
-    "keywords": [
-      "t7",
-      "samsung t7",
-      "portable ssd",
-      "external ssd",
-      "1tb ssd",
-      "external hard drive"
-    ],
-    "overview": "A pocket-sized external SSD with USB 3.2 Gen 2 transfer speeds, suitable for backups, video editing libraries and moving large files.",
-    "keyFeatures": [
-      "1 TB capacity",
-      "USB 3.2 Gen 2",
-      "Compact metal-and-plastic body",
-      "Password protection support",
-      "Lightweight"
-    ],
-    "pros": [
-      "Fast for an external drive",
-      "Very compact",
-      "Good for backups and media"
-    ],
-    "cons": [
-      "Speeds depend on port and cable",
-      "Not shock-proof like rugged drives",
-      "Warranty and firmware support vary by reseller"
-    ],
-    "startingPriceINR": 8999,
-    "variants": [
-      {
-        "label": "1 TB",
-        "priceINR": 8999
-      }
-    ],
-    "launchedOn": "2022-01-01",
-    "popularityRank": 3,
-    "verifiedRating": null,
-    "status": "current",
-    "specs": {
-      "type": "External SSD",
-      "connectivity": "USB 3.2 Gen 2 (USB-C)",
-      "wireless": false,
-      "weight_g": 58,
-      "dpi": null,
-      "rechargeable": false,
-      "capacity_gb": 1000,
-      "read_mbs": 1050,
-      "interface": "USB 3.2 Gen 2"
-    },
-    "retailerIds": [
-      "amazon-in",
-      "flipkart",
-      "croma"
-    ],
-    "source": {
-      "name": "Samsung official website, India (compiled, not yet checked against the product page)",
-      "url": "https://www.samsung.com/in/"
-    },
-    "dataCompiledOn": "2026-12-20"
-  }
+    {
+        "id":  "samsung-t7-portable-ssd-1tb",
+        "slug":  "samsung-t7-portable-ssd-1tb",
+        "name":  "Samsung T7 Portable SSD 1 TB",
+        "brandId":  "samsung",
+        "categoryId":  "accessories",
+        "model":  "T7 1TB",
+        "keywords":  [
+                         "t7",
+                         "samsung t7",
+                         "portable ssd",
+                         "external ssd",
+                         "1tb ssd",
+                         "external hard drive"
+                     ],
+        "overview":  "A pocket-sized external SSD with USB 3.2 Gen 2 transfer speeds, suitable for backups, video editing libraries and moving large files.",
+        "keyFeatures":  [
+                            "1 TB capacity",
+                            "USB 3.2 Gen 2",
+                            "Compact metal-and-plastic body",
+                            "Password protection support",
+                            "Lightweight"
+                        ],
+        "pros":  [
+                     "Fast for an external drive",
+                     "Very compact",
+                     "Good for backups and media"
+                 ],
+        "cons":  [
+                     "Speeds depend on port and cable",
+                     "Not shock-proof like rugged drives",
+                     "Warranty and firmware support vary by reseller"
+                 ],
+        "startingPriceINR":  8999,
+        "variants":  [
+                         {
+                             "label":  "1 TB",
+                             "priceINR":  8999
+                         }
+                     ],
+        "launchedOn":  "2022-01-01",
+        "popularityRank":  3,
+        "verifiedRating":  null,
+        "status":  "current",
+        "specs":  {
+                      "type":  "External SSD",
+                      "connectivity":  "USB 3.2 Gen 2 (USB-C)",
+                      "wireless":  false,
+                      "weight_g":  58,
+                      "dpi":  null,
+                      "rechargeable":  false,
+                      "capacity_gb":  1000,
+                      "read_mbs":  1050,
+                      "interface":  "USB 3.2 Gen 2"
+                  },
+        "retailerIds":  [
+                            "amazon-in",
+                            "flipkart",
+                            "croma"
+                        ],
+        "source":  {
+                       "name":  "Samsung official website, India (compiled, not yet checked against the product page)",
+                       "url":  "https://www.samsung.com/in/"
+                   },
+        "dataCompiledOn":  "2026-12-20"
+    }
 ]

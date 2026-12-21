@@ -1,211 +1,229 @@
-[
-  {
-    "id": "apple-ipad-air-11-m3",
-    "slug": "apple-ipad-air-11-m3",
-    "name": "Apple iPad Air 11-inch (M3)",
-    "brandId": "apple",
-    "categoryId": "tablets",
-    "model": "iPad Air 11 M3",
-    "keywords": [
-      "ipad air",
-      "ipad air m3",
-      "ipad",
-      "apple tablet",
-      "m3 ipad",
-      "11 inch ipad"
-    ],
-    "overview": "A slim 11-inch tablet with Apple's M3 chip, a Liquid Retina display and support for Apple Pencil and Magic Keyboard. Well suited to notes, creative apps and portable work.",
-    "keyFeatures": [
-      "Apple M3 chip",
-      "11-inch Liquid Retina display",
-      "Apple Pencil Pro support",
-      "Magic Keyboard support",
-      "Touch ID"
-    ],
-    "pros": [
-      "Powerful for a tablet",
-      "Excellent accessory ecosystem",
-      "Light and slim"
-    ],
-    "cons": [
-      "Accessories sold separately",
-      "Base storage 128 GB",
-      "60 Hz display"
-    ],
-    "startingPriceINR": 59900,
-    "variants": [
-      {
-        "label": "8 GB / 128 GB Wi-Fi",
-        "priceINR": 59900
-      },
-      {
-        "label": "8 GB / 256 GB Wi-Fi",
-        "priceINR": 69900
-      }
-    ],
-    "launchedOn": "2025-03-12",
-    "popularityRank": 1,
-    "verifiedRating": null,
-    "status": "current",
-    "specs": {
-      "processor": "Apple M3",
-      "ram_gb": 8,
-      "storage_gb": 128,
-      "display_in": 11,
-      "display_type": "IPS LCD (Liquid Retina)",
-      "refresh_hz": 60,
-      "weight_g": 462,
-      "os": "iPadOS",
-      "stylus_support": true,
-      "keyboard_support": true,
-      "cellular_available": true
+﻿[
+    {
+        "id":  "apple-ipad-air-11-m3",
+        "slug":  "apple-ipad-air-11-m3",
+        "name":  "Apple iPad Air 11-inch (M3)",
+        "brandId":  "apple",
+        "categoryId":  "tablets",
+        "model":  "iPad Air 11 M3",
+        "keywords":  [
+                         "ipad air",
+                         "ipad air m3",
+                         "ipad",
+                         "apple tablet",
+                         "m3 ipad",
+                         "11 inch ipad"
+                     ],
+        "overview":  "A slim 11-inch tablet with Apple\u0027s M3 chip, a Liquid Retina display and support for Apple Pencil and Magic Keyboard. Well suited to notes, creative apps and portable work.",
+        "keyFeatures":  [
+                            "Apple M3 chip",
+                            "11-inch Liquid Retina display",
+                            "Apple Pencil Pro support",
+                            "Magic Keyboard support",
+                            "Touch ID"
+                        ],
+        "pros":  [
+                     "Powerful for a tablet",
+                     "Excellent accessory ecosystem",
+                     "Light and slim"
+                 ],
+        "cons":  [
+                     "Accessories sold separately",
+                     "Base storage 128 GB",
+                     "60 Hz display"
+                 ],
+        "startingPriceINR":  59900,
+        "variants":  [
+                         {
+                             "label":  "8 GB / 128 GB Wi-Fi",
+                             "priceINR":  59900
+                         },
+                         {
+                             "label":  "8 GB / 256 GB Wi-Fi",
+                             "priceINR":  69900
+                         }
+                     ],
+        "launchedOn":  "2025-03-12",
+        "popularityRank":  1,
+        "verifiedRating":  null,
+        "status":  "current",
+        "specs":  {
+                      "processor":  "Apple M3",
+                      "ram_gb":  8,
+                      "storage_gb":  128,
+                      "display_in":  11,
+                      "display_type":  "IPS LCD (Liquid Retina)",
+                      "refresh_hz":  60,
+                      "weight_g":  462,
+                      "os":  "iPadOS",
+                      "stylus_support":  true,
+                      "keyboard_support":  true,
+                      "cellular_available":  true
+                  },
+        "retailerIds":  [
+                            "amazon-in",
+                            "flipkart",
+                            "croma",
+                            "reliance-digital"
+                        ],
+        "source":  {
+                       "name":  "Apple official website, India (compiled, not yet checked against the product page)",
+                       "url":  "https://www.apple.com/in/"
+                   },
+        "dataCompiledOn":  "2026-12-20",
+        "retailerRatings":  [
+                                {
+                                    "lastVerified":  "2026-12-21",
+                                    "score":  4.6,
+                                    "productUrl":  "https://www.flipkart.com/apple-2025-ipad-air-m3-128-gb-rom-11-0-inch-with-wi-fi-only-m3-chip-space-grey/p/itmfaecf9bfc8fe6",
+                                    "retailerId":  "flipkart",
+                                    "reviewCount":  383
+                                }
+                            ]
     },
-    "retailerIds": [
-      "amazon-in",
-      "flipkart",
-      "croma",
-      "reliance-digital"
-    ],
-    "source": {
-      "name": "Apple official website, India (compiled, not yet checked against the product page)",
-      "url": "https://www.apple.com/in/"
+    {
+        "id":  "apple-ipad-11",
+        "slug":  "apple-ipad-11",
+        "name":  "Apple iPad (A16, 11-inch)",
+        "brandId":  "apple",
+        "categoryId":  "tablets",
+        "model":  "iPad 11th generation",
+        "keywords":  [
+                         "ipad",
+                         "ipad a16",
+                         "apple ipad",
+                         "basic ipad",
+                         "student tablet",
+                         "ipad 11"
+                     ],
+        "overview":  "The standard iPad with Apple\u0027s A16 chip. A good fit for reading, video, school work and casual gaming without the cost of an Air or Pro.",
+        "keyFeatures":  [
+                            "Apple A16 chip",
+                            "11-inch Liquid Retina display",
+                            "Apple Pencil (USB-C) support",
+                            "Touch ID",
+                            "Lightweight design"
+                        ],
+        "pros":  [
+                     "Lower price than Air",
+                     "Works with Apple Pencil USB-C",
+                     "Strong app library"
+                 ],
+        "cons":  [
+                     "No Magic Keyboard support",
+                     "Display is 60 Hz",
+                     "Base storage 128 GB"
+                 ],
+        "startingPriceINR":  33900,
+        "variants":  [
+                         {
+                             "label":  "6 GB / 128 GB Wi-Fi",
+                             "priceINR":  33900
+                         }
+                     ],
+        "launchedOn":  "2025-03-12",
+        "popularityRank":  2,
+        "verifiedRating":  null,
+        "status":  "current",
+        "specs":  {
+                      "processor":  "Apple A16",
+                      "ram_gb":  6,
+                      "storage_gb":  128,
+                      "display_in":  11,
+                      "display_type":  "IPS LCD (Liquid Retina)",
+                      "refresh_hz":  60,
+                      "weight_g":  477,
+                      "os":  "iPadOS",
+                      "stylus_support":  true,
+                      "keyboard_support":  false,
+                      "cellular_available":  true
+                  },
+        "retailerIds":  [
+                            "amazon-in",
+                            "flipkart",
+                            "croma"
+                        ],
+        "source":  {
+                       "name":  "Apple official website, India (compiled, not yet checked against the product page)",
+                       "url":  "https://www.apple.com/in/"
+                   },
+        "dataCompiledOn":  "2026-12-20"
     },
-    "dataCompiledOn": "2026-12-20"
-  },
-  {
-    "id": "apple-ipad-11",
-    "slug": "apple-ipad-11",
-    "name": "Apple iPad (A16, 11-inch)",
-    "brandId": "apple",
-    "categoryId": "tablets",
-    "model": "iPad 11th generation",
-    "keywords": [
-      "ipad",
-      "ipad a16",
-      "apple ipad",
-      "basic ipad",
-      "student tablet",
-      "ipad 11"
-    ],
-    "overview": "The standard iPad with Apple's A16 chip. A good fit for reading, video, school work and casual gaming without the cost of an Air or Pro.",
-    "keyFeatures": [
-      "Apple A16 chip",
-      "11-inch Liquid Retina display",
-      "Apple Pencil (USB-C) support",
-      "Touch ID",
-      "Lightweight design"
-    ],
-    "pros": [
-      "Lower price than Air",
-      "Works with Apple Pencil USB-C",
-      "Strong app library"
-    ],
-    "cons": [
-      "No Magic Keyboard support",
-      "Display is 60 Hz",
-      "Base storage 128 GB"
-    ],
-    "startingPriceINR": 33900,
-    "variants": [
-      {
-        "label": "6 GB / 128 GB Wi-Fi",
-        "priceINR": 33900
-      }
-    ],
-    "launchedOn": "2025-03-12",
-    "popularityRank": 2,
-    "verifiedRating": null,
-    "status": "current",
-    "specs": {
-      "processor": "Apple A16",
-      "ram_gb": 6,
-      "storage_gb": 128,
-      "display_in": 11,
-      "display_type": "IPS LCD (Liquid Retina)",
-      "refresh_hz": 60,
-      "weight_g": 477,
-      "os": "iPadOS",
-      "stylus_support": true,
-      "keyboard_support": false,
-      "cellular_available": true
-    },
-    "retailerIds": [
-      "amazon-in",
-      "flipkart",
-      "croma"
-    ],
-    "source": {
-      "name": "Apple official website, India (compiled, not yet checked against the product page)",
-      "url": "https://www.apple.com/in/"
-    },
-    "dataCompiledOn": "2026-12-20"
-  },
-  {
-    "id": "samsung-galaxy-tab-s9-fe",
-    "slug": "samsung-galaxy-tab-s9-fe",
-    "name": "Samsung Galaxy Tab S9 FE",
-    "brandId": "samsung",
-    "categoryId": "tablets",
-    "model": "Galaxy Tab S9 FE",
-    "keywords": [
-      "galaxy tab s9 fe",
-      "tab s9 fe",
-      "samsung tablet",
-      "android tablet",
-      "s pen tablet"
-    ],
-    "overview": "A 10.9-inch Android tablet with an S Pen included in the box, a 90 Hz display and optional cellular connectivity. A practical Android option for notes and media.",
-    "keyFeatures": [
-      "S Pen included",
-      "10.9-inch 90 Hz display",
-      "IP68 water resistance",
-      "Optional 5G/LTE",
-      "Android with One UI"
-    ],
-    "pros": [
-      "S Pen included",
-      "Water resistant",
-      "Good value on Android"
-    ],
-    "cons": [
-      "Older processor than latest tablets",
-      "Display is LCD",
-      "Fewer tablet-optimised apps than iPadOS"
-    ],
-    "startingPriceINR": 31999,
-    "variants": [
-      {
-        "label": "6 GB / 128 GB Wi-Fi",
-        "priceINR": 31999
-      }
-    ],
-    "launchedOn": "2023-09-01",
-    "popularityRank": 3,
-    "verifiedRating": null,
-    "status": "current",
-    "specs": {
-      "processor": "Exynos 1380",
-      "ram_gb": 6,
-      "storage_gb": 128,
-      "display_in": 10.9,
-      "display_type": "TFT LCD",
-      "refresh_hz": 90,
-      "weight_g": 552,
-      "os": "Android",
-      "stylus_support": true,
-      "keyboard_support": true,
-      "cellular_available": true
-    },
-    "retailerIds": [
-      "amazon-in",
-      "flipkart",
-      "croma",
-      "reliance-digital"
-    ],
-    "source": {
-      "name": "Samsung official website, India (compiled, not yet checked against the product page)",
-      "url": "https://www.samsung.com/in/"
-    },
-    "dataCompiledOn": "2026-12-20"
-  }
+    {
+        "id":  "samsung-galaxy-tab-s9-fe",
+        "slug":  "samsung-galaxy-tab-s9-fe",
+        "name":  "Samsung Galaxy Tab S9 FE",
+        "brandId":  "samsung",
+        "categoryId":  "tablets",
+        "model":  "Galaxy Tab S9 FE",
+        "keywords":  [
+                         "galaxy tab s9 fe",
+                         "tab s9 fe",
+                         "samsung tablet",
+                         "android tablet",
+                         "s pen tablet"
+                     ],
+        "overview":  "A 10.9-inch Android tablet with an S Pen included in the box, a 90 Hz display and optional cellular connectivity. A practical Android option for notes and media.",
+        "keyFeatures":  [
+                            "S Pen included",
+                            "10.9-inch 90 Hz display",
+                            "IP68 water resistance",
+                            "Optional 5G/LTE",
+                            "Android with One UI"
+                        ],
+        "pros":  [
+                     "S Pen included",
+                     "Water resistant",
+                     "Good value on Android"
+                 ],
+        "cons":  [
+                     "Older processor than latest tablets",
+                     "Display is LCD",
+                     "Fewer tablet-optimised apps than iPadOS"
+                 ],
+        "startingPriceINR":  31999,
+        "variants":  [
+                         {
+                             "label":  "6 GB / 128 GB Wi-Fi",
+                             "priceINR":  31999
+                         }
+                     ],
+        "launchedOn":  "2023-09-01",
+        "popularityRank":  3,
+        "verifiedRating":  null,
+        "status":  "current",
+        "specs":  {
+                      "processor":  "Exynos 1380",
+                      "ram_gb":  6,
+                      "storage_gb":  128,
+                      "display_in":  10.9,
+                      "display_type":  "TFT LCD",
+                      "refresh_hz":  90,
+                      "weight_g":  552,
+                      "os":  "Android",
+                      "stylus_support":  true,
+                      "keyboard_support":  true,
+                      "cellular_available":  true
+                  },
+        "retailerIds":  [
+                            "amazon-in",
+                            "flipkart",
+                            "croma",
+                            "reliance-digital"
+                        ],
+        "source":  {
+                       "name":  "Samsung official website, India (compiled, not yet checked against the product page)",
+                       "url":  "https://www.samsung.com/in/"
+                   },
+        "dataCompiledOn":  "2026-12-20",
+        "retailerRatings":  [
+                                {
+                                    "lastVerified":  "2026-12-21",
+                                    "score":  4.6,
+                                    "productUrl":  "https://www.flipkart.com/samsung-galaxy-tab-s9-fe-6-gb-ram-128-rom-10-9-inch-wi-fi-only-tablet-silver/p/itmd1391cb889723",
+                                    "retailerId":  "flipkart",
+                                    "reviewCount":  5004
+                                }
+                            ]
+    }
 ]

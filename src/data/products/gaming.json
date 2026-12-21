@@ -1,200 +1,209 @@
-[
-  {
-    "id": "sony-playstation-5-slim",
-    "slug": "sony-playstation-5-slim",
-    "name": "Sony PlayStation 5 Slim (Disc Edition)",
-    "brandId": "sony",
-    "categoryId": "gaming",
-    "model": "PS5 Slim Disc",
-    "keywords": [
-      "ps5",
-      "playstation 5",
-      "ps5 slim",
-      "sony console",
-      "playstation",
-      "disc console"
-    ],
-    "overview": "A home console with a 4K output, ray tracing and a fast SSD, plus an optical disc drive for physical games. A strong choice for players who want the widest library of exclusive titles.",
-    "keyFeatures": [
-      "4K output",
-      "Ray tracing",
-      "Up to 120 fps support",
-      "Ultra-high-speed SSD",
-      "Optical disc drive"
-    ],
-    "pros": [
-      "Large library of exclusives",
-      "Fast load times",
-      "Includes disc drive"
-    ],
-    "cons": [
-      "Large console footprint",
-      "Storage fills quickly",
-      "Price varies with retailers"
-    ],
-    "startingPriceINR": 49990,
-    "variants": [
-      {
-        "label": "1 TB Disc Edition",
-        "priceINR": 49990
-      }
-    ],
-    "launchedOn": "2023-11-01",
-    "popularityRank": 1,
-    "verifiedRating": null,
-    "status": "current",
-    "specs": {
-      "console_type": "Home console",
-      "storage_gb": 1000,
-      "optical_drive": true,
-      "max_resolution": "4K",
-      "max_fps": 120,
-      "ray_tracing": true,
-      "weight_kg": 3.2,
-      "wifi": "Wi-Fi 6"
+﻿[
+    {
+        "id":  "sony-playstation-5-slim",
+        "slug":  "sony-playstation-5-slim",
+        "name":  "Sony PlayStation 5 Slim (Disc Edition)",
+        "brandId":  "sony",
+        "categoryId":  "gaming",
+        "model":  "PS5 Slim Disc",
+        "keywords":  [
+                         "ps5",
+                         "playstation 5",
+                         "ps5 slim",
+                         "sony console",
+                         "playstation",
+                         "disc console"
+                     ],
+        "overview":  "A home console with a 4K output, ray tracing and a fast SSD, plus an optical disc drive for physical games. A strong choice for players who want the widest library of exclusive titles.",
+        "keyFeatures":  [
+                            "4K output",
+                            "Ray tracing",
+                            "Up to 120 fps support",
+                            "Ultra-high-speed SSD",
+                            "Optical disc drive"
+                        ],
+        "pros":  [
+                     "Large library of exclusives",
+                     "Fast load times",
+                     "Includes disc drive"
+                 ],
+        "cons":  [
+                     "Large console footprint",
+                     "Storage fills quickly",
+                     "Price varies with retailers"
+                 ],
+        "startingPriceINR":  49990,
+        "variants":  [
+                         {
+                             "label":  "1 TB Disc Edition",
+                             "priceINR":  49990
+                         }
+                     ],
+        "launchedOn":  "2023-11-01",
+        "popularityRank":  1,
+        "verifiedRating":  null,
+        "status":  "current",
+        "specs":  {
+                      "console_type":  "Home console",
+                      "storage_gb":  1000,
+                      "optical_drive":  true,
+                      "max_resolution":  "4K",
+                      "max_fps":  120,
+                      "ray_tracing":  true,
+                      "weight_kg":  3.2,
+                      "wifi":  "Wi-Fi 6"
+                  },
+        "retailerIds":  [
+                            "amazon-in",
+                            "flipkart",
+                            "croma",
+                            "reliance-digital"
+                        ],
+        "source":  {
+                       "name":  "Sony official website, India (compiled, not yet checked against the product page)",
+                       "url":  "https://www.sony.co.in/"
+                   },
+        "dataCompiledOn":  "2026-12-20"
     },
-    "retailerIds": [
-      "amazon-in",
-      "flipkart",
-      "croma",
-      "reliance-digital"
-    ],
-    "source": {
-      "name": "Sony official website, India (compiled, not yet checked against the product page)",
-      "url": "https://www.sony.co.in/"
+    {
+        "id":  "microsoft-xbox-series-s-512",
+        "slug":  "microsoft-xbox-series-s-512",
+        "name":  "Microsoft Xbox Series S (512 GB)",
+        "brandId":  "microsoft",
+        "categoryId":  "gaming",
+        "model":  "Xbox Series S 512GB",
+        "keywords":  [
+                         "xbox series s",
+                         "xbox",
+                         "series s",
+                         "xbox 512",
+                         "game pass console",
+                         "microsoft console"
+                     ],
+        "overview":  "A compact, digital-only console with 1440p output, ray tracing and access to Xbox Game Pass. A budget-friendly way into current-generation gaming.",
+        "keyFeatures":  [
+                            "Digital-only, compact design",
+                            "Up to 1440p output",
+                            "Ray tracing",
+                            "Up to 120 fps support",
+                            "Xbox Game Pass compatible"
+                        ],
+        "pros":  [
+                     "Compact and quiet",
+                     "Affordable entry point",
+                     "Strong backwards compatibility"
+                 ],
+        "cons":  [
+                     "No disc drive",
+                     "Lower maximum resolution than PS5 and Xbox Series X",
+                     "Limited internal storage"
+                 ],
+        "startingPriceINR":  29990,
+        "variants":  [
+                         {
+                             "label":  "512 GB",
+                             "priceINR":  29990
+                         }
+                     ],
+        "launchedOn":  "2020-11-10",
+        "popularityRank":  2,
+        "verifiedRating":  null,
+        "status":  "current",
+        "specs":  {
+                      "console_type":  "Home console",
+                      "storage_gb":  512,
+                      "optical_drive":  false,
+                      "max_resolution":  "1440p",
+                      "max_fps":  120,
+                      "ray_tracing":  true,
+                      "weight_kg":  1.9,
+                      "wifi":  "Wi-Fi 6"
+                  },
+        "retailerIds":  [
+                            "amazon-in",
+                            "flipkart",
+                            "croma",
+                            "reliance-digital"
+                        ],
+        "source":  {
+                       "name":  "Microsoft official website, India (compiled, not yet checked against the product page)",
+                       "url":  "https://www.xbox.com/en-IN"
+                   },
+        "dataCompiledOn":  "2026-12-20"
     },
-    "dataCompiledOn": "2026-12-20"
-  },
-  {
-    "id": "microsoft-xbox-series-s-512",
-    "slug": "microsoft-xbox-series-s-512",
-    "name": "Microsoft Xbox Series S (512 GB)",
-    "brandId": "microsoft",
-    "categoryId": "gaming",
-    "model": "Xbox Series S 512GB",
-    "keywords": [
-      "xbox series s",
-      "xbox",
-      "series s",
-      "xbox 512",
-      "game pass console",
-      "microsoft console"
-    ],
-    "overview": "A compact, digital-only console with 1440p output, ray tracing and access to Xbox Game Pass. A budget-friendly way into current-generation gaming.",
-    "keyFeatures": [
-      "Digital-only, compact design",
-      "Up to 1440p output",
-      "Ray tracing",
-      "Up to 120 fps support",
-      "Xbox Game Pass compatible"
-    ],
-    "pros": [
-      "Compact and quiet",
-      "Affordable entry point",
-      "Strong backwards compatibility"
-    ],
-    "cons": [
-      "No disc drive",
-      "Lower maximum resolution than PS5 and Xbox Series X",
-      "Limited internal storage"
-    ],
-    "startingPriceINR": 29990,
-    "variants": [
-      {
-        "label": "512 GB",
-        "priceINR": 29990
-      }
-    ],
-    "launchedOn": "2020-11-10",
-    "popularityRank": 2,
-    "verifiedRating": null,
-    "status": "current",
-    "specs": {
-      "console_type": "Home console",
-      "storage_gb": 512,
-      "optical_drive": false,
-      "max_resolution": "1440p",
-      "max_fps": 120,
-      "ray_tracing": true,
-      "weight_kg": 1.9,
-      "wifi": "Wi-Fi 6"
-    },
-    "retailerIds": [
-      "amazon-in",
-      "flipkart",
-      "croma",
-      "reliance-digital"
-    ],
-    "source": {
-      "name": "Microsoft official website, India (compiled, not yet checked against the product page)",
-      "url": "https://www.xbox.com/en-IN"
-    },
-    "dataCompiledOn": "2026-12-20"
-  },
-  {
-    "id": "nintendo-switch-oled",
-    "slug": "nintendo-switch-oled",
-    "name": "Nintendo Switch OLED Model",
-    "brandId": "nintendo",
-    "categoryId": "gaming",
-    "model": "Switch OLED",
-    "keywords": [
-      "nintendo switch",
-      "switch oled",
-      "switch",
-      "handheld console",
-      "nintendo",
-      "portable console"
-    ],
-    "overview": "A hybrid console that plays on its 7-inch OLED screen or on a TV. Known for family-friendly first-party games and portable play.",
-    "keyFeatures": [
-      "7-inch OLED screen",
-      "Handheld and TV modes",
-      "Detachable Joy-Con controllers",
-      "Wide first-party library",
-      "Wired LAN dock port"
-    ],
-    "pros": [
-      "Truly portable",
-      "Strong exclusive games",
-      "Vibrant OLED display"
-    ],
-    "cons": [
-      "Lower graphics power than PS5 or Xbox",
-      "Storage is limited (64 GB)",
-      "No ray tracing"
-    ],
-    "startingPriceINR": 29999,
-    "variants": [
-      {
-        "label": "64 GB White",
-        "priceINR": 29999
-      }
-    ],
-    "launchedOn": "2021-10-08",
-    "popularityRank": 3,
-    "verifiedRating": null,
-    "status": "current",
-    "specs": {
-      "console_type": "Hybrid / handheld",
-      "storage_gb": 64,
-      "optical_drive": false,
-      "max_resolution": "1080p (TV dock)",
-      "max_fps": 60,
-      "ray_tracing": false,
-      "weight_kg": 0.42,
-      "wifi": "Wi-Fi 5"
-    },
-    "retailerIds": [
-      "amazon-in",
-      "flipkart",
-      "croma",
-      "reliance-digital"
-    ],
-    "source": {
-      "name": "Nintendo official website, India (compiled, not yet checked against the product page)",
-      "url": "https://www.nintendo.com/"
-    },
-    "dataCompiledOn": "2026-12-20"
-  }
+    {
+        "id":  "nintendo-switch-oled",
+        "slug":  "nintendo-switch-oled",
+        "name":  "Nintendo Switch OLED Model",
+        "brandId":  "nintendo",
+        "categoryId":  "gaming",
+        "model":  "Switch OLED",
+        "keywords":  [
+                         "nintendo switch",
+                         "switch oled",
+                         "switch",
+                         "handheld console",
+                         "nintendo",
+                         "portable console"
+                     ],
+        "overview":  "A hybrid console that plays on its 7-inch OLED screen or on a TV. Known for family-friendly first-party games and portable play.",
+        "keyFeatures":  [
+                            "7-inch OLED screen",
+                            "Handheld and TV modes",
+                            "Detachable Joy-Con controllers",
+                            "Wide first-party library",
+                            "Wired LAN dock port"
+                        ],
+        "pros":  [
+                     "Truly portable",
+                     "Strong exclusive games",
+                     "Vibrant OLED display"
+                 ],
+        "cons":  [
+                     "Lower graphics power than PS5 or Xbox",
+                     "Storage is limited (64 GB)",
+                     "No ray tracing"
+                 ],
+        "startingPriceINR":  29999,
+        "variants":  [
+                         {
+                             "label":  "64 GB White",
+                             "priceINR":  29999
+                         }
+                     ],
+        "launchedOn":  "2021-10-08",
+        "popularityRank":  3,
+        "verifiedRating":  null,
+        "status":  "current",
+        "specs":  {
+                      "console_type":  "Hybrid / handheld",
+                      "storage_gb":  64,
+                      "optical_drive":  false,
+                      "max_resolution":  "1080p (TV dock)",
+                      "max_fps":  60,
+                      "ray_tracing":  false,
+                      "weight_kg":  0.42,
+                      "wifi":  "Wi-Fi 5"
+                  },
+        "retailerIds":  [
+                            "amazon-in",
+                            "flipkart",
+                            "croma",
+                            "reliance-digital"
+                        ],
+        "source":  {
+                       "name":  "Nintendo official website, India (compiled, not yet checked against the product page)",
+                       "url":  "https://www.nintendo.com/"
+                   },
+        "dataCompiledOn":  "2026-12-20",
+        "retailerRatings":  [
+                                {
+                                    "lastVerified":  "2026-12-21",
+                                    "score":  4.6,
+                                    "productUrl":  "https://www.flipkart.com/nintendo-switch-oled-console-neon-blue-red-joy-con-64-gb/p/itmce4040bfa25ba",
+                                    "retailerId":  "flipkart",
+                                    "reviewCount":  222
+                                }
+                            ]
+    }
 ]

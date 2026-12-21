@@ -1,305 +1,323 @@
-[
-  {
-    "id": "apple-iphone-16",
-    "slug": "apple-iphone-16",
-    "name": "Apple iPhone 16",
-    "brandId": "apple",
-    "categoryId": "smartphones",
-    "model": "iPhone 16",
-    "keywords": [
-      "iphone 16",
-      "iphone16",
-      "apple phone",
-      "ios phone",
-      "a18"
-    ],
-    "overview": "A compact iPhone with Apple's A18 chip, a 6.1-inch display, a 48 MP main camera and MagSafe wireless charging. A straightforward choice for people who want the iOS ecosystem without the largest screen.",
-    "keyFeatures": [
-      "Apple A18 chip",
-      "48 MP main camera with 2x telephoto crop",
-      "MagSafe wireless charging",
-      "Action button",
-      "IP68 water and dust resistance"
-    ],
-    "pros": [
-      "Long software support cycle",
-      "Strong camera and video processing",
-      "Compact one-hand size"
-    ],
-    "cons": [
-      "60 Hz display only",
-      "Charger not included in the box",
-      "Limited to iOS ecosystem"
-    ],
-    "startingPriceINR": 79900,
-    "variants": [
-      {
-        "label": "128 GB",
-        "priceINR": 79900
-      },
-      {
-        "label": "256 GB",
-        "priceINR": 89900
-      },
-      {
-        "label": "512 GB",
-        "priceINR": 109900
-      }
-    ],
-    "launchedOn": "2024-09-20",
-    "popularityRank": 2,
-    "verifiedRating": null,
-    "status": "current",
-    "specs": {
-      "display_in": 6.1,
-      "display_type": "OLED",
-      "refresh_hz": 60,
-      "processor": "Apple A18",
-      "processor_family": "Apple",
-      "ram_gb": 8,
-      "storage_gb": 128,
-      "main_camera_mp": 48,
-      "battery_mah": 3561,
-      "charging_w": 25,
-      "wireless_charging": true,
-      "has_5g": true,
-      "os": "iOS",
-      "weight_g": 170,
-      "ip_rating": "IP68"
+﻿[
+    {
+        "id":  "apple-iphone-16",
+        "slug":  "apple-iphone-16",
+        "name":  "Apple iPhone 16",
+        "brandId":  "apple",
+        "categoryId":  "smartphones",
+        "model":  "iPhone 16",
+        "keywords":  [
+                         "iphone 16",
+                         "iphone16",
+                         "apple phone",
+                         "ios phone",
+                         "a18"
+                     ],
+        "overview":  "A compact iPhone with Apple\u0027s A18 chip, a 6.1-inch display, a 48 MP main camera and MagSafe wireless charging. A straightforward choice for people who want the iOS ecosystem without the largest screen.",
+        "keyFeatures":  [
+                            "Apple A18 chip",
+                            "48 MP main camera with 2x telephoto crop",
+                            "MagSafe wireless charging",
+                            "Action button",
+                            "IP68 water and dust resistance"
+                        ],
+        "pros":  [
+                     "Long software support cycle",
+                     "Strong camera and video processing",
+                     "Compact one-hand size"
+                 ],
+        "cons":  [
+                     "60 Hz display only",
+                     "Charger not included in the box",
+                     "Limited to iOS ecosystem"
+                 ],
+        "startingPriceINR":  79900,
+        "variants":  [
+                         {
+                             "label":  "128 GB",
+                             "priceINR":  79900
+                         },
+                         {
+                             "label":  "256 GB",
+                             "priceINR":  89900
+                         },
+                         {
+                             "label":  "512 GB",
+                             "priceINR":  109900
+                         }
+                     ],
+        "launchedOn":  "2024-09-20",
+        "popularityRank":  2,
+        "verifiedRating":  null,
+        "status":  "current",
+        "specs":  {
+                      "display_in":  6.1,
+                      "display_type":  "OLED",
+                      "refresh_hz":  60,
+                      "processor":  "Apple A18",
+                      "processor_family":  "Apple",
+                      "ram_gb":  8,
+                      "storage_gb":  128,
+                      "main_camera_mp":  48,
+                      "battery_mah":  3561,
+                      "charging_w":  25,
+                      "wireless_charging":  true,
+                      "has_5g":  true,
+                      "os":  "iOS",
+                      "weight_g":  170,
+                      "ip_rating":  "IP68"
+                  },
+        "retailerIds":  [
+                            "amazon-in",
+                            "flipkart",
+                            "croma",
+                            "reliance-digital"
+                        ],
+        "source":  {
+                       "name":  "Apple official website, India (compiled, not yet checked against the product page)",
+                       "url":  "https://www.apple.com/in/"
+                   },
+        "dataCompiledOn":  "2026-12-20",
+        "retailerRatings":  [
+                                {
+                                    "lastVerified":  "2026-12-21",
+                                    "score":  4.6,
+                                    "productUrl":  "https://www.flipkart.com/apple-iphone-16-iwit-ultramarine-128-gb/p/itma6dcc38e89c7d",
+                                    "retailerId":  "flipkart",
+                                    "reviewCount":  201614
+                                }
+                            ]
     },
-    "retailerIds": [
-      "amazon-in",
-      "flipkart",
-      "croma",
-      "reliance-digital"
-    ],
-    "source": {
-      "name": "Apple official website, India (compiled, not yet checked against the product page)",
-      "url": "https://www.apple.com/in/"
+    {
+        "id":  "samsung-galaxy-s25",
+        "slug":  "samsung-galaxy-s25",
+        "name":  "Samsung Galaxy S25",
+        "brandId":  "samsung",
+        "categoryId":  "smartphones",
+        "model":  "Galaxy S25",
+        "keywords":  [
+                         "galaxy s25",
+                         "s25",
+                         "samsung s25",
+                         "samsung phone",
+                         "snapdragon 8 elite"
+                     ],
+        "overview":  "A compact Android flagship with a 6.2-inch 120 Hz AMOLED display, a Snapdragon 8 Elite for Galaxy chip and a 4000 mAh battery. Strong for gaming, multitasking and Galaxy AI features.",
+        "keyFeatures":  [
+                            "120 Hz adaptive AMOLED",
+                            "Snapdragon 8 Elite for Galaxy",
+                            "50 MP main camera",
+                            "Wireless charging",
+                            "Seven years of OS and security updates"
+                        ],
+        "pros":  [
+                     "Bright, smooth 120 Hz display",
+                     "Excellent performance headroom",
+                     "Long update commitment"
+                 ],
+        "cons":  [
+                     "Battery smaller than larger Android rivals",
+                     "25 W wired charging is modest",
+                     "Premium price over mid-range phones"
+                 ],
+        "startingPriceINR":  80999,
+        "variants":  [
+                         {
+                             "label":  "12 GB / 256 GB",
+                             "priceINR":  80999
+                         },
+                         {
+                             "label":  "12 GB / 512 GB",
+                             "priceINR":  92999
+                         }
+                     ],
+        "launchedOn":  "2025-01-22",
+        "popularityRank":  1,
+        "verifiedRating":  null,
+        "status":  "current",
+        "specs":  {
+                      "display_in":  6.2,
+                      "display_type":  "Dynamic AMOLED 2X",
+                      "refresh_hz":  120,
+                      "processor":  "Snapdragon 8 Elite for Galaxy",
+                      "processor_family":  "Snapdragon",
+                      "ram_gb":  12,
+                      "storage_gb":  256,
+                      "main_camera_mp":  50,
+                      "battery_mah":  4000,
+                      "charging_w":  25,
+                      "wireless_charging":  true,
+                      "has_5g":  true,
+                      "os":  "Android",
+                      "weight_g":  162,
+                      "ip_rating":  "IP68"
+                  },
+        "retailerIds":  [
+                            "amazon-in",
+                            "flipkart",
+                            "croma",
+                            "reliance-digital"
+                        ],
+        "source":  {
+                       "name":  "Samsung official website, India (compiled, not yet checked against the product page)",
+                       "url":  "https://www.samsung.com/in/"
+                   },
+        "dataCompiledOn":  "2026-12-20",
+        "retailerRatings":  [
+                                {
+                                    "lastVerified":  "2026-12-21",
+                                    "score":  4.6,
+                                    "productUrl":  "https://www.flipkart.com/samsung-galaxy-s25-5g-snapdragon-silver-shadow-256-gb/p/itmfa24ddc3cf130",
+                                    "retailerId":  "flipkart",
+                                    "reviewCount":  26640
+                                }
+                            ]
     },
-    "dataCompiledOn": "2026-12-20"
-  },
-  {
-    "id": "samsung-galaxy-s25",
-    "slug": "samsung-galaxy-s25",
-    "name": "Samsung Galaxy S25",
-    "brandId": "samsung",
-    "categoryId": "smartphones",
-    "model": "Galaxy S25",
-    "keywords": [
-      "galaxy s25",
-      "s25",
-      "samsung s25",
-      "samsung phone",
-      "snapdragon 8 elite"
-    ],
-    "overview": "A compact Android flagship with a 6.2-inch 120 Hz AMOLED display, a Snapdragon 8 Elite for Galaxy chip and a 4000 mAh battery. Strong for gaming, multitasking and Galaxy AI features.",
-    "keyFeatures": [
-      "120 Hz adaptive AMOLED",
-      "Snapdragon 8 Elite for Galaxy",
-      "50 MP main camera",
-      "Wireless charging",
-      "Seven years of OS and security updates"
-    ],
-    "pros": [
-      "Bright, smooth 120 Hz display",
-      "Excellent performance headroom",
-      "Long update commitment"
-    ],
-    "cons": [
-      "Battery smaller than larger Android rivals",
-      "25 W wired charging is modest",
-      "Premium price over mid-range phones"
-    ],
-    "startingPriceINR": 80999,
-    "variants": [
-      {
-        "label": "12 GB / 256 GB",
-        "priceINR": 80999
-      },
-      {
-        "label": "12 GB / 512 GB",
-        "priceINR": 92999
-      }
-    ],
-    "launchedOn": "2025-01-22",
-    "popularityRank": 1,
-    "verifiedRating": null,
-    "status": "current",
-    "specs": {
-      "display_in": 6.2,
-      "display_type": "Dynamic AMOLED 2X",
-      "refresh_hz": 120,
-      "processor": "Snapdragon 8 Elite for Galaxy",
-      "processor_family": "Snapdragon",
-      "ram_gb": 12,
-      "storage_gb": 256,
-      "main_camera_mp": 50,
-      "battery_mah": 4000,
-      "charging_w": 25,
-      "wireless_charging": true,
-      "has_5g": true,
-      "os": "Android",
-      "weight_g": 162,
-      "ip_rating": "IP68"
+    {
+        "id":  "google-pixel-9",
+        "slug":  "google-pixel-9",
+        "name":  "Google Pixel 9",
+        "brandId":  "google",
+        "categoryId":  "smartphones",
+        "model":  "Pixel 9",
+        "keywords":  [
+                         "pixel 9",
+                         "google pixel",
+                         "tensor g4",
+                         "pixel camera",
+                         "android phone"
+                     ],
+        "overview":  "A compact Pixel with Google\u0027s Tensor G4 chip, a 6.3-inch 120 Hz OLED and a camera system tuned for computational photography. A strong pick for photo-focused Android users.",
+        "keyFeatures":  [
+                            "Google Tensor G4",
+                            "Computational photography",
+                            "120 Hz OLED",
+                            "Seven years of Pixel updates",
+                            "Wireless charging"
+                        ],
+        "pros":  [
+                     "Excellent camera processing",
+                     "Clean Android experience",
+                     "Long update support"
+                 ],
+        "cons":  [
+                     "Tensor chip trails top Snapdragon chips in raw benchmarks",
+                     "Battery life varies with use",
+                     "Heavier than some rivals"
+                 ],
+        "startingPriceINR":  79999,
+        "variants":  [
+                         {
+                             "label":  "12 GB / 128 GB",
+                             "priceINR":  79999
+                         },
+                         {
+                             "label":  "12 GB / 256 GB",
+                             "priceINR":  89999
+                         }
+                     ],
+        "launchedOn":  "2024-08-13",
+        "popularityRank":  4,
+        "verifiedRating":  null,
+        "status":  "current",
+        "specs":  {
+                      "display_in":  6.3,
+                      "display_type":  "OLED",
+                      "refresh_hz":  120,
+                      "processor":  "Google Tensor G4",
+                      "processor_family":  "Tensor",
+                      "ram_gb":  12,
+                      "storage_gb":  128,
+                      "main_camera_mp":  50,
+                      "battery_mah":  4700,
+                      "charging_w":  27,
+                      "wireless_charging":  true,
+                      "has_5g":  true,
+                      "os":  "Android",
+                      "weight_g":  198,
+                      "ip_rating":  "IP68"
+                  },
+        "retailerIds":  [
+                            "amazon-in",
+                            "flipkart",
+                            "croma"
+                        ],
+        "source":  {
+                       "name":  "Google official website, India (compiled, not yet checked against the product page)",
+                       "url":  "https://store.google.com/in"
+                   },
+        "dataCompiledOn":  "2026-12-20"
     },
-    "retailerIds": [
-      "amazon-in",
-      "flipkart",
-      "croma",
-      "reliance-digital"
-    ],
-    "source": {
-      "name": "Samsung official website, India (compiled, not yet checked against the product page)",
-      "url": "https://www.samsung.com/in/"
-    },
-    "dataCompiledOn": "2026-12-20"
-  },
-  {
-    "id": "google-pixel-9",
-    "slug": "google-pixel-9",
-    "name": "Google Pixel 9",
-    "brandId": "google",
-    "categoryId": "smartphones",
-    "model": "Pixel 9",
-    "keywords": [
-      "pixel 9",
-      "google pixel",
-      "tensor g4",
-      "pixel camera",
-      "android phone"
-    ],
-    "overview": "A compact Pixel with Google's Tensor G4 chip, a 6.3-inch 120 Hz OLED and a camera system tuned for computational photography. A strong pick for photo-focused Android users.",
-    "keyFeatures": [
-      "Google Tensor G4",
-      "Computational photography",
-      "120 Hz OLED",
-      "Seven years of Pixel updates",
-      "Wireless charging"
-    ],
-    "pros": [
-      "Excellent camera processing",
-      "Clean Android experience",
-      "Long update support"
-    ],
-    "cons": [
-      "Tensor chip trails top Snapdragon chips in raw benchmarks",
-      "Battery life varies with use",
-      "Heavier than some rivals"
-    ],
-    "startingPriceINR": 79999,
-    "variants": [
-      {
-        "label": "12 GB / 128 GB",
-        "priceINR": 79999
-      },
-      {
-        "label": "12 GB / 256 GB",
-        "priceINR": 89999
-      }
-    ],
-    "launchedOn": "2024-08-13",
-    "popularityRank": 4,
-    "verifiedRating": null,
-    "status": "current",
-    "specs": {
-      "display_in": 6.3,
-      "display_type": "OLED",
-      "refresh_hz": 120,
-      "processor": "Google Tensor G4",
-      "processor_family": "Tensor",
-      "ram_gb": 12,
-      "storage_gb": 128,
-      "main_camera_mp": 50,
-      "battery_mah": 4700,
-      "charging_w": 27,
-      "wireless_charging": true,
-      "has_5g": true,
-      "os": "Android",
-      "weight_g": 198,
-      "ip_rating": "IP68"
-    },
-    "retailerIds": [
-      "amazon-in",
-      "flipkart",
-      "croma"
-    ],
-    "source": {
-      "name": "Google official website, India (compiled, not yet checked against the product page)",
-      "url": "https://store.google.com/in"
-    },
-    "dataCompiledOn": "2026-12-20"
-  },
-  {
-    "id": "oneplus-13r",
-    "slug": "oneplus-13r",
-    "name": "OnePlus 13R",
-    "brandId": "oneplus",
-    "categoryId": "smartphones",
-    "model": "13R",
-    "keywords": [
-      "oneplus 13r",
-      "one plus 13r",
-      "13r",
-      "oneplus",
-      "snapdragon 8 gen 3",
-      "fast charging phone"
-    ],
-    "overview": "A performance-first Android phone with a 6.78-inch 120 Hz AMOLED, Snapdragon 8 Gen 3 and an unusually large 6000 mAh battery with 80 W wired charging.",
-    "keyFeatures": [
-      "Snapdragon 8 Gen 3",
-      "6000 mAh battery",
-      "80 W wired charging",
-      "120 Hz AMOLED",
-      "Large 6.78-inch display"
-    ],
-    "pros": [
-      "Excellent battery endurance",
-      "Very fast wired charging",
-      "Large, bright display"
-    ],
-    "cons": [
-      "No wireless charging",
-      "IP65 rating rather than IP68",
-      "Heavier and larger in hand"
-    ],
-    "startingPriceINR": 42999,
-    "variants": [
-      {
-        "label": "12 GB / 256 GB",
-        "priceINR": 42999
-      }
-    ],
-    "launchedOn": "2025-01-23",
-    "popularityRank": 6,
-    "verifiedRating": null,
-    "status": "current",
-    "specs": {
-      "display_in": 6.78,
-      "display_type": "AMOLED",
-      "refresh_hz": 120,
-      "processor": "Snapdragon 8 Gen 3",
-      "processor_family": "Snapdragon",
-      "ram_gb": 12,
-      "storage_gb": 256,
-      "main_camera_mp": 50,
-      "battery_mah": 6000,
-      "charging_w": 80,
-      "wireless_charging": false,
-      "has_5g": true,
-      "os": "Android",
-      "weight_g": 213,
-      "ip_rating": "IP65"
-    },
-    "retailerIds": [
-      "amazon-in",
-      "flipkart",
-      "reliance-digital"
-    ],
-    "source": {
-      "name": "OnePlus official website, India (compiled, not yet checked against the product page)",
-      "url": "https://www.oneplus.in/"
-    },
-    "dataCompiledOn": "2026-12-20"
-  }
+    {
+        "id":  "oneplus-13r",
+        "slug":  "oneplus-13r",
+        "name":  "OnePlus 13R",
+        "brandId":  "oneplus",
+        "categoryId":  "smartphones",
+        "model":  "13R",
+        "keywords":  [
+                         "oneplus 13r",
+                         "one plus 13r",
+                         "13r",
+                         "oneplus",
+                         "snapdragon 8 gen 3",
+                         "fast charging phone"
+                     ],
+        "overview":  "A performance-first Android phone with a 6.78-inch 120 Hz AMOLED, Snapdragon 8 Gen 3 and an unusually large 6000 mAh battery with 80 W wired charging.",
+        "keyFeatures":  [
+                            "Snapdragon 8 Gen 3",
+                            "6000 mAh battery",
+                            "80 W wired charging",
+                            "120 Hz AMOLED",
+                            "Large 6.78-inch display"
+                        ],
+        "pros":  [
+                     "Excellent battery endurance",
+                     "Very fast wired charging",
+                     "Large, bright display"
+                 ],
+        "cons":  [
+                     "No wireless charging",
+                     "IP65 rating rather than IP68",
+                     "Heavier and larger in hand"
+                 ],
+        "startingPriceINR":  42999,
+        "variants":  [
+                         {
+                             "label":  "12 GB / 256 GB",
+                             "priceINR":  42999
+                         }
+                     ],
+        "launchedOn":  "2025-01-23",
+        "popularityRank":  6,
+        "verifiedRating":  null,
+        "status":  "current",
+        "specs":  {
+                      "display_in":  6.78,
+                      "display_type":  "AMOLED",
+                      "refresh_hz":  120,
+                      "processor":  "Snapdragon 8 Gen 3",
+                      "processor_family":  "Snapdragon",
+                      "ram_gb":  12,
+                      "storage_gb":  256,
+                      "main_camera_mp":  50,
+                      "battery_mah":  6000,
+                      "charging_w":  80,
+                      "wireless_charging":  false,
+                      "has_5g":  true,
+                      "os":  "Android",
+                      "weight_g":  213,
+                      "ip_rating":  "IP65"
+                  },
+        "retailerIds":  [
+                            "amazon-in",
+                            "flipkart",
+                            "reliance-digital"
+                        ],
+        "source":  {
+                       "name":  "OnePlus official website, India (compiled, not yet checked against the product page)",
+                       "url":  "https://www.oneplus.in/"
+                   },
+        "dataCompiledOn":  "2026-12-20"
+    }
 ]
