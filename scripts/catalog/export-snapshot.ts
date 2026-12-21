@@ -49,9 +49,9 @@ export async function snapshotFromSupabase(url: string, key: string): Promise<Ca
 
   const [products, brands, categories, retailers] = await Promise.all([
     client.from("catalog_products").select("product, position").order("position").range(0, 9999),
-    client.from("brands").select("id, name, origin, website").order("id"),
+    client.from("brands").select("id, name, origin, website").order("position"),
     client.from("categories").select("id, name, short_name, path, description, icon, accent").order("sort_order"),
-    client.from("retailers").select("id, name, homepage").order("id"),
+    client.from("retailers").select("id, name, homepage").order("position"),
   ]);
   for (const result of [products, brands, categories, retailers]) {
     if (result.error) throw new Error(`Supabase read failed: ${result.error.message}`);

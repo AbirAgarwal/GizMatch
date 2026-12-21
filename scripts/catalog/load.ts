@@ -168,11 +168,12 @@ export async function loadCatalog(db: Queryable, catalog: ValidatedCatalog, opti
     }
 
     await db.query(
-      `insert into public.brands (id, name, origin, website)
-       select id, name, origin, website
-       from jsonb_to_recordset($1::jsonb) as x(id text, name text, origin text, website text)
-       on conflict (id) do update set name = excluded.name, origin = excluded.origin, website = excluded.website`,
-      [json(source.brands)]
+      `insert into public.brands (id, name, origin, website, position)
+       select id, name, origin, website, position
+       from jsonb_to_recordset($1::jsonb) as x(id text, name text, origin text, website text, position int)
+       on conflict (id) do update set name = excluded.name, origin = excluded.origin, website = excluded.website,
+         position = excluded.position`,
+      [json(source.brands.map((b, i) => ({ ...b, position: i })))]
     );
     await db.query(
       `insert into public.categories (id, name, short_name, path, description, icon, accent, sort_order)
@@ -185,10 +186,11 @@ export async function loadCatalog(db: Queryable, catalog: ValidatedCatalog, opti
       [json(source.categories.map((c, i) => ({ ...c, short_name: c.shortName, sort_order: i })))]
     );
     await db.query(
-      `insert into public.retailers (id, name, homepage)
-       select id, name, homepage from jsonb_to_recordset($1::jsonb) as x(id text, name text, homepage text)
-       on conflict (id) do update set name = excluded.name, homepage = excluded.homepage`,
-      [json(source.retailers)]
+      `insert into public.retailers (id, name, homepage, position)
+       select id, name, homepage, position
+       from jsonb_to_recordset($1::jsonb) as x(id text, name text, homepage text, position int)
+       on conflict (id) do update set name = excluded.name, homepage = excluded.homepage, position = excluded.position`,
+      [json(source.retailers.map((r, i) => ({ ...r, position: i })))]
     );
     await db.query(
       `insert into public.sources (url, title)
