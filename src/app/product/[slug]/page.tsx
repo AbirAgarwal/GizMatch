@@ -289,8 +289,8 @@ export default async function ProductPage({ params }: Params) {
         <h2 className="text-xl font-bold">Where to buy</h2>
 
         <p className="mt-1 text-sm text-muted">
-          Prices are not captured for these retailers yet. Retailer links open
-          the retailer’s homepage; search there for this model.
+          Open the matching product listing or search for this model on each retailer.
+          Verified product links are used wherever available.
         </p>
 
         {listings.length === 0 ? (
@@ -324,12 +324,12 @@ export default async function ProductPage({ params }: Params) {
 
                   {r && (
                     <a
-                      href={r.homepage}
+                      href={l.url ?? r.homepage}
                       rel="noopener noreferrer nofollow"
                       target="_blank"
                       className="inline-flex min-h-10 items-center justify-center rounded-full border border-line px-4 text-sm font-semibold hover:border-electric hover:text-accent"
                     >
-                      Visit {r.name}
+                      Find model on {r.name}
                     </a>
                   )}
                 </li>
