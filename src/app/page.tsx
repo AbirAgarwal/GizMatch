@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   description:
     "GizMatch (Giz Match) helps you compare mobile phones, laptops, tablets, smartwatches, headphones, gaming consoles and accessories in India. Filter by budget and specs, and get a personalised match.",
   alternates: { canonical: "/" },
+  verification: {
+    google: "BT3YBzxJqL5VN4IobjVX60Anpn1EyeoVTV7HjCXuhEE",
+  },
   openGraph: pageOpenGraph({
     title: "GizMatch: Compare Mobile Phones, Laptops & Electronics in India",
     description: "Compare mobile phones, laptops, tablets, smartwatches, headphones, gaming consoles and accessories in India.",
