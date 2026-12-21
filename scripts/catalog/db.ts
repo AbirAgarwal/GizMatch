@@ -73,12 +73,38 @@ export async function prepareSupabaseLikeDatabase(db: SqlClient): Promise<void> 
   `);
 }
 
-export async function openSupabaseDatabase(connectionString: string): Promise<SqlClient> {
-  const client = new Client({
-    connectionString,
-    // Supabase presents a certificate that Node does not verify by default.
-    ssl: { rejectUnauthorized: false },
-  });
+/**
+ * TLS settings for the Supabase database. Certificate verification is always on. The
+ * connection is checked against the Supabase root certificate, which the Supabase dashboard
+ * provides per project (Project Settings → Database → SSL Configuration). Nothing here
+ * disables verification.
+ */
+export function supabaseSslConfig(caPath: string | undefined): { ca: string; rejectUnauthorized: true } {
+  if (!caPath) {
+    throw new Error(
+      "SUPABASE_CA_CERT_PATH is not set. Download the Supabase root certificate from the dashboard " +
+        "(Project Settings → Database → SSL Configuration) and set this variable to its path. " +
+        "The importer will not connect without certificate verification."
+    );
+  }
+  if (!fs.existsSync(caPath)) throw new Error(`SUPABASE_CA_CERT_PATH points to a missing file: ${caPath}`);
+  return { ca: fs.readFileSync(caPath, "utf8"), rejectUnauthorized: true };
+}
+
+/**
+ * Removes sslmode from a connection string. A URL parameter such as sslmode=require can
+ * weaken the TLS settings given in code, so TLS is configured only in code.
+ */
+export function stripSslMode(connectionString: string): string {
+  const url = new URL(connectionString);
+  url.searchParams.delete("sslmode");
+  url.searchParams.delete("sslrootcert");
+  return url.toString();
+}
+
+export async function openSupabaseDatabase(connectionString: string, caPath = process.env.SUPABASE_CA_CERT_PATH): Promise<SqlClient> {
+  const ssl = supabaseSslConfig(caPath);
+  const client = new Client({ connectionString: stripSslMode(connectionString), ssl });
   await client.connect();
   return {
     query: async <T>(text: string, params?: unknown[]) => {

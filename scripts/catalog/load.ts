@@ -2,15 +2,22 @@
  * Writes a validated catalogue into Postgres inside one transaction.
  *
  * Safety rules
- *  - Never deletes a product. Products are upserted by their legacy id.
- *  - Refuses to run against a database that already holds products unless
- *    `reconcile` is set. Reconcile replaces only the rows this importer owns (prices,
- *    specs, variants, retailers, ratings, sources and legacy images) for the products in
- *    the JSON. It never touches approved storage images.
- *  - Runs in one transaction: either the whole catalogue loads or nothing changes.
+ *  - Never deletes a product. Products are upserted by their legacy id, and the
+ *    publication status of an existing product is never changed by an import.
+ *  - A fresh database is loaded directly.
+ *  - A database that already holds products is only updated with `reconcile`. Before any
+ *    write, a preflight compares it with the JSON:
+ *      * an existing product whose published data would change, or whose status is not
+ *        published, is reported;
+ *      * a child table holding rows the import would replace (for example price history
+ *        added by hand) is reported;
+ *    and the run stops unless `acceptChanges` is given. Either way nothing is written.
+ *  - Everything (preflight, writes and the parity check) runs in one transaction. Any
+ *    failure rolls the whole load back.
  */
 import type { ValidatedCatalog } from "./model";
 import type { Product } from "../../src/types";
+import { diffProducts, jsonScope, readCatalogRead } from "./parity";
 
 export interface Queryable {
   query<T = Record<string, unknown>>(text: string, params?: unknown[]): Promise<{ rows: T[] }>;
@@ -18,6 +25,8 @@ export interface Queryable {
 
 export interface LoadOptions {
   reconcile: boolean;
+  /** Allow a reconcile that would change existing data. Off by default. */
+  acceptChanges?: boolean;
   /**
    * Runs inside the transaction, after the rows are written and before commit. It returns
    * the number of parity differences. Any difference rolls the whole load back.
@@ -41,11 +50,95 @@ export interface LoadCounts {
   legacyImages: number;
 }
 
+export interface Preflight {
+  /** Existing products whose published data would change. */
+  changedProducts: { productId: string; fields: string[] }[];
+  /** Existing products that are not published (for example archived). */
+  unpublishedProducts: string[];
+  /** Child-table rows that would be replaced, per table, for existing products. */
+  rowMismatches: { table: string; productId: string; expected: number; actual: number }[];
+  /** Published database products that are not in the JSON. Kept, never deleted. */
+  databaseOnly: string[];
+  /** Products in the JSON that are new to the database. */
+  newProducts: string[];
+}
+
+export function hasChanges(p: Preflight): boolean {
+  return p.changedProducts.length > 0 || p.unpublishedProducts.length > 0 || p.rowMismatches.length > 0;
+}
+
 const json = (rows: unknown[]) => JSON.stringify(rows);
 
 async function count(db: Queryable, table: string): Promise<number> {
   const { rows } = await db.query<{ n: number }>(`select count(*)::int as n from public.${table}`);
   return rows[0].n;
+}
+
+/** Compares the database with the JSON for products that already exist. Read-only. */
+export async function preflightReconcile(db: Queryable, catalog: ValidatedCatalog): Promise<Preflight> {
+  const expected = catalog.canonical;
+  const expectedIds = new Set(expected.map((p) => p.id));
+  const { rows: existingRows } = await db.query<{ legacy_id: string; id: string; publication_status: string }>(
+    "select legacy_id, id, publication_status from public.products"
+  );
+  const existing = new Map(existingRows.map((r) => [r.legacy_id, r]));
+  const existingExpected = expected.filter((p) => existing.has(p.id));
+
+  const report: Preflight = {
+    changedProducts: [],
+    unpublishedProducts: [],
+    rowMismatches: [],
+    databaseOnly: existingRows.filter((r) => !expectedIds.has(r.legacy_id) && r.publication_status === "published").map((r) => r.legacy_id),
+    newProducts: expected.filter((p) => !existing.has(p.id)).map((p) => p.id),
+  };
+
+  for (const p of existingExpected) {
+    if (existing.get(p.id)!.publication_status !== "published") report.unpublishedProducts.push(p.id);
+  }
+
+  // Field-level changes, for products that are published and therefore visible to the read model.
+  const publishedExpected = existingExpected.filter((p) => existing.get(p.id)!.publication_status === "published");
+  const actual = jsonScope(await readCatalogRead(db as Parameters<typeof readCatalogRead>[0]));
+  for (const d of diffProducts(publishedExpected, actual.filter((p) => existing.has(p.id)))) {
+    if (d.productId === "(catalogue)" || d.field === "(missing)" || d.field === "order") continue;
+    const entry = report.changedProducts.find((c) => c.productId === d.productId);
+    if (entry) entry.fields.push(d.field);
+    else report.changedProducts.push({ productId: d.productId, fields: [d.field] });
+  }
+
+  // Row counts in the child tables that a reconcile would replace.
+  const ids = existingExpected.map((p) => existing.get(p.id)!.id);
+  const idOf = new Map(existingExpected.map((p) => [p.id, existing.get(p.id)!.id]));
+  if (ids.length > 0) {
+    const tables: { table: string; sql: string; expect: (p: Product) => number }[] = [
+      { table: "prices", sql: "select product_id::text as k, count(*)::int as n from public.prices where product_id = any($1::uuid[]) group by 1", expect: (p) => 1 + (p.variants?.length ?? 0) },
+      { table: "product_variants", sql: "select product_id::text as k, count(*)::int as n from public.product_variants where product_id = any($1::uuid[]) group by 1", expect: (p) => p.variants?.length ?? 0 },
+      { table: "product_specs", sql: "select product_id::text as k, count(*)::int as n from public.product_specs where product_id = any($1::uuid[]) group by 1", expect: (p) => Object.keys(p.specs).length },
+      { table: "product_retailers", sql: "select product_id::text as k, count(*)::int as n from public.product_retailers where product_id = any($1::uuid[]) group by 1", expect: (p) => p.retailerIds.length },
+      { table: "product_retailer_ratings", sql: "select product_id::text as k, count(*)::int as n from public.product_retailer_ratings where product_id = any($1::uuid[]) group by 1", expect: (p) => p.retailerRatings.length },
+      { table: "product_sources", sql: "select product_id::text as k, count(*)::int as n from public.product_sources where product_id = any($1::uuid[]) group by 1", expect: (p) => p.sources.length },
+      { table: "product_images (legacy)", sql: "select product_id::text as k, count(*)::int as n from public.product_images where product_id = any($1::uuid[]) and review_status = 'legacy_unverified' group by 1", expect: (p) => p.images.filter((i) => i.reviewStatus === "legacy_unverified").length },
+    ];
+    for (const t of tables) {
+      const { rows } = await db.query<{ k: string; n: number }>(t.sql, [ids]);
+      const actualCounts = new Map(rows.map((r) => [r.k, r.n]));
+      for (const p of existingExpected) {
+        const dbId = idOf.get(p.id)!;
+        const got = actualCounts.get(dbId) ?? 0;
+        const want = t.expect(p);
+        if (got !== want) report.rowMismatches.push({ table: t.table, productId: p.id, expected: want, actual: got });
+      }
+    }
+  }
+  return report;
+}
+
+export function describePreflight(p: Preflight): string[] {
+  const lines: string[] = [];
+  for (const c of p.changedProducts) lines.push(`changed: ${c.productId} (${c.fields.join(", ")})`);
+  for (const id of p.unpublishedProducts) lines.push(`not published in the database: ${id}`);
+  for (const m of p.rowMismatches) lines.push(`${m.table} for ${m.productId}: database has ${m.actual}, JSON has ${m.expected}`);
+  return lines;
 }
 
 export async function loadCatalog(db: Queryable, catalog: ValidatedCatalog, options: LoadOptions): Promise<LoadCounts> {
@@ -60,6 +153,20 @@ export async function loadCatalog(db: Queryable, catalog: ValidatedCatalog, opti
 
   await db.query("begin");
   try {
+    if (existing > 0) {
+      const report = await preflightReconcile(db, catalog);
+      if (report.databaseOnly.length) {
+        console.log(`Kept (in the database, not in the JSON, not deleted): ${report.databaseOnly.join(", ")}`);
+      }
+      if (hasChanges(report) && !options.acceptChanges) {
+        const lines = describePreflight(report).slice(0, 40);
+        throw new Error(
+          "Reconcile would change existing data. Nothing was written. Review the changes, then re-run " +
+            "with --accept-changes if they are intended:\n  " + lines.join("\n  ")
+        );
+      }
+    }
+
     await db.query(
       `insert into public.brands (id, name, origin, website)
        select id, name, origin, website
@@ -103,6 +210,8 @@ export async function loadCatalog(db: Queryable, catalog: ValidatedCatalog, opti
     );
 
     const productRows = canonical.map((p, i) => productRow(p, i));
+    // publication_status is deliberately absent from the update list: an import never
+    // republishes or archives a product.
     await db.query(
       `insert into public.products (legacy_id, slug, brand_id, category_id, name, model, overview,
           keywords, key_features, pros, cons, status, launched_on, announced_on, release_region,
@@ -123,8 +232,7 @@ export async function loadCatalog(db: Queryable, catalog: ValidatedCatalog, opti
           announced_on = excluded.announced_on, release_region = excluded.release_region,
           popularity_rank = excluded.popularity_rank, source_name = excluded.source_name,
           source_url = excluded.source_url, data_compiled_on = excluded.data_compiled_on,
-          catalogue_position = excluded.catalogue_position, publication_status = 'published',
-          updated_at = now()`,
+          catalogue_position = excluded.catalogue_position, updated_at = now()`,
       [json(productRows)]
     );
 
@@ -144,7 +252,6 @@ export async function loadCatalog(db: Queryable, catalog: ValidatedCatalog, opti
     await db.query(`delete from public.prices where product_id = any($1::uuid[])`, [ids]);
     await db.query(`delete from public.product_variants where product_id = any($1::uuid[])`, [ids]);
 
-    // Variants and their prices.
     const variantInput = canonical.flatMap((p) =>
       (p.variants ?? []).map((v, position) => ({ product_id: productId.get(p.id), position, label: v.label, price: v.priceINR }))
     );
@@ -183,7 +290,6 @@ export async function loadCatalog(db: Queryable, catalog: ValidatedCatalog, opti
       [json(priceRows)]
     );
 
-    // Retailers, in the order the website lists them, and their ratings.
     const retailerRows = canonical.flatMap((p) =>
       p.retailerIds.map((retailerId, position) => ({ product_id: productId.get(p.id), retailer_id: retailerId, position }))
     );
@@ -212,7 +318,7 @@ export async function loadCatalog(db: Queryable, catalog: ValidatedCatalog, opti
       [json(ratingRows)]
     );
 
-    // Specifications. A null in the JSON is stored as an explicit unknown row.
+    // A null in the JSON is stored as an explicit unknown row.
     const specRows = canonical.flatMap((p) =>
       Object.entries(p.specs).map(([key, value]) => ({
         product_id: productId.get(p.id),
@@ -231,7 +337,6 @@ export async function loadCatalog(db: Queryable, catalog: ValidatedCatalog, opti
       [json(specRows)]
     );
 
-    // Sources, with the page and the date each record was checked against it.
     const productSourceRows = canonical.flatMap((p) =>
       (p.sources ?? []).map((s, position) => ({
         product_id: productId.get(p.id),

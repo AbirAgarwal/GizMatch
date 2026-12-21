@@ -24,9 +24,10 @@ The site makes no database call from the browser or at request time. Pages are p
 | Path | Purpose |
 |---|---|
 | `supabase/migrations/20261221000000_catalog_core.sql` | Tables, constraints, typed spec validation, read-only view, row-level security, grants |
-| `supabase/migrations/20261221000100_storage_product_images.sql` | `product-images` bucket and its read-only policy |
+| `supabase/migrations/20261221000100_storage_product_images.sql` | `product-images` (public, approved only) and `product-images-pending` (private) buckets; no anonymous storage policy |
 | `scripts/catalog/model.ts` | Loads and validates the JSON catalogue; defines the canonical product shape |
-| `scripts/catalog/load.ts` | Writes the catalogue in one transaction; refuses to overwrite without `--reconcile` |
+| `scripts/catalog/load.ts` | Writes the catalogue in one transaction; refuses to overwrite without `--reconcile`; a reconcile that would change existing data needs `--accept-changes` |
+| `scripts/catalog/images.ts` | Image review workflow: stage (private), approve (move to public), reject (remove from public) |
 | `scripts/catalog/migrate.ts` | Applies migrations in order, recorded in `supabase_migrations.schema_migrations` |
 | `scripts/catalog/import.ts` | Importer command: dry run by default, `--apply` for the Supabase project |
 | `scripts/catalog/parity.ts` | Field-by-field comparison between the JSON catalogue and the database |
@@ -69,14 +70,18 @@ The `anon` and `authenticated` roles have no insert, update, delete or truncate 
 
 ## Storage
 
-Bucket `product-images`:
+Two buckets, separated by review status. Public buckets serve objects by URL without row-level security, so only approved files may sit in the public one.
 
-- public read (anyone with a link can load an object)
-- 2 MiB per file
-- only `image/webp`, `image/jpeg` and `image/png`
-- anonymous uploads, changes and deletes refused by policy
+| Bucket | Public | Holds | Who can read |
+|---|---|---|---|
+| `product-images` | yes | approved objects only | anyone with the object URL |
+| `product-images-pending` | no | pending and rejected objects | service role only |
 
-Upload new images with the service role (through the importer or an admin script), after recording their licence. Existing images remain at `/products/...` on the site, so their URLs do not change.
+- Anonymous users have no storage policy at all: they cannot list, upload, replace or delete in either bucket.
+- Database constraints tie each `product_images` row to its bucket: `approved` must be in `product-images`; `pending` and `rejected` must be in `product-images-pending`.
+- 2 MiB per file, only `image/webp`, `image/jpeg` and `image/png`.
+- Move images with `scripts/catalog/images.ts`. Each step that changes storage is undone if the database update fails. Approval needs a complete licence record (source, credit, licence, licence URL).
+- Existing images remain at `/products/...` on the site (they are not in Storage), so their URLs do not change.
 
 ## Environment variables
 
@@ -95,7 +100,8 @@ Upload new images with the service role (through the importer or an admin script
 ```powershell
 npm run catalog:import              # dry run: in-memory Postgres, no network, parity must pass
 npm run catalog:import -- --apply   # migrate and load the Supabase project (secrets from .env.supabase.local)
-npm run catalog:import -- --apply --reconcile   # required once the database already has products
+npm run catalog:import -- --apply --reconcile   # required once the database already has products (stops if it would change existing data)
+npm run catalog:import -- --apply --reconcile --accept-changes   # only after reviewing the changes it lists
 npm run catalog:export              # write the snapshot now (Supabase if configured, else JSON)
 npm run catalog:verify              # live checks: parity over the API, refused writes, storage round trip
 npm test                            # all tests, including the database tests
@@ -112,7 +118,7 @@ The importer never deletes a product. It runs in one transaction, and parity is 
 - Duplicates are refused by id, slug and brand-and-model.
 - Integrity rules: price status and amount, verified prices need a source, spec type and category, https links.
 - RLS: anonymous users read only published data, cannot write anything, cannot see drafts or pending images. The service role can write drafts.
-- Storage: the bucket policy allows anonymous reads and refuses anonymous uploads and deletes.
+- Storage: the public bucket serves approved objects only; the pending bucket is private; anonymous listing, upload, replace and delete are refused. `catalog:verify` checks each of these against the live project.
 - Website: the static build was compared with the previous build page by page (111 files). Titles, meta tags, canonical links, JSON-LD, image tags and visible text are identical.
 
 ## Known limits and decisions
@@ -123,13 +129,16 @@ The importer never deletes a product. It runs in one transaction, and parity is 
 - **Specifications are secondary sources.** The phone records come from Wikipedia infoboxes and are marked as such. They have not been checked against manufacturer pages.
 - **Locations stay in JSON.** They are site configuration, not product catalogue.
 - **Questionnaires and recommendation rules stay in code.** They are not catalogue data.
-- **The importer owns its rows.** Re-running with `--reconcile` replaces prices, specs, variants, retailers, ratings, sources and legacy images for the products in the JSON. It never deletes products, never touches approved storage images, and makes no change unless parity passes. After cutover, edit data in the database and do not re-run the importer without understanding this.
-- **TLS to the database.** The importer connects with certificate verification off, because the Supabase certificate is not in Node's trust store. The connection still uses TLS. Credentials come only from local, git-ignored configuration.
+- **The importer owns its rows.** Re-running with `--reconcile` replaces prices, specs, variants, retailers, ratings, sources and legacy images for the products in the JSON. It never deletes products, never changes a product's publication status, never touches reviewed (approved, pending or rejected) images, and keeps products that exist only in the database (it reports them).
+- **Reconcile is checked before it writes.** Before any write it compares the database with the JSON. If an existing product's published data differs, a product is not published, or a child table holds rows the import would replace (for example price history added by hand), it stops, lists the changes and writes nothing. Re-run with `--accept-changes` only after reviewing that list.
+- **Everything is one transaction.** Writes, the reconcile preflight and the parity check run together. Any failure rolls the whole load back. Migrations run first, each in its own transaction; a failure there leaves schema only, never product data.
+- **TLS to the database is verified.** The importer requires the Supabase root certificate (`SUPABASE_CA_CERT_PATH`) and refuses to connect without it. It never disables verification, and it ignores `sslmode` in the URL so a URL parameter cannot weaken TLS. Download the certificate from the Supabase dashboard (Project Settings, Database, SSL Configuration).
+- **Not verified with the Supabase CLI.** Migration tracking uses `supabase_migrations.schema_migrations` with the same columns the CLI uses, but `supabase db push` has not been run against this repository.
 
 ## Adding data after cutover
 
 1. Add or change rows in the database (Table Editor or SQL). Use `publication_status = 'published'` to show a product.
-2. For an image: upload to `product-images`, then insert a `product_images` row with `review_status = 'approved'`, its licence, credit and source URL.
+2. For an image: stage it with `scripts/catalog/images.ts` (private until approved), then approve it once its licence, credit and source URL are recorded. Approval moves it to the public bucket; rejection removes the public copy.
 3. Rebuild the site (push to `main`, or trigger the deploy hook).
 4. Run `npm run catalog:verify` to confirm anonymous access.
 

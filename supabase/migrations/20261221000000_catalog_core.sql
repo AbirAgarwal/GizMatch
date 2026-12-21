@@ -234,6 +234,13 @@ create table public.product_images (
   unique (product_id, position),
   check (num_nonnulls(storage_path, public_path) = 1),
   check (storage_path is null or storage_bucket is not null),
+  -- The bucket follows the review status. Only approved objects may sit in the public
+  -- bucket. Pending and rejected objects live in the private bucket, which has no
+  -- public access at all.
+  check (storage_bucket is null or storage_bucket in ('product-images', 'product-images-pending')),
+  check (review_status <> 'approved' or storage_bucket = 'product-images'),
+  check (review_status not in ('pending', 'rejected')
+    or (storage_bucket = 'product-images-pending' and storage_path is not null)),
   check (review_status <> 'legacy_unverified' or public_path is not null),
   check (review_status <> 'approved'
     or (storage_path is not null and credit is not null and license is not null

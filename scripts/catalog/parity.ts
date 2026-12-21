@@ -33,6 +33,14 @@ export interface ParityDifference {
 }
 
 /** Field-level comparison. Returns every difference found, or [] when they match. */
+/**
+ * The JSON governs only the legacy images it ships. Images approved through the review
+ * workflow are reviewed data, managed outside the JSON, so they are excluded from parity.
+ */
+export function jsonScope(products: Product[]): Product[] {
+  return products.map((p) => ({ ...p, images: p.images.filter((i) => i.reviewStatus === "legacy_unverified") }));
+}
+
 export function diffProducts(expected: Product[], actual: Product[]): ParityDifference[] {
   const differences: ParityDifference[] = [];
   if (expected.length !== actual.length) {

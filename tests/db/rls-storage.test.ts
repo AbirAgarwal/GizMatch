@@ -86,7 +86,7 @@ describe("row-level security for anon", () => {
   it("cannot see a pending image", async () => {
     await db.exec(`
       insert into public.product_images (product_id, position, storage_bucket, storage_path, alt, review_status)
-      select id, 9, 'product-images', 'pending/test.webp', 'pending', 'pending' from public.products where legacy_id = 'apple-iphone-16';
+      select id, 9, 'product-images-pending', 'pending/test.webp', 'pending', 'pending' from public.products where legacy_id = 'apple-iphone-16';
     `);
     const rows = await asRole<{ n: number }>(db, "anon",
       "select count(*)::int as n from public.product_images where review_status = 'pending'");
@@ -113,37 +113,87 @@ describe("the service role used by the importer", () => {
 });
 
 describe("product image storage", () => {
-  it("publishes the product-images bucket with a size limit and image types only", async () => {
-    const { rows } = await db.query<{ public: boolean; file_size_limit: number; allowed_mime_types: string[] }>(
-      "select public, file_size_limit, allowed_mime_types from storage.buckets where id = 'product-images'"
+  it("has a public bucket for approved images and a private bucket for everything else", async () => {
+    const { rows } = await db.query<{ id: string; public: boolean; file_size_limit: number; allowed_mime_types: string[] }>(
+      "select id, public, file_size_limit, allowed_mime_types from storage.buckets where id like 'product-images%' order by id"
     );
-    expect(rows).toHaveLength(1);
-    expect(rows[0].public).toBe(true);
-    expect(rows[0].file_size_limit).toBe(2097152);
-    expect(rows[0].allowed_mime_types).toEqual(["image/webp", "image/jpeg", "image/png"]);
+    expect(rows.map((r) => [r.id, r.public])).toEqual([
+      ["product-images", true],
+      ["product-images-pending", false],
+    ]);
+    for (const r of rows) {
+      expect(r.file_size_limit).toBe(2097152);
+      expect(r.allowed_mime_types).toEqual(["image/webp", "image/jpeg", "image/png"]);
+    }
   });
 
-  it("lets anon read objects in product-images", async () => {
-    await db.exec(`insert into storage.objects (bucket_id, name) values ('product-images', 'smartphones/test.webp')`);
-    const rows = await asRole<{ name: string }>(db, "anon", "select name from storage.objects where bucket_id = 'product-images'");
-    expect(rows.map((r) => r.name)).toContain("smartphones/test.webp");
+  it("grants anonymous and authenticated users no storage policy at all", async () => {
+    const { rows } = await db.query<{ policyname: string }>(
+      `select policyname from pg_policies
+       where schemaname = 'storage' and tablename = 'objects'
+         and (roles && array['anon'::name, 'authenticated'::name] or roles = array['public'::name])`
+    );
+    expect(rows).toEqual([]);
   });
 
-  it("refuses an anon upload", async () => {
+  it("stops anonymous users listing objects in either bucket", async () => {
+    await db.exec(`
+      insert into storage.objects (bucket_id, name) values ('product-images', 'approved/a.webp');
+      insert into storage.objects (bucket_id, name) values ('product-images-pending', 'pending/b.webp');
+    `);
+    const rows = await asRole<{ name: string }>(db, "anon", "select name from storage.objects where bucket_id like 'product-images%'");
+    expect(rows).toHaveLength(0);
+  });
+
+  it("refuses an anonymous upload", async () => {
     const message = await expectDenied(db, "anon",
-      "insert into storage.objects (bucket_id, name) values ('product-images', 'smartphones/hostile.webp')");
+      "insert into storage.objects (bucket_id, name) values ('product-images', 'approved/hostile.webp')");
     expect(message).toMatch(/row-level security|permission denied/);
   });
 
-  it("refuses an anon delete of a stored image", async () => {
+  it("refuses an anonymous delete, which removes nothing", async () => {
     await db.exec("set role anon");
     try {
-      const { rows } = await db.query("delete from storage.objects where bucket_id = 'product-images' returning name");
+      const { rows } = await db.query("delete from storage.objects where bucket_id like 'product-images%' returning name");
       expect(rows).toHaveLength(0);
     } finally {
       await db.exec("reset role");
     }
-    const rows = await asRole<{ n: number }>(db, "anon", "select count(*)::int as n from storage.objects where name = 'smartphones/test.webp'");
-    expect(rows[0].n).toBe(1);
+    const { rows } = await db.query<{ n: number }>("select count(*)::int as n from storage.objects where bucket_id like 'product-images%'");
+    expect(rows[0].n).toBe(2);
+  });
+});
+
+describe("image review status and bucket agree", () => {
+  const insertImage = (status: string, bucket: string | null, path: string | null, publicPath: string | null = null) =>
+    db.query(
+      `insert into public.product_images (product_id, position, storage_bucket, storage_path, public_path, alt, review_status,
+         source_url, credit, license, license_url)
+       select id, 20, $2, $3, $4, 'x', $1,
+         'https://example.com/source', 'Credit', 'CC BY 4.0', 'https://example.com/licence'
+       from public.products where legacy_id = 'samsung-galaxy-s25'`,
+      [status, bucket, path, publicPath]
+    );
+
+  it("refuses an approved image that sits in the private bucket", async () => {
+    await expect(insertImage("approved", "product-images-pending", "a/1.webp")).rejects.toThrow(/product_images_check/);
+  });
+
+  it("refuses a pending image in the public bucket", async () => {
+    await expect(insertImage("pending", "product-images", "a/2.webp")).rejects.toThrow(/product_images_check/);
+  });
+
+  it("refuses a rejected image in the public bucket", async () => {
+    await expect(insertImage("rejected", "product-images", "a/3.webp")).rejects.toThrow(/product_images_check/);
+  });
+
+  it("refuses an unknown bucket", async () => {
+    await expect(insertImage("pending", "some-other-bucket", "a/4.webp")).rejects.toThrow(/product_images_check/);
+  });
+
+  it("accepts a pending image in the private bucket, which anonymous users cannot see", async () => {
+    await insertImage("pending", "product-images-pending", "a/5.webp");
+    const rows = await asRole<{ n: number }>(db, "anon", "select count(*)::int as n from public.product_images where storage_path = 'a/5.webp'");
+    expect(rows[0].n).toBe(0);
   });
 });
