@@ -10,7 +10,7 @@
  * No secret is printed.
  */
 import { createClient } from "@supabase/supabase-js";
-import { loadLocalEnv } from "./db";
+import { loadLocalEnv, supabaseOrigin } from "./db";
 import { loadValidatedCatalog } from "./model";
 import { diffProducts, jsonScope } from "./parity";
 import type { Product } from "../../src/types";
@@ -32,7 +32,7 @@ const PROBE_PNG = Buffer.from(
 
 async function main() {
   loadLocalEnv(".env.supabase.local");
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL ? supabaseOrigin(process.env.NEXT_PUBLIC_SUPABASE_URL) : undefined;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) {
     console.error("Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (see .env.supabase.example).");

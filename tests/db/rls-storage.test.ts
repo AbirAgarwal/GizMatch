@@ -37,6 +37,19 @@ describe("row-level security for anon", () => {
     expect(rows.map((r) => r.product.id)).not.toContain("draft-test-phone");
   });
 
+  it("lets anon read the source of a published product", async () => {
+    const rows = await asRole<{ url: string }>(db, "anon",
+      "select s.url from public.sources s join public.product_sources ps on ps.source_id = s.id join public.products p on p.id = ps.product_id where p.legacy_id = 'samsung-galaxy-s21'");
+    expect(rows.map((r) => r.url)).toContain("https://en.wikipedia.org/wiki/Samsung_Galaxy_S21");
+  });
+
+  it("shows the source inside the public read model", async () => {
+    const rows = await asRole<{ product: { id: string; sources: { url: string }[] } }>(db, "anon",
+      "select product from public.catalog_products");
+    const phone = rows.find((r) => r.product.id === "samsung-galaxy-s21");
+    expect(phone?.product.sources.map((s) => s.url)).toContain("https://en.wikipedia.org/wiki/Samsung_Galaxy_S21");
+  });
+
   it("cannot see child rows of a draft product", async () => {
     await db.exec(`
       insert into public.prices (product_id, amount, price_status, observed_on, source_id)

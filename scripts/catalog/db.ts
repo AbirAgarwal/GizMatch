@@ -74,6 +74,18 @@ export async function prepareSupabaseLikeDatabase(db: SqlClient): Promise<void> 
 }
 
 /**
+ * NEXT_PUBLIC_SUPABASE_URL must be the project origin only, for example https://<ref>.supabase.co.
+ * A path such as /rest/v1/ breaks every request, so it is refused here with a clear message.
+ */
+export function supabaseOrigin(raw: string): string {
+  const url = new URL(raw);
+  if (url.protocol !== "https:" || url.pathname !== "/" || url.search || url.hash) {
+    throw new Error("NEXT_PUBLIC_SUPABASE_URL must be only https://<project-ref>.supabase.co, with no path");
+  }
+  return url.origin;
+}
+
+/**
  * TLS settings for the Supabase database. Certificate verification is always on. The
  * connection is checked against the Supabase root certificate, which the Supabase dashboard
  * provides per project (Project Settings → Database → SSL Configuration). Nothing here

@@ -16,7 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import type { Brand, Category, Product, Retailer } from "../../src/types";
-import { loadLocalEnv } from "./db";
+import { loadLocalEnv, supabaseOrigin } from "./db";
 import { loadValidatedCatalog } from "./model";
 
 export const SNAPSHOT_PATH = path.join(process.cwd(), "src", "generated", "catalog.snapshot.json");
@@ -131,7 +131,7 @@ export function assertSnapshot(snapshot: CatalogSnapshot): void {
 
 async function main() {
   loadLocalEnv(".env.supabase.local");
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL ? supabaseOrigin(process.env.NEXT_PUBLIC_SUPABASE_URL) : undefined;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   const configured = Boolean(url && key);
   const mode = process.env.CATALOG_SOURCE ?? (configured ? "supabase" : "json");
