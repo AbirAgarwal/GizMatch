@@ -1,0 +1,56 @@
+[
+  {
+    "variants": [],
+    "keywords": [],
+    "keyFeatures": [],
+    "pros": [],
+    "cons": [],
+    "startingPriceINR": null,
+    "priceStatus": "unavailable",
+    "announcedOn": null,
+    "releaseRegion": null,
+    "popularityRank": null,
+    "verifiedRating": null,
+    "categoryId": "smartphones",
+    "retailerIds": [],
+    "dataCompiledOn": "2026-12-21",
+    "id": "asus-rog-phone-8",
+    "slug": "asus-rog-phone-8",
+    "name": "Asus ROG Phone 8",
+    "brandId": "asus",
+    "model": "ROG Phone 8",
+    "launchedOn": "2024-01-18",
+    "status": "unknown",
+    "overview": "Asus ROG Phone 8 gaming Android phone released 18 January 2024. Infobox lists a Snapdragon 8 Gen 3 chipset, a 6.78-inch 1080 x 2400 165 Hz LTPO AMOLED display, 12/16/24 GB RAM, 256/512/1 TB storage and a 5500 mAh battery.",
+    "specs": {
+      "display_in": 6.78,
+      "display_type": "LTPO AMOLED",
+      "refresh_hz": 165,
+      "processor": "Qualcomm Snapdragon 8 Gen 3",
+      "processor_family": "Snapdragon",
+      "ram_gb": 12,
+      "storage_gb": 256,
+      "main_camera_mp": null,
+      "battery_mah": 5500,
+      "charging_w": null,
+      "wireless_charging": null,
+      "has_5g": true,
+      "os": "Android",
+      "weight_g": 225,
+      "dimensions_mm": "163.8 x 76.8 x 8.9",
+      "ip_rating": null
+    },
+    "source": {
+      "name": "Wikipedia (ROG Phone 8 infobox)",
+      "url": "https://en.wikipedia.org/wiki/ROG_Phone_8"
+    },
+    "sources": [
+      {
+        "covers": "release date and specifications (infobox)",
+        "title": "Wikipedia: ROG Phone 8",
+        "url": "https://en.wikipedia.org/wiki/ROG_Phone_8",
+        "checkedOn": "2026-12-21"
+      }
+    ]
+  }
+]

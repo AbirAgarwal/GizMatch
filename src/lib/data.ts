@@ -9,6 +9,7 @@ import smartwatchesJson from "@/data/products/smartwatches.json";
 import audioJson from "@/data/products/audio.json";
 import gamingJson from "@/data/products/gaming.json";
 import accessoriesJson from "@/data/products/accessories.json";
+import { PHONE_PRODUCTS } from "@/data/phones";
 import type {
   Brand,
   Category,
@@ -24,7 +25,7 @@ export const BRANDS = brandsJson as Brand[];
 export const RETAILERS = retailersJson as Retailer[];
 export const LOCATIONS = locationsJson as Location[];
 
-const RAW_PRODUCTS = [
+const RAW_PRODUCTS: Product[] = [
   ...(smartphonesJson as unknown as Product[]),
   ...(laptopsJson as unknown as Product[]),
   ...(tabletsJson as unknown as Product[]),
@@ -32,7 +33,13 @@ const RAW_PRODUCTS = [
   ...(audioJson as unknown as Product[]),
   ...(gamingJson as unknown as Product[]),
   ...(accessoriesJson as unknown as Product[]),
-];
+  ...PHONE_PRODUCTS,
+].map((p) => ({
+  ...p,
+  // Records written before price verification existed carry sample prices.
+  priceStatus: p.priceStatus ?? "sample",
+  popularityRank: p.popularityRank ?? null,
+}));
 
 /** Build retailer links using verified product URLs where available,
  * otherwise open a search for this specific product model.
@@ -99,13 +106,19 @@ export function getRetailer(id: string): Retailer | undefined {
   return RETAILERS.find((r) => r.id === id);
 }
 
+/** Price gap used to order similar products. Unpriced products sort after priced ones. */
+function priceDistance(a: Product, target: Product): number {
+  if (a.startingPriceINR === null || target.startingPriceINR === null) return Number.MAX_SAFE_INTEGER;
+  return Math.abs(a.startingPriceINR - target.startingPriceINR);
+}
+
 export function getSimilarProducts(product: Product, limit = 3): Product[] {
   return PRODUCTS.filter((p) => p.categoryId === product.categoryId && p.id !== product.id)
     .sort((a, b) => {
       const sameBrandA = a.brandId === product.brandId ? 1 : 0;
       const sameBrandB = b.brandId === product.brandId ? 1 : 0;
       if (sameBrandA !== sameBrandB) return sameBrandB - sameBrandA;
-      return Math.abs(a.startingPriceINR - product.startingPriceINR) - Math.abs(b.startingPriceINR - product.startingPriceINR);
+      return priceDistance(a, product) - priceDistance(b, product);
     })
     .slice(0, limit);
 }

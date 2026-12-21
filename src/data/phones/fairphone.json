@@ -1,0 +1,56 @@
+[
+  {
+    "variants": [],
+    "keywords": [],
+    "keyFeatures": [],
+    "pros": [],
+    "cons": [],
+    "startingPriceINR": null,
+    "priceStatus": "unavailable",
+    "announcedOn": null,
+    "releaseRegion": null,
+    "popularityRank": null,
+    "verifiedRating": null,
+    "categoryId": "smartphones",
+    "retailerIds": [],
+    "dataCompiledOn": "2026-12-21",
+    "id": "fairphone-5",
+    "slug": "fairphone-5",
+    "name": "Fairphone 5",
+    "brandId": "fairphone",
+    "model": "Fairphone 5",
+    "launchedOn": "2023-08-30",
+    "status": "discontinued",
+    "overview": "Fairphone 5 modular Android phone released 30 August 2023. Infobox lists a Qualcomm QCM6490 chipset, a 6.46-inch 90 Hz OLED display, 6/8 GB RAM, 128/256 GB storage and a 4200 mAh battery.",
+    "specs": {
+      "display_in": 6.46,
+      "display_type": "OLED",
+      "refresh_hz": 90,
+      "processor": "Qualcomm QCM6490",
+      "processor_family": "Snapdragon",
+      "ram_gb": 6,
+      "storage_gb": 128,
+      "main_camera_mp": null,
+      "battery_mah": 4200,
+      "charging_w": null,
+      "wireless_charging": null,
+      "has_5g": null,
+      "os": "Android",
+      "weight_g": 212,
+      "dimensions_mm": "161.6 x 75.83 x 9.6",
+      "ip_rating": null
+    },
+    "source": {
+      "name": "Wikipedia (Fairphone 5 infobox)",
+      "url": "https://en.wikipedia.org/wiki/Fairphone_5"
+    },
+    "sources": [
+      {
+        "covers": "release date and specifications (infobox)",
+        "title": "Wikipedia: Fairphone 5",
+        "url": "https://en.wikipedia.org/wiki/Fairphone_5",
+        "checkedOn": "2026-12-21"
+      }
+    ]
+  }
+]

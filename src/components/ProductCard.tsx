@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { Product, SpecValue } from "@/types";
-import { formatINR } from "@/lib/format";
+import { formatPrice } from "@/lib/format";
 import { getBrandName, getCategory } from "@/lib/data";
 import { useCompare, useWishlist } from "@/lib/storage";
 import { HeartIcon } from "@/components/icons";
@@ -119,7 +119,7 @@ export function ProductCard({ product }: { product: Product }) {
           <div className="flex items-end justify-between gap-2">
             <div>
               <p className="text-xs text-muted">From (reference price)</p>
-              <p className="text-lg font-bold text-ink">{formatINR(product.startingPriceINR)}</p>
+              <p className="text-lg font-bold text-ink">{formatPrice(product)}</p>
             </div>
             <Stars rating={product.verifiedRating} />
           </div>

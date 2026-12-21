@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import type { Product, SpecValue } from "@/types";
 import { CATEGORY_CONFIG } from "@/lib/catalog";
 import { PRODUCTS, getBrandName, getCategory, getProductById } from "@/lib/data";
-import { formatINR, formatValue } from "@/lib/format";
+import { formatPrice, formatValue } from "@/lib/format";
 import { COMPARE_LIMIT, useCompare } from "@/lib/storage";
 import { ProductVisual, EmptyState, SampleNotice } from "@/components/common";
 import { SaveButtons } from "@/components/ProductCard";
@@ -69,7 +69,7 @@ export function CompareView() {
     return new Set(vals).size > 1;
   };
 
-  const cheapest = products.reduce((best, p, i) => (p.startingPriceINR < products[best].startingPriceINR ? i : best), 0);
+  const cheapest = products.reduce((best, p, i) => (p.startingPriceINR !== null && (products[best].startingPriceINR === null || p.startingPriceINR < products[best].startingPriceINR) ? i : best), 0);
   const differences = fields.filter((f) => differs(f.key)).length;
 
   return (
@@ -110,7 +110,7 @@ export function CompareView() {
               <th scope="row" className="sticky left-0 z-10 bg-page p-3 text-left font-semibold">Reference price</th>
               {products.map((p, i) => (
                 <td key={p.id} className="border-b border-line p-3">
-                  <p className="text-lg font-bold">{formatINR(p.startingPriceINR)}</p>
+                  <p className="text-lg font-bold">{formatPrice(p)}</p>
                   {i === cheapest && products.length > 1 && (
                     <span className="mt-1 inline-block rounded-full bg-mint/15 px-2 py-0.5 text-xs font-semibold text-success">Best value on price</span>
                   )}

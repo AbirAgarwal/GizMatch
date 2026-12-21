@@ -1,18 +1,104 @@
 [
-  { "id": "apple", "name": "Apple", "origin": "International", "website": "https://www.apple.com/in/" },
-  { "id": "samsung", "name": "Samsung", "origin": "International", "website": "https://www.samsung.com/in/" },
-  { "id": "google", "name": "Google", "origin": "International", "website": "https://store.google.com/in" },
-  { "id": "oneplus", "name": "OnePlus", "origin": "International", "website": "https://www.oneplus.in/" },
-  { "id": "hp", "name": "HP", "origin": "International", "website": "https://www.hp.com/in-en/" },
-  { "id": "dell", "name": "Dell", "origin": "International", "website": "https://www.dell.com/en-in" },
-  { "id": "lenovo", "name": "Lenovo", "origin": "International", "website": "https://www.lenovo.com/in/en/" },
-  { "id": "asus", "name": "ASUS", "origin": "International", "website": "https://www.asus.com/in/" },
-  { "id": "acer", "name": "Acer", "origin": "International", "website": "https://www.acer.com/in-en" },
-  { "id": "garmin", "name": "Garmin", "origin": "International", "website": "https://www.garmin.co.in/" },
-  { "id": "sony", "name": "Sony", "origin": "International", "website": "https://www.sony.co.in/" },
-  { "id": "nintendo", "name": "Nintendo", "origin": "International", "website": "https://www.nintendo.com/" },
-  { "id": "microsoft", "name": "Microsoft", "origin": "International", "website": "https://www.xbox.com/en-IN" },
-  { "id": "logitech", "name": "Logitech", "origin": "International", "website": "https://www.logitech.com/en-in" },
-  { "id": "boat", "name": "boAt", "origin": "Indian", "website": "https://www.boat-lifestyle.com/" },
-  { "id": "nothing", "name": "Nothing", "origin": "International", "website": "https://in.nothing.tech/" }
+  {
+    "id": "apple",
+    "name": "Apple",
+    "origin": "International",
+    "website": "https://www.apple.com/in/"
+  },
+  {
+    "id": "samsung",
+    "name": "Samsung",
+    "origin": "International",
+    "website": "https://www.samsung.com/in/"
+  },
+  {
+    "id": "google",
+    "name": "Google",
+    "origin": "International",
+    "website": "https://store.google.com/in"
+  },
+  {
+    "id": "oneplus",
+    "name": "OnePlus",
+    "origin": "International",
+    "website": "https://www.oneplus.in/"
+  },
+  {
+    "id": "hp",
+    "name": "HP",
+    "origin": "International",
+    "website": "https://www.hp.com/in-en/"
+  },
+  {
+    "id": "dell",
+    "name": "Dell",
+    "origin": "International",
+    "website": "https://www.dell.com/en-in"
+  },
+  {
+    "id": "lenovo",
+    "name": "Lenovo",
+    "origin": "International",
+    "website": "https://www.lenovo.com/in/en/"
+  },
+  {
+    "id": "asus",
+    "name": "ASUS",
+    "origin": "International",
+    "website": "https://www.asus.com/in/"
+  },
+  {
+    "id": "acer",
+    "name": "Acer",
+    "origin": "International",
+    "website": "https://www.acer.com/in-en"
+  },
+  {
+    "id": "garmin",
+    "name": "Garmin",
+    "origin": "International",
+    "website": "https://www.garmin.co.in/"
+  },
+  {
+    "id": "sony",
+    "name": "Sony",
+    "origin": "International",
+    "website": "https://www.sony.co.in/"
+  },
+  {
+    "id": "nintendo",
+    "name": "Nintendo",
+    "origin": "International",
+    "website": "https://www.nintendo.com/"
+  },
+  {
+    "id": "microsoft",
+    "name": "Microsoft",
+    "origin": "International",
+    "website": "https://www.xbox.com/en-IN"
+  },
+  {
+    "id": "logitech",
+    "name": "Logitech",
+    "origin": "International",
+    "website": "https://www.logitech.com/en-in"
+  },
+  {
+    "id": "boat",
+    "name": "boAt",
+    "origin": "Indian",
+    "website": "https://www.boat-lifestyle.com/"
+  },
+  {
+    "id": "nothing",
+    "name": "Nothing",
+    "origin": "International",
+    "website": "https://in.nothing.tech/"
+  },
+  {
+    "id": "fairphone",
+    "name": "Fairphone",
+    "origin": "International",
+    "website": "https://www.fairphone.com/"
+  }
 ]

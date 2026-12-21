@@ -21,7 +21,7 @@ export function SearchResults() {
   }, [q]);
 
   const hits = useMemo(() => (q ? searchProducts(q).map((h) => h.product) : []), [q]);
-  const popular = useMemo(() => [...PRODUCTS].sort((a, b) => a.popularityRank - b.popularityRank).slice(0, 3), []);
+  const popular = useMemo(() => [...PRODUCTS].sort((a, b) => (a.popularityRank ?? 9999) - (b.popularityRank ?? 9999)).slice(0, 3), []);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10">

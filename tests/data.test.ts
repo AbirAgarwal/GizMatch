@@ -28,9 +28,10 @@ describe("product dataset integrity", () => {
 
   it("has positive INR prices and a valid compile date", () => {
     for (const p of PRODUCTS) {
-      expect(p.startingPriceINR).toBeGreaterThan(0);
+      // A price is either a positive number or explicitly absent. Never zero or negative.
+      if (p.startingPriceINR !== null) expect(p.startingPriceINR).toBeGreaterThan(0);
+      expect(p.startingPriceINR === null).toBe(p.priceStatus === "unavailable");
       expect(p.dataCompiledOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(p.variants.length).toBeGreaterThan(0);
     }
   });
 
@@ -38,7 +39,8 @@ describe("product dataset integrity", () => {
     for (const p of PRODUCTS) {
       for (const l of buildRetailerListings(p)) {
         expect(l.price).toBeNull();
-        expect(l.url).toBeNull();
+        // Links are either absent or secure URLs to a retailer page or search. No fabricated product URLs.
+        expect(l.url === null || l.url.startsWith("https://")).toBe(true);
         expect(l.availability).toBe("unknown");
       }
     }

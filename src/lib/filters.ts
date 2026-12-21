@@ -44,8 +44,11 @@ function matchesDefinition(p: Product, def: FilterDefinition, selected: string):
 export function applyFilters(products: Product[], state: FilterState, defs: FilterDefinition[]): Product[] {
   const activeDefs = defs.filter((d) => state.values[d.key] !== undefined && state.values[d.key] !== "");
   return products.filter((p) => {
-    if (state.budgetMin !== null && p.startingPriceINR < state.budgetMin) return false;
-    if (state.budgetMax !== null && p.startingPriceINR > state.budgetMax) return false;
+    // A budget can only be applied to a product with a verified price.
+    const hasBudget = state.budgetMin !== null || state.budgetMax !== null;
+    if (hasBudget && p.startingPriceINR === null) return false;
+    if (state.budgetMin !== null && (p.startingPriceINR as number) < state.budgetMin) return false;
+    if (state.budgetMax !== null && (p.startingPriceINR as number) > state.budgetMax) return false;
     if (state.brands.length && !state.brands.includes(p.brandId)) return false;
     if (state.status !== "all" && p.status !== state.status) return false;
     if (state.ratedOnly && !p.verifiedRating) return false;
@@ -59,10 +62,11 @@ export function applyFilters(products: Product[], state: FilterState, defs: Filt
 export function sortProducts(products: Product[], sort: SortValue): Product[] {
   const list = [...products];
   switch (sort) {
+    // Unpriced products always sort last, whichever direction is chosen.
     case "price-asc":
-      return list.sort((a, b) => a.startingPriceINR - b.startingPriceINR);
+      return list.sort((a, b) => comparePrice(a, b, "asc"));
     case "price-desc":
-      return list.sort((a, b) => b.startingPriceINR - a.startingPriceINR);
+      return list.sort((a, b) => comparePrice(a, b, "desc"));
     case "newest":
       return list.sort((a, b) => b.launchedOn.localeCompare(a.launchedOn));
     case "rating":
@@ -70,12 +74,32 @@ export function sortProducts(products: Product[], sort: SortValue): Product[] {
         const ra = a.verifiedRating?.score ?? -1;
         const rb = b.verifiedRating?.score ?? -1;
         if (ra !== rb) return rb - ra;
-        return a.popularityRank - b.popularityRank;
+        return compareRank(a, b);
       });
     case "popularity":
     default:
-      return list.sort((a, b) => a.popularityRank - b.popularityRank);
+      return list.sort((a, b) => compareRank(a, b));
   }
+}
+
+/** Orders by price; products without a verified price always come last. */
+export function comparePrice(a: Product, b: Product, direction: "asc" | "desc"): number {
+  const pa = a.startingPriceINR;
+  const pb = b.startingPriceINR;
+  if (pa === null && pb === null) return 0;
+  if (pa === null) return 1;
+  if (pb === null) return -1;
+  return direction === "asc" ? pa - pb : pb - pa;
+}
+
+/** Orders by editorial rank; unranked products come last. */
+function compareRank(a: Product, b: Product): number {
+  const ra = a.popularityRank;
+  const rb = b.popularityRank;
+  if (ra === null && rb === null) return 0;
+  if (ra === null) return 1;
+  if (rb === null) return -1;
+  return ra - rb;
 }
 
 export function activeFilterChips(state: FilterState, defs: FilterDefinition[]): ActiveFilterChip[] {

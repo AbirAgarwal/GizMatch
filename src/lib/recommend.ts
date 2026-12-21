@@ -677,7 +677,12 @@ export function scoreProduct(p: Product, criteria: Criterion[]): RecommendationS
 export function recommend(categoryId: CategoryId, answers: Answers, products: Product[]): RecommendationResult {
   const budgetMax = Number(get(answers, "budget") ?? Number.POSITIVE_INFINITY);
   const inCategory = products.filter((p) => p.categoryId === categoryId);
-  const candidates = inCategory.filter((p) => p.startingPriceINR <= budgetMax);
+  // With a budget, only products with a verified price can be checked against it.
+  const candidates = inCategory.filter(
+    (p) =>
+      !Number.isFinite(budgetMax) ||
+      (p.startingPriceINR !== null && p.startingPriceINR <= budgetMax)
+  );
   if (candidates.length === 0) {
     return {
       ok: false,
@@ -691,7 +696,8 @@ export function recommend(categoryId: CategoryId, answers: Answers, products: Pr
     criteria.push({
       weight: 0.7,
       test: (p) => {
-        const headroom = Math.max(0, Math.min(1, (budgetMax - p.startingPriceINR) / budgetMax));
+        const price = p.startingPriceINR ?? budgetMax;
+        const headroom = Math.max(0, Math.min(1, (budgetMax - price) / budgetMax));
         const score = 0.4 + 0.6 * headroom;
         return {
           score,

@@ -10,7 +10,7 @@ import {
   getRetailer,
   getSimilarProducts,
 } from "@/lib/data";
-import { formatDate, formatINR, formatValue } from "@/lib/format";
+import { formatDate, formatINR, formatPrice, formatValue } from "@/lib/format";
 import { CATEGORY_CONFIG } from "@/lib/catalog";
 import {
   ProductVisual,
@@ -42,7 +42,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   const brand = getBrandName(p.brandId);
   const title = `${p.name} Specs, Features & Alternatives | ${brand}`;
-  const description = `${p.name} by ${brand}: specifications, key features, pros and cons, reference price from ${formatINR(p.startingPriceINR)} and similar products on GizMatch.`;
+  const priceText = p.startingPriceINR !== null && p.priceStatus === "verified" ? `, starting price ${formatPrice(p)}` : "";
+  const description = `${p.name} by ${brand}: specifications, key features${priceText} and similar products on GizMatch.`;
 
   return {
     title,
@@ -167,7 +168,7 @@ export default async function ProductPage({ params }: Params) {
             </p>
 
             <p className="mt-1 text-3xl font-bold">
-              {formatINR(product.startingPriceINR)}
+              {formatPrice(product)}
               <span className="text-base font-normal text-muted">
                 {" "}onwards
               </span>

@@ -1,0 +1,110 @@
+[
+  {
+    "variants": [],
+    "keywords": [],
+    "keyFeatures": [],
+    "pros": [],
+    "cons": [],
+    "startingPriceINR": null,
+    "priceStatus": "unavailable",
+    "announcedOn": null,
+    "releaseRegion": null,
+    "popularityRank": null,
+    "verifiedRating": null,
+    "categoryId": "smartphones",
+    "retailerIds": [],
+    "dataCompiledOn": "2026-12-21",
+    "id": "sony-xperia-1-v",
+    "slug": "sony-xperia-1-v",
+    "name": "Sony Xperia 1 V",
+    "brandId": "sony",
+    "model": "Xperia 1 V",
+    "launchedOn": "2023-05-11",
+    "status": "unknown",
+    "overview": "Sony Xperia 1 V Android flagship released 11 May 2023. Infobox lists a Snapdragon 8 Gen 2 chipset, 187 g weight and Android 13 at launch.",
+    "specs": {
+      "display_in": null,
+      "display_type": null,
+      "refresh_hz": null,
+      "processor": "Qualcomm Snapdragon 8 Gen 2",
+      "processor_family": "Snapdragon",
+      "ram_gb": null,
+      "storage_gb": null,
+      "main_camera_mp": null,
+      "battery_mah": null,
+      "charging_w": null,
+      "wireless_charging": null,
+      "has_5g": true,
+      "os": "Android",
+      "weight_g": 187,
+      "dimensions_mm": "165 x 71 x 8.2",
+      "ip_rating": null
+    },
+    "source": {
+      "name": "Wikipedia (Sony Xperia 1 V infobox)",
+      "url": "https://en.wikipedia.org/wiki/Sony_Xperia_1_V"
+    },
+    "sources": [
+      {
+        "covers": "release date and specifications (infobox)",
+        "title": "Wikipedia: Sony Xperia 1 V",
+        "url": "https://en.wikipedia.org/wiki/Sony_Xperia_1_V",
+        "checkedOn": "2026-12-21"
+      }
+    ]
+  },
+  {
+    "variants": [],
+    "keywords": [],
+    "keyFeatures": [],
+    "pros": [],
+    "cons": [],
+    "startingPriceINR": null,
+    "priceStatus": "unavailable",
+    "announcedOn": null,
+    "releaseRegion": null,
+    "popularityRank": null,
+    "verifiedRating": null,
+    "categoryId": "smartphones",
+    "retailerIds": [],
+    "dataCompiledOn": "2026-12-21",
+    "id": "sony-xperia-5-v",
+    "slug": "sony-xperia-5-v",
+    "name": "Sony Xperia 5 V",
+    "brandId": "sony",
+    "model": "Xperia 5 V",
+    "launchedOn": "2023-10-13",
+    "status": "unknown",
+    "overview": "Sony Xperia 5 V compact Android phone released 13 October 2023. Infobox lists a Snapdragon 8 Gen 2 chipset, 8 GB LPDDR5X RAM, 128/256 GB storage, a 5000 mAh battery and 182 g weight.",
+    "specs": {
+      "display_in": null,
+      "display_type": null,
+      "refresh_hz": null,
+      "processor": "Qualcomm Snapdragon 8 Gen 2",
+      "processor_family": "Snapdragon",
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "main_camera_mp": null,
+      "battery_mah": 5000,
+      "charging_w": null,
+      "wireless_charging": null,
+      "has_5g": true,
+      "os": "Android",
+      "weight_g": 182,
+      "dimensions_mm": "154 x 68 x 8.6",
+      "ip_rating": null
+    },
+    "source": {
+      "name": "Wikipedia (Sony Xperia 5 V infobox)",
+      "url": "https://en.wikipedia.org/wiki/Sony_Xperia_5_V"
+    },
+    "sources": [
+      {
+        "covers": "release date and specifications (infobox)",
+        "title": "Wikipedia: Sony Xperia 5 V",
+        "url": "https://en.wikipedia.org/wiki/Sony_Xperia_5_V",
+        "checkedOn": "2026-12-21"
+      }
+    ]
+  }
+]

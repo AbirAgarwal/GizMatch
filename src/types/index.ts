@@ -62,6 +62,28 @@ export interface Variant {
   priceINR: number;
 }
 
+export interface SourceRecord {
+  /** What this source supports, e.g. "release date", "specifications". */
+  covers: string;
+  title: string;
+  url: string;
+  /** Date the page was checked (YYYY-MM-DD). */
+  checkedOn: string;
+}
+
+export interface ProductImage {
+  src: string;
+  alt: string;
+  /** Page where the image was obtained. */
+  sourceUrl: string;
+  /** Name of the image author or rights holder. */
+  credit: string;
+  /** Licence name, e.g. "CC BY-SA 4.0" or "Public domain". */
+  license: string;
+  /** Link to the licence or the file's licence page. */
+  licenseUrl: string;
+}
+
 export interface Product {
   id: string;
   slug: string;
@@ -74,18 +96,37 @@ export interface Product {
   keyFeatures: string[];
   pros: string[];
   cons: string[];
-  startingPriceINR: number;
+  /**
+   * Starting price in INR, or null when no verified Indian price exists.
+   * Never invent a price: null means "not verified". See `priceStatus`.
+   */
+  startingPriceINR: number | null;
+  /**
+   * "sample": illustrative value from the original dataset, not verified.
+   * "verified": taken from a cited source (see `sources`).
+   * "unavailable": no verified price; startingPriceINR is null.
+   */
+  priceStatus: "sample" | "verified" | "unavailable";
   variants: Variant[];
   /** Launch date, YYYY-MM-DD. Used for the "Newest" sort. */
   launchedOn: string;
   /** Curated editorial popularity rank (1 = most popular). */
-  popularityRank: number;
+  /** Editorial popularity rank (1 = most popular). Null when not ranked; ranked products sort first. */
+  popularityRank: number | null;
+  /** Official announcement date, YYYY-MM-DD. Distinct from `launchedOn` (release). Null when unknown. */
+  announcedOn?: string | null;
+  /** Region or market the record describes, e.g. "Global", "India", "China". Null when unknown. */
+  releaseRegion?: string | null;
+  /** Genuine product photos with licence details. Empty when none is verified; the UI shows a placeholder. */
+  images?: ProductImage[];
+  /** Per-record sources used for the specification and release data. */
+  sources?: SourceRecord[];
   /** Verified third-party or manufacturer rating. Null when not verified. */
   verifiedRating: { score: number; scale: 5; source: string } | null;
   retailerRatings?: RetailerRating[];
   qualityRatings?: QualityRating[];
   /** Whether the model is a current catalogue model or discontinued. */
-  status: "current" | "discontinued";
+  status: "current" | "discontinued" | "unknown";
   specs: Record<string, SpecValue>;
   /** Retailer ids where this product is sold. Listings are built from these. */
   retailerIds: string[];

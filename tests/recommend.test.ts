@@ -77,7 +77,12 @@ describe("filters and sorting", () => {
 
   it("budget filter keeps products inside the range", () => {
     const out = applyFilters(phones, { ...EMPTY_FILTERS, budgetMin: 50000, budgetMax: 85000 }, defs);
-    expect(out.every((p) => p.startingPriceINR >= 50000 && p.startingPriceINR <= 85000)).toBe(true);
+    expect(out.every((p) => (p.startingPriceINR ?? -1) >= 50000 && (p.startingPriceINR ?? -1) <= 85000)).toBe(true);
+  });
+
+  it("a budget excludes products without a verified price", () => {
+    const out = applyFilters(phones, { ...EMPTY_FILTERS, budgetMax: 10000000 }, defs);
+    expect(out.every((p) => p.startingPriceINR !== null)).toBe(true);
   });
 
   it("combines multiple filters", () => {
@@ -98,8 +103,22 @@ describe("filters and sorting", () => {
   it("price sort orders ascending and descending", () => {
     const asc = sortProducts(phones, "price-asc");
     const desc = sortProducts(phones, "price-desc");
-    expect(asc[0].startingPriceINR).toBeLessThanOrEqual(asc[asc.length - 1].startingPriceINR);
-    expect(desc[0].startingPriceINR).toBeGreaterThanOrEqual(desc[desc.length - 1].startingPriceINR);
+    const priced = (list: typeof phones) => list.filter((p) => p.startingPriceINR !== null);
+    const ascPriced = priced(asc).map((p) => p.startingPriceINR as number);
+    const descPriced = priced(desc).map((p) => p.startingPriceINR as number);
+    expect(ascPriced).toEqual([...ascPriced].sort((a, b) => a - b));
+    expect(descPriced).toEqual([...descPriced].sort((a, b) => b - a));
+  });
+
+  it("unpriced products sort last in both price directions", () => {
+    const withUnpriced = [
+      { ...phones[0], id: "x-a", startingPriceINR: null, priceStatus: "unavailable" as const },
+      ...phones,
+    ];
+    for (const sort of ["price-asc", "price-desc"] as const) {
+      const out = sortProducts(withUnpriced, sort);
+      expect(out[out.length - 1].startingPriceINR).toBeNull();
+    }
   });
 
   it("highest rated puts unrated products last without inventing ratings", () => {

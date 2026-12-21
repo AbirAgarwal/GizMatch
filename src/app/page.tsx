@@ -44,7 +44,7 @@ function ProductRow({ items }: { items: typeof PRODUCTS }) {
 }
 
 export default function HomePage() {
-  const trending = [...PRODUCTS].sort((a, b) => a.popularityRank - b.popularityRank).slice(0, 4);
+  const trending = [...PRODUCTS].sort((a, b) => (a.popularityRank ?? 9999) - (b.popularityRank ?? 9999)).slice(0, 4);
   const recent = [...PRODUCTS].sort((a, b) => b.launchedOn.localeCompare(a.launchedOn)).slice(0, 4);
   const phones = getProductsByCategory("smartphones").slice(0, 4);
   const laptops = getProductsByCategory("laptops").slice(0, 4);

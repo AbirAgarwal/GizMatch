@@ -92,7 +92,7 @@ export function searchProducts(query: string, categoryId?: CategoryId): SearchHi
       hits.push({ product: item.product, score: total });
     }
   }
-  return hits.sort((a, b) => b.score - a.score || a.product.popularityRank - b.product.popularityRank);
+  return hits.sort((a, b) => b.score - a.score || (a.product.popularityRank ?? 9999) - (b.product.popularityRank ?? 9999));
 }
 
 export interface Suggestion {

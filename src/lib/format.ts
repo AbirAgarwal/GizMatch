@@ -29,3 +29,13 @@ export function formatDate(iso: string): string {
   if (Number.isNaN(d.getTime())) return iso;
   return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
+
+/**
+ * Display price for a product. Null means no verified price. Sample prices are labelled
+ * so they are never presented as verified figures.
+ */
+export function formatPrice(product: { startingPriceINR: number | null; priceStatus: "sample" | "verified" | "unavailable" }): string {
+  if (product.startingPriceINR === null || product.priceStatus === "unavailable") return "Price not verified";
+  const amount = formatINR(product.startingPriceINR);
+  return product.priceStatus === "sample" ? `${amount} (sample)` : amount;
+}
