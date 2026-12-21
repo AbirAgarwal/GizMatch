@@ -1,3 +1,16 @@
+export interface RetailerRating {
+  retailerId: string;
+  score: number;
+  reviewCount: number;
+  productUrl: string;
+  lastVerified: string;
+}
+
+export interface QualityRating {
+  label: string;
+  score: number;
+}
+
 export type CategoryId =
   | "smartphones"
   | "laptops"
@@ -69,6 +82,8 @@ export interface Product {
   popularityRank: number;
   /** Verified third-party or manufacturer rating. Null when not verified. */
   verifiedRating: { score: number; scale: 5; source: string } | null;
+  retailerRatings?: RetailerRating[];
+  qualityRatings?: QualityRating[];
   /** Whether the model is a current catalogue model or discontinued. */
   status: "current" | "discontinued";
   specs: Record<string, SpecValue>;

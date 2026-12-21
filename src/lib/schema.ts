@@ -1,11 +1,18 @@
-import { SITE_URL } from "@/app/layout";
+import { SITE_URL } from "@/lib/site";
 import type { Category, Product } from "@/types";
 import { getBrandName, getCategory } from "@/lib/data";
 
 /** Names people search for, used as alternate names so search engines link them to GizMatch. */
-export const SITE_ALTERNATE_NAMES = ["GizMatch", "Giz Match", "Gizmatch", "GizMatch India", "Giz"];
+export const SITE_ALTERNATE_NAMES = [
+  "GizMatch",
+  "Giz Match",
+  "Gizmatch",
+  "GizMatch India",
+  "Giz",
+];
 
-const TANTRAYANTRA_URL = "https://tantrayantra.github.io/tantrayantra-website/";
+const TANTRAYANTRA_URL =
+  "https://tantrayantra.github.io/tantrayantra-website/";
 
 /** Plain-language search terms for each category, used in titles and descriptions. */
 export const CATEGORY_SEARCH_TERMS: Record<string, string> = {
@@ -36,7 +43,10 @@ export function websiteSchema() {
     publisher: { "@id": `${SITE_URL}/#organization` },
     potentialAction: {
       "@type": "SearchAction",
-      target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/search?q={search_term_string}` },
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
+      },
       "query-input": "required name=search_term_string",
     },
   };
@@ -51,13 +61,20 @@ export function organizationSchema() {
     alternateName: SITE_ALTERNATE_NAMES,
     url: SITE_URL,
     logo: absoluteUrl("/branding/logo/GizMatch_Primary_Light_Exact.png"),
-    description: "GizMatch is an electronics discovery and comparison platform for Indian consumers.",
+    description:
+      "GizMatch is an electronics discovery and comparison platform for Indian consumers.",
     areaServed: "IN",
-    parentOrganization: { "@type": "Organization", name: "TantraYantra", url: TANTRAYANTRA_URL },
+    parentOrganization: {
+      "@type": "Organization",
+      name: "TantraYantra",
+      url: TANTRAYANTRA_URL,
+    },
   };
 }
 
-export function breadcrumbSchema(items: { name: string; path: string }[]) {
+export function breadcrumbSchema(
+  items: { name: string; path: string }[],
+) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -72,6 +89,7 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
 
 export function categorySchema(category: Category, products: Product[]) {
   const path = category.path;
+
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -94,6 +112,7 @@ export function categorySchema(category: Category, products: Product[]) {
 
 export function productSchema(product: Product) {
   const category = getCategory(product.categoryId);
+
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -101,7 +120,10 @@ export function productSchema(product: Product) {
     model: product.model,
     description: product.overview,
     url: absoluteUrl(`/product/${product.slug}`),
-    brand: { "@type": "Brand", name: getBrandName(product.brandId) },
+    brand: {
+      "@type": "Brand",
+      name: getBrandName(product.brandId),
+    },
     category: category?.name,
     releaseDate: product.launchedOn,
   };

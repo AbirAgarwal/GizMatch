@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -22,6 +21,7 @@ import {
   ButtonLink,
 } from "@/components/common";
 import { ProductGallery } from "@/components/ProductGallery";
+import { RatingMeter } from "@/components/RatingMeter";
 import { SaveButtons, ProductCard } from "@/components/ProductCard";
 import { ChevronRight } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
@@ -278,6 +278,12 @@ export default async function ProductPage({ params }: Params) {
           . Compiled {formatDate(product.dataCompiledOn)}.
         </p>
       </section>
+
+      {/* Ratings and product quality */}
+      <RatingMeter
+        retailerRatings={product.retailerRatings}
+        qualityRatings={product.qualityRatings}
+      />
 
       <section aria-labelledby="retailers" className="mt-12">
         <h2 className="text-xl font-bold">Where to buy</h2>
