@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/common";
 import { WishlistView } from "@/components/WishlistView";
 
 export const metadata: Metadata = {
   title: "Wishlist",
   description: "Your saved electronics on GizMatch. Saved items are stored in this browser only.",
+  // Own canonical, so the page does not inherit the home page's. It is noindex as well.
+  alternates: { canonical: "/wishlist" },
+  openGraph: pageOpenGraph({
+    title: "Wishlist",
+    description: "Your saved electronics on GizMatch. Saved items are stored in this browser only.",
+    path: "/wishlist",
+  }),
   robots: { index: false, follow: true },
 };
 

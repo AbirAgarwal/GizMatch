@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/seo";
 import { BRANDS, CATEGORIES, PRODUCTS, getProductsByCategory } from "@/lib/data";
 import { SearchBox } from "@/components/SearchBox";
 import { CategoryIcon, ScaleIcon, ChevronRight } from "@/components/icons";
@@ -13,6 +14,11 @@ export const metadata: Metadata = {
   description:
     "GizMatch (Giz Match) helps you compare mobile phones, laptops, tablets, smartwatches, headphones, gaming consoles and accessories in India. Filter by budget and specs, and get a personalised match.",
   alternates: { canonical: "/" },
+  openGraph: pageOpenGraph({
+    title: "GizMatch: Compare Mobile Phones, Laptops & Electronics in India",
+    description: "Compare mobile phones, laptops, tablets, smartwatches, headphones, gaming consoles and accessories in India.",
+    path: "/",
+  }),
 };
 
 function Section({ id, title, action, children }: { id: string; title: string; action?: { href: string; label: string }; children: React.ReactNode }) {

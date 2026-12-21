@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/seo";
 import { CATEGORIES } from "@/lib/data";
 import { CategoryIcon } from "@/components/icons";
 import { Breadcrumbs } from "@/components/common";
@@ -8,6 +9,11 @@ export const metadata: Metadata = {
   title: "Find your perfect match",
   description: "Pick a category and answer a few questions to get personalised electronics recommendations on GizMatch.",
   alternates: { canonical: "/find" },
+  openGraph: pageOpenGraph({
+    title: "Find your perfect match",
+    description: "Pick a category and answer a few questions to get personalised electronics recommendations on GizMatch.",
+    path: "/find",
+  }),
 };
 
 export default function FindIndexPage() {

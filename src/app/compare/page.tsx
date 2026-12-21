@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/common";
 import { CompareView } from "@/components/CompareView";
 
@@ -6,6 +7,11 @@ export const metadata: Metadata = {
   title: "Compare products",
   description: "Compare up to three electronics side by side: specifications, reference prices, pros, cons and differences.",
   alternates: { canonical: "/compare" },
+  openGraph: pageOpenGraph({
+    title: "Compare products",
+    description: "Compare up to three electronics side by side: specifications, reference prices, pros, cons and differences.",
+    path: "/compare",
+  }),
   robots: { index: false, follow: true },
 };
 

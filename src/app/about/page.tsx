@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/seo";
 import Link from "next/link";
 import { Breadcrumbs, ButtonLink } from "@/components/common";
 import { TANTRAYANTRA_URL } from "@/components/Footer";
@@ -9,6 +10,11 @@ export const metadata: Metadata = {
   title: "About GizMatch",
   description: "What GizMatch does, why it exists and how it helps Indian consumers choose electronics. A product developed under TantraYantra.",
   alternates: { canonical: "/about" },
+  openGraph: pageOpenGraph({
+    title: "About GizMatch",
+    description: "What GizMatch does, why it exists and how it helps Indian consumers choose electronics. A product developed under TantraYantra.",
+    path: "/about",
+  }),
 };
 
 export default function AboutPage() {

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/seo";
 import { CATEGORIES, getBrandsForCategory, getCategory, getProductsByCategory } from "@/lib/data";
 import { ProductBrowser } from "@/components/ProductBrowser";
 import { Breadcrumbs, ButtonLink, SampleNotice } from "@/components/common";
@@ -25,7 +26,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: `Compare ${c.name} in India: Specs, Prices & Best Matches`,
     description: `Compare ${CATEGORY_SEARCH_TERMS[c.id] ?? c.name} in India side by side. Filter by budget, brand and specs, and get personalised matches on GizMatch.`,
     alternates: { canonical: c.path },
-    openGraph: { title: `Compare ${c.name} in India | GizMatch`, description: c.description },
+    openGraph: pageOpenGraph({
+      title: `Compare ${c.name} in India | GizMatch`,
+      description: c.description,
+      path: c.path,
+    }),
   };
 }
 

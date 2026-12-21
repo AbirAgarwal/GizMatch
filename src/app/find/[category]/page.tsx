@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/seo";
 import { CATEGORIES, getCategory } from "@/lib/data";
 import { QUESTIONNAIRES } from "@/lib/questionnaires";
 import { QuestionnaireWizard } from "@/components/QuestionnaireWizard";
@@ -22,6 +23,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: `Find your perfect match: ${c.name}`,
     description: `Answer a few questions and get the three best ${c.name.toLowerCase()} matches, with reasons, strengths and weaknesses.`,
     alternates: { canonical: `/find/${c.id}` },
+    openGraph: pageOpenGraph({
+      title: `Find your perfect match: ${c.name}`,
+      description: `Answer a few questions and get the three best ${c.name.toLowerCase()} matches, with reasons, strengths and weaknesses.`,
+      path: `/find/${c.id}`,
+    }),
   };
 }
 

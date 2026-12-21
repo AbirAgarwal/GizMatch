@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/seo";
 import {
   PRODUCTS,
   buildRetailerListings,
@@ -45,15 +46,19 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const priceText = p.startingPriceINR !== null && p.priceStatus === "verified" ? `, starting price ${formatPrice(p)}` : "";
   const description = `${p.name} by ${brand}: specifications, key features${priceText} and similar products on GizMatch.`;
 
+  const ogImage = p.images.find((i) => i.src);
+
   return {
     title,
     description,
     alternates: { canonical: `/product/${p.slug}` },
-    openGraph: {
+    openGraph: pageOpenGraph({
       title: `${p.name} | GizMatch`,
       description,
+      path: `/product/${p.slug}`,
       type: "article",
-    },
+      image: ogImage?.src ? { url: ogImage.src, alt: `${p.name} by ${brand}` } : undefined,
+    }),
   };
 }
 

@@ -48,9 +48,8 @@ export const metadata: Metadata = {
     description:
       "Discover, compare and choose electronics by your needs and budget.",
   },
-  alternates: {
-    canonical: "/",
-  },
+  // No site-wide canonical here. A page without its own canonical would inherit the home page's,
+  // which tells search engines that every such page is a copy of the home page.
 };
 
 export const viewport: Viewport = {
