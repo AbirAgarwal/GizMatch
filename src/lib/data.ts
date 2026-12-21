@@ -34,20 +34,36 @@ const RAW_PRODUCTS = [
   ...(accessoriesJson as unknown as Product[]),
 ];
 
-/** Retailer listings are built from `retailerIds`. Prices are not captured yet, so none are invented. */
+/** Build retailer links using verified product URLs where available,
+ * otherwise open a search for this specific product model.
+ * Prices and availability are not invented.
+ */
 export function buildRetailerListings(product: Product): RetailerListing[] {
   return product.retailerIds
     .map((id) => RETAILERS.find((r) => r.id === id))
     .filter((r): r is Retailer => Boolean(r))
-    .map((r) => ({
-      retailerId: r.id,
-      price: null,
-      offer: null,
-      availability: "unknown" as const,
-      delivery: null,
-      lastUpdated: product.dataCompiledOn,
-      url: null,
-    }));
+    .map((r) => {
+      const query = encodeURIComponent(`${product.name} ${product.model}`);
+      const searchUrls: Record<string, string> = {
+        "amazon-in": `https://www.amazon.in/s?k=${query}`,
+        flipkart: `https://www.flipkart.com/search?q=${query}`,
+        croma: `https://www.croma.com/searchB?q=${query}`,
+        "reliance-digital": `https://www.reliancedigital.in/search?q=${query}`,
+      };
+      const verifiedUrl = product.retailerRatings?.find(
+        (rating) => rating.retailerId === r.id
+      )?.productUrl;
+
+      return {
+        retailerId: r.id,
+        price: null,
+        offer: null,
+        availability: "unknown" as const,
+        delivery: null,
+        lastUpdated: product.dataCompiledOn,
+        url: verifiedUrl ?? searchUrls[r.id] ?? r.homepage,
+      };
+    });
 }
 
 export const PRODUCTS: Product[] = RAW_PRODUCTS;
