@@ -9,6 +9,9 @@ next-env.d.ts
 # testing
 coverage/
 
+# generated at build time from the Supabase catalogue (never commit)
+src/generated/
+
 # secrets
 .env
 .env*.local
@@ -29,3 +32,6 @@ npm-debug.log*
 
 .vercel
 .env*
+
+# documented variable names only (no values)
+!.env.supabase.example

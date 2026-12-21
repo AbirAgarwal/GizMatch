@@ -140,7 +140,7 @@ export default async function ProductPage({ params }: Params) {
       <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
         <div>
           <ProductGallery
-            productId={product.id}
+            images={product.images}
             productName={product.name}
           />
         </div>

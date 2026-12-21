@@ -8,39 +8,7 @@ export function ProductVisual({ product, size = "md" }: { product: Product; size
   const box = size === "lg" ? "aspect-[4/3]" : size === "sm" ? "aspect-[16/10]" : "aspect-[4/3]";
   const icon = size === "lg" ? "h-20 w-20" : size === "sm" ? "h-8 w-8" : "h-14 w-14";
 
-  const productImages: Record<string, string> = {
-    "apple-iphone-16": "/products/smartphones/apple-iphone-16.png",
-    "samsung-galaxy-s25": "/products/smartphones/samsung-galaxy-s25.png",
-    "google-pixel-9": "/products/smartphones/google-pixel-9.png",
-    "oneplus-13r": "/products/smartphones/oneplus-13r.png",
-
-    "apple-macbook-air-13-m4": "/products/laptops/apple-macbook-air-13-m4.jpg",
-    "hp-pavilion-15": "/products/laptops/hp-pavilion-15.jpg",
-    "lenovo-ideapad-slim-3": "/products/laptops/lenovo-ideapad-slim-3.jpg",
-    "asus-rog-strix-g16": "/products/laptops/asus-rog-strix-g16.jpg",
-
-    "apple-ipad-air-11-m3": "/products/tablets/apple-ipad-air-11-m3.jpg",
-    "apple-ipad-11": "/products/tablets/apple-ipad-11.jpg",
-    "samsung-galaxy-tab-s9-fe": "/products/tablets/samsung-galaxy-tab-s9-fe.jpg",
-
-    "apple-watch-series-10": "/products/smartwatches/apple-watch-series-10.jpg",
-    "samsung-galaxy-watch-7": "/products/smartwatches/samsung-galaxy-watch-7.jpg",
-    "garmin-venu-3": "/products/smartwatches/garmin-venu-3.jpg",
-
-    "sony-wh-1000xm5": "/products/audio/sony-wh-1000xm5.jpg",
-    "apple-airpods-pro-2-usb-c": "/products/audio/apple-airpods-pro-2-usb-c.jpg",
-    "sony-wf-1000xm5": "/products/audio/sony-wf-1000xm5.jpg",
-
-    "sony-playstation-5-slim": "/products/gaming/sony-playstation-5-slim.jpg",
-    "microsoft-xbox-series-s-512": "/products/gaming/microsoft-xbox-series-s-512.jpg",
-    "nintendo-switch-oled": "/products/gaming/nintendo-switch-oled.jpg",
-
-    "logitech-mx-master-3s": "/products/accessories/logitech-mx-master-3s.jpg",
-    "logitech-g-pro-x-superlight-2": "/products/accessories/logitech-g-pro-x-superlight-2.jpg",
-    "samsung-t7-portable-ssd-1tb": "/products/accessories/samsung-t7-portable-ssd-1tb.jpg",
-  };
-
-  const imageSrc = productImages[product.id];
+  const imageSrc = product.images?.find((image) => image.src)?.src ?? null;
 
   return (
     <div

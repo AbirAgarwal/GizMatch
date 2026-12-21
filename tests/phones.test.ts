@@ -36,13 +36,25 @@ describe("catalogue integrity", () => {
     }
   });
 
-  it("images, when present, carry source and licence details", () => {
+  it("approved images carry source and licence details", () => {
     for (const p of PRODUCTS) {
-      for (const img of p.images ?? []) {
-        expect(img.src.startsWith("/"), p.id).toBe(true);
-        expect(img.sourceUrl.startsWith("https://"), p.id).toBe(true);
-        expect(img.license.length, p.id).toBeGreaterThan(0);
-        expect(img.credit.length, p.id).toBeGreaterThan(0);
+      for (const img of p.images) {
+        if (img.reviewStatus !== "approved") continue;
+        expect(img.src?.startsWith("https://") || img.storageBucket !== null, p.id).toBe(true);
+        expect(img.sourceUrl?.startsWith("https://"), p.id).toBe(true);
+        expect(img.license?.length ?? 0, p.id).toBeGreaterThan(0);
+        expect(img.credit?.length ?? 0, p.id).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("images that are not approved are labelled, never presented as licensed", () => {
+    for (const p of PRODUCTS) {
+      for (const img of p.images) {
+        if (img.reviewStatus === "approved") continue;
+        expect(img.reviewStatus, p.id).toBe("legacy_unverified");
+        expect(img.license, p.id).toBeNull();
+        expect(img.src?.startsWith("/products/"), p.id).toBe(true);
       }
     }
   });

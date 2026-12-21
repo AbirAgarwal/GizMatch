@@ -72,16 +72,25 @@ export interface SourceRecord {
 }
 
 export interface ProductImage {
-  src: string;
+  /** Address the browser loads. Null when a stored image has no public URL. */
+  src: string | null;
+  /** Supabase Storage bucket and object path, for images stored in the database project. */
+  storageBucket: string | null;
+  storagePath: string | null;
   alt: string;
   /** Page where the image was obtained. */
-  sourceUrl: string;
-  /** Name of the image author or rights holder. */
-  credit: string;
-  /** Licence name, e.g. "CC BY-SA 4.0" or "Public domain". */
-  license: string;
+  sourceUrl: string | null;
+  /** Name of the image author or rights holder. Null when not recorded. */
+  credit: string | null;
+  /** Licence name, e.g. "CC BY-SA 4.0". Null when not recorded. */
+  license: string | null;
   /** Link to the licence or the file's licence page. */
-  licenseUrl: string;
+  licenseUrl: string | null;
+  /**
+   * approved: licence recorded and checked. legacy_unverified: an image that was already on
+   * the site before the database; its licence has not been recorded yet.
+   */
+  reviewStatus: "pending" | "approved" | "rejected" | "legacy_unverified";
 }
 
 export interface Product {
@@ -118,13 +127,13 @@ export interface Product {
   /** Region or market the record describes, e.g. "Global", "India", "China". Null when unknown. */
   releaseRegion?: string | null;
   /** Genuine product photos with licence details. Empty when none is verified; the UI shows a placeholder. */
-  images?: ProductImage[];
+  images: ProductImage[];
   /** Per-record sources used for the specification and release data. */
-  sources?: SourceRecord[];
+  sources: SourceRecord[];
   /** Verified third-party or manufacturer rating. Null when not verified. */
   verifiedRating: { score: number; scale: 5; source: string } | null;
-  retailerRatings?: RetailerRating[];
-  qualityRatings?: QualityRating[];
+  retailerRatings: RetailerRating[];
+  qualityRatings: QualityRating[];
   /** Whether the model is a current catalogue model or discontinued. */
   status: "current" | "discontinued" | "unknown";
   specs: Record<string, SpecValue>;

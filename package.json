@@ -4,11 +4,18 @@
   "private": true,
   "description": "GizMatch is a TantraYantra product that helps consumers discover, compare and find the perfect electronics based on their needs and budget.",
   "scripts": {
+    "predev": "tsx scripts/catalog/export-snapshot.ts",
     "dev": "next dev",
+    "prebuild": "tsx scripts/catalog/export-snapshot.ts",
     "build": "next build",
     "start": "next start",
+    "pretest": "tsx scripts/catalog/export-snapshot.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "pretypecheck": "tsx scripts/catalog/export-snapshot.ts",
+    "typecheck": "tsc --noEmit",
+    "catalog:export": "tsx scripts/catalog/export-snapshot.ts",
+    "catalog:import": "tsx scripts/catalog/import.ts",
+    "catalog:verify": "tsx scripts/catalog/verify-live.ts"
   },
   "dependencies": {
     "next": "15.5.31",
@@ -16,11 +23,16 @@
     "react-dom": "19.1.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@supabase/supabase-js": "^2.121.0",
     "@tailwindcss/postcss": "^4.1.13",
     "@types/node": "^22.18.0",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
+    "pg": "^8.23.1",
     "tailwindcss": "^4.1.13",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.2",
     "vitest": "^3.2.4"
   }
