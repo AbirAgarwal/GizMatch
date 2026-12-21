@@ -1,23 +1,68 @@
+
 import Link from "next/link";
 import type { CategoryId, Product } from "@/types";
 import { CategoryIcon } from "@/components/icons";
 import { getBrandName, getCategory } from "@/lib/data";
 
-/** Placeholder visual: no licensed product photography is bundled yet. Never shown as a real photo. */
 export function ProductVisual({ product, size = "md" }: { product: Product; size?: "sm" | "md" | "lg" }) {
   const box = size === "lg" ? "aspect-[4/3]" : size === "sm" ? "aspect-[16/10]" : "aspect-[4/3]";
   const icon = size === "lg" ? "h-20 w-20" : size === "sm" ? "h-8 w-8" : "h-14 w-14";
+
+  const productImages: Record<string, string> = {
+    "apple-iphone-16": "/products/smartphones/apple-iphone-16.png",
+    "samsung-galaxy-s25": "/products/smartphones/samsung-galaxy-s25.png",
+    "google-pixel-9": "/products/smartphones/google-pixel-9.png",
+    "oneplus-13r": "/products/smartphones/oneplus-13r.png",
+
+    "apple-macbook-air-13-m4": "/products/laptops/apple-macbook-air-13-m4.jpg",
+    "hp-pavilion-15": "/products/laptops/hp-pavilion-15.jpg",
+    "lenovo-ideapad-slim-3": "/products/laptops/lenovo-ideapad-slim-3.jpg",
+    "asus-rog-strix-g16": "/products/laptops/asus-rog-strix-g16.jpg",
+
+    "apple-ipad-air-11-m3": "/products/tablets/apple-ipad-air-11-m3.jpg",
+    "apple-ipad-11": "/products/tablets/apple-ipad-11.jpg",
+    "samsung-galaxy-tab-s9-fe": "/products/tablets/samsung-galaxy-tab-s9-fe.jpg",
+
+    "apple-watch-series-10": "/products/smartwatches/apple-watch-series-10.jpg",
+    "samsung-galaxy-watch-7": "/products/smartwatches/samsung-galaxy-watch-7.jpg",
+    "garmin-venu-3": "/products/smartwatches/garmin-venu-3.jpg",
+
+    "sony-wh-1000xm5": "/products/audio/sony-wh-1000xm5.jpg",
+    "apple-airpods-pro-2-usb-c": "/products/audio/apple-airpods-pro-2-usb-c.jpg",
+    "sony-wf-1000xm5": "/products/audio/sony-wf-1000xm5.jpg",
+
+    "sony-playstation-5-slim": "/products/gaming/sony-playstation-5-slim.jpg",
+    "microsoft-xbox-series-s-512": "/products/gaming/microsoft-xbox-series-s-512.jpg",
+    "nintendo-switch-oled": "/products/gaming/nintendo-switch-oled.jpg",
+
+    "logitech-mx-master-3s": "/products/accessories/logitech-mx-master-3s.jpg",
+    "logitech-g-pro-x-superlight-2": "/products/accessories/logitech-g-pro-x-superlight-2.jpg",
+    "samsung-t7-portable-ssd-1tb": "/products/accessories/samsung-t7-portable-ssd-1tb.jpg",
+  };
+
+  const imageSrc = productImages[product.id];
+
   return (
     <div
-      role="img"
-      aria-label={`${product.name} (illustrative placeholder, product photo not yet available)`}
       className={`${box} relative flex w-full items-center justify-center overflow-hidden rounded-xl bg-surface-2 text-accent`}
     >
-      <div className="absolute inset-x-0 top-0 h-px bg-line" />
-      <CategoryIcon id={product.categoryId as CategoryId} className={`${icon} opacity-80`} />
-      <span className="absolute bottom-2 left-3 text-[11px] font-medium uppercase tracking-wide text-muted">
-        {getBrandName(product.brandId)}
-      </span>
+      {imageSrc ? (
+        <img
+          src={imageSrc}
+          alt={product.name}
+          className="h-full w-full object-contain p-4"
+        />
+      ) : (
+        <>
+          <CategoryIcon
+            id={product.categoryId as CategoryId}
+            className={`${icon} opacity-80`}
+          />
+          <span className="absolute bottom-2 left-3 text-[11px] font-medium uppercase tracking-wide text-muted">
+            {getBrandName(product.brandId)}
+          </span>
+        </>
+      )}
     </div>
   );
 }
@@ -116,3 +161,4 @@ export function ButtonLink({
     </Link>
   );
 }
+

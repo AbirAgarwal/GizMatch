@@ -1,12 +1,28 @@
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { PRODUCTS, buildRetailerListings, getBrandName, getCategory, getProductBySlug, getRetailer, getSimilarProducts } from "@/lib/data";
+import {
+  PRODUCTS,
+  buildRetailerListings,
+  getBrandName,
+  getCategory,
+  getProductBySlug,
+  getRetailer,
+  getSimilarProducts,
+} from "@/lib/data";
 import { formatDate, formatINR, formatValue } from "@/lib/format";
 import { CATEGORY_CONFIG } from "@/lib/catalog";
-import { ProductVisual, Breadcrumbs, SampleNotice, Stars, EmptyState } from "@/components/common";
+import {
+  ProductVisual,
+  Breadcrumbs,
+  SampleNotice,
+  Stars,
+  EmptyState,
+  ButtonLink,
+} from "@/components/common";
+import { ProductGallery } from "@/components/ProductGallery";
 import { SaveButtons, ProductCard } from "@/components/ProductCard";
-import { ButtonLink } from "@/components/common";
 import { ChevronRight } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, productSchema } from "@/lib/schema";
@@ -23,32 +39,58 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const p = getProductBySlug(slug);
   if (!p) return {};
+
   const brand = getBrandName(p.brandId);
   const title = `${p.name} Specs, Features & Alternatives | ${brand}`;
   const description = `${p.name} by ${brand}: specifications, key features, pros and cons, reference price from ${formatINR(p.startingPriceINR)} and similar products on GizMatch.`;
+
   return {
     title,
     description,
     alternates: { canonical: `/product/${p.slug}` },
-    openGraph: { title: `${p.name} | GizMatch`, description, type: "article" },
+    openGraph: {
+      title: `${p.name} | GizMatch`,
+      description,
+      type: "article",
+    },
   };
 }
 
-function SpecTable({ product }: { product: Parameters<typeof ProductVisual>[0]["product"] }) {
+function SpecTable({
+  product,
+}: {
+  product: Parameters<typeof ProductVisual>[0]["product"];
+}) {
   const config = CATEGORY_CONFIG[product.categoryId];
+
   return (
     <div className="grid gap-6 md:grid-cols-2">
       {config.specGroups.map((group) => (
-        <section key={group.title} aria-labelledby={`spec-${group.title}`} className="rounded-2xl border border-line bg-surface p-5">
-          <h3 id={`spec-${group.title}`} className="text-sm font-bold">{group.title}</h3>
+        <section
+          key={group.title}
+          aria-labelledby={`spec-${group.title}`}
+          className="rounded-2xl border border-line bg-surface p-5"
+        >
+          <h3 id={`spec-${group.title}`} className="text-sm font-bold">
+            {group.title}
+          </h3>
+
           <dl className="mt-3 divide-y divide-line text-sm">
             {group.fields.map((f) => {
               const v = product.specs[f.key];
+
               return (
-                <div key={f.key} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-3 py-2">
+                <div
+                  key={f.key}
+                  className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-3 py-2"
+                >
                   <dt className="text-muted">{f.label}</dt>
                   <dd className="font-medium text-ink">
-                    {v === null || v === undefined ? <span className="text-muted">Not in dataset</span> : formatValue(v, f.unit)}
+                    {v === null || v === undefined ? (
+                      <span className="text-muted">Not in dataset</span>
+                    ) : (
+                      formatValue(v, f.unit)
+                    )}
                   </dd>
                 </div>
               );
@@ -63,6 +105,7 @@ function SpecTable({ product }: { product: Parameters<typeof ProductVisual>[0]["
 export default async function ProductPage({ params }: Params) {
   const { slug } = await params;
   const product = getProductBySlug(slug);
+
   if (!product) notFound();
 
   const category = getCategory(product.categoryId);
@@ -73,13 +116,18 @@ export default async function ProductPage({ params }: Params) {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10">
       <JsonLd data={productSchema(product)} />
+
       <JsonLd
         data={breadcrumbSchema([
           { name: "Home", path: "/" },
-          { name: getCategory(product.categoryId)?.name ?? "Products", path: getCategory(product.categoryId)?.path ?? "/" },
+          {
+            name: getCategory(product.categoryId)?.name ?? "Products",
+            path: getCategory(product.categoryId)?.path ?? "/",
+          },
           { name: product.name, path: `/product/${product.slug}` },
         ])}
       />
+
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
@@ -90,34 +138,61 @@ export default async function ProductPage({ params }: Params) {
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
         <div>
-          <ProductVisual product={product} size="lg" />
-          <p className="mt-2 text-xs text-muted">Illustrative placeholder. Licensed product photography is not yet available for this catalogue.</p>
+          <ProductGallery
+            productId={product.id}
+            productName={product.name}
+          />
         </div>
 
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-muted">{brand}</p>
-          <h1 className="mt-1 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{product.name}</h1>
+          <p className="text-sm font-semibold uppercase tracking-wide text-muted">
+            {brand}
+          </p>
+
+          <h1 className="mt-1 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+            {product.name}
+          </h1>
+
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <Stars rating={product.verifiedRating} />
+
             <span className="rounded-full bg-surface-2 px-2.5 py-1 text-xs font-semibold">
               {product.status === "current" ? "Current model" : "Discontinued"}
             </span>
           </div>
 
           <div className="mt-5 rounded-2xl border border-line bg-surface p-5">
-            <p className="text-sm text-muted">Reference price (curated sample, not live)</p>
-            <p className="mt-1 text-3xl font-bold">{formatINR(product.startingPriceINR)} <span className="text-base font-normal text-muted">onwards</span></p>
-            <p className="mt-1 text-xs text-muted">Last compiled {formatDate(product.dataCompiledOn)}. Not yet verified against live retailer listings.</p>
+            <p className="text-sm text-muted">
+              Reference price (curated sample, not live)
+            </p>
+
+            <p className="mt-1 text-3xl font-bold">
+              {formatINR(product.startingPriceINR)}
+              <span className="text-base font-normal text-muted">
+                {" "}onwards
+              </span>
+            </p>
+
+            <p className="mt-1 text-xs text-muted">
+              Last compiled {formatDate(product.dataCompiledOn)}. Not yet
+              verified against live retailer listings.
+            </p>
           </div>
 
           {product.variants.length > 0 && (
             <section aria-labelledby="variants" className="mt-6">
-              <h2 id="variants" className="text-sm font-bold">Available variants</h2>
+              <h2 className="text-sm font-bold">Available variants</h2>
+
               <ul className="mt-2 grid gap-2 sm:grid-cols-2">
                 {product.variants.map((v) => (
-                  <li key={v.label} className="flex items-center justify-between rounded-xl border border-line px-4 py-3 text-sm">
+                  <li
+                    key={v.label}
+                    className="flex items-center justify-between rounded-xl border border-line px-4 py-3 text-sm"
+                  >
                     <span>{v.label}</span>
-                    <span className="font-semibold">{formatINR(v.priceINR)}</span>
+                    <span className="font-semibold">
+                      {formatINR(v.priceINR)}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -127,60 +202,120 @@ export default async function ProductPage({ params }: Params) {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <SaveButtons product={product} />
           </div>
+
           <p className="mt-6 text-sm text-muted">{product.overview}</p>
         </div>
       </div>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-3">
-        <section aria-labelledby="features" className="rounded-2xl border border-line bg-surface p-5">
-          <h2 id="features" className="text-base font-bold">Key features</h2>
+        <section
+          aria-labelledby="features"
+          className="rounded-2xl border border-line bg-surface p-5"
+        >
+          <h2 className="text-base font-bold">Key features</h2>
+
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm">
-            {product.keyFeatures.map((f) => <li key={f}>{f}</li>)}
+            {product.keyFeatures.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
           </ul>
         </section>
-        <section aria-labelledby="pros" className="rounded-2xl border border-line bg-surface p-5">
-          <h2 id="pros" className="text-base font-bold text-success">Pros</h2>
-          <ul className="mt-3 space-y-1.5 text-sm">{product.pros.map((f) => <li key={f}>+ {f}</li>)}</ul>
+
+        <section
+          aria-labelledby="pros"
+          className="rounded-2xl border border-line bg-surface p-5"
+        >
+          <h2 className="text-base font-bold text-success">Pros</h2>
+
+          <ul className="mt-3 space-y-1.5 text-sm">
+            {product.pros.map((f) => (
+              <li key={f}>+ {f}</li>
+            ))}
+          </ul>
         </section>
-        <section aria-labelledby="cons" className="rounded-2xl border border-line bg-surface p-5">
-          <h2 id="cons" className="text-base font-bold text-red-600 dark:text-red-400">Cons</h2>
-          <ul className="mt-3 space-y-1.5 text-sm">{product.cons.map((f) => <li key={f}>− {f}</li>)}</ul>
+
+        <section
+          aria-labelledby="cons"
+          className="rounded-2xl border border-line bg-surface p-5"
+        >
+          <h2 className="text-base font-bold text-red-600 dark:text-red-400">
+            Cons
+          </h2>
+
+          <ul className="mt-3 space-y-1.5 text-sm">
+            {product.cons.map((f) => (
+              <li key={f}>− {f}</li>
+            ))}
+          </ul>
         </section>
       </div>
 
       <section aria-labelledby="specs" className="mt-12">
-        <h2 id="specs" className="text-xl font-bold">Full specifications</h2>
+        <h2 className="text-xl font-bold">Full specifications</h2>
+
         <p className="mt-1 text-sm text-muted">
-          Values not listed in our dataset are shown as “Not in dataset” rather than estimated.
+          Values not listed in our dataset are shown as “Not in dataset” rather
+          than estimated.
         </p>
+
         <div className="mt-5">
           <SpecTable product={product} />
         </div>
+
         <p className="mt-4 text-xs text-muted">
-          Source: {product.source.url ? <a href={product.source.url} className="underline" rel="noopener noreferrer">{product.source.name}</a> : product.source.name}. Compiled {formatDate(product.dataCompiledOn)}.
+          Source:{" "}
+          {product.source.url ? (
+            <a
+              href={product.source.url}
+              className="underline"
+              rel="noopener noreferrer"
+            >
+              {product.source.name}
+            </a>
+          ) : (
+            product.source.name
+          )}
+          . Compiled {formatDate(product.dataCompiledOn)}.
         </p>
       </section>
 
       <section aria-labelledby="retailers" className="mt-12">
-        <h2 id="retailers" className="text-xl font-bold">Where to buy</h2>
+        <h2 className="text-xl font-bold">Where to buy</h2>
+
         <p className="mt-1 text-sm text-muted">
-          Prices are not captured for these retailers yet. Retailer links open the retailer’s homepage; search there for this model.
+          Prices are not captured for these retailers yet. Retailer links open
+          the retailer’s homepage; search there for this model.
         </p>
+
         {listings.length === 0 ? (
-          <div className="mt-4"><EmptyState title="No retailer listings in this dataset yet." /></div>
+          <div className="mt-4">
+            <EmptyState title="No retailer listings in this dataset yet." />
+          </div>
         ) : (
           <ul className="mt-5 divide-y divide-line rounded-2xl border border-line">
             {listings.map((l) => {
               const r = getRetailer(l.retailerId);
+
               return (
-                <li key={l.retailerId} className="grid gap-3 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
+                <li
+                  key={l.retailerId}
+                  className="grid gap-3 p-4 sm:grid-cols-[1fr_auto] sm:items-center"
+                >
                   <div className="grid gap-1 text-sm">
                     <p className="font-semibold">{r?.name}</p>
+
                     <p className="text-muted">
-                      Price: <span className="text-ink">Not captured</span> · Availability: <span className="text-ink">Not checked</span> · Delivery: <span className="text-ink">Not captured</span>
+                      Price: <span className="text-ink">Not captured</span> ·
+                      Availability: <span className="text-ink">Not checked</span>{" "}
+                      · Delivery: <span className="text-ink">Not captured</span>
                     </p>
-                    <p className="text-xs text-muted">Last updated {formatDate(l.lastUpdated)} · Offer: none verified</p>
+
+                    <p className="text-xs text-muted">
+                      Last updated {formatDate(l.lastUpdated)} · Offer: none
+                      verified
+                    </p>
                   </div>
+
                   {r && (
                     <a
                       href={r.homepage}
@@ -200,27 +335,42 @@ export default async function ProductPage({ params }: Params) {
 
       <section aria-labelledby="similar" className="mt-12">
         <div className="mb-5 flex items-end justify-between gap-4">
-          <h2 id="similar" className="text-xl font-bold">Similar products</h2>
+          <h2 className="text-xl font-bold">Similar products</h2>
+
           {category && (
-            <Link href={category.path} className="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline">
-              All {category.name.toLowerCase()} <ChevronRight className="h-4 w-4" />
+            <Link
+              href={category.path}
+              className="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline"
+            >
+              All {category.name.toLowerCase()}
+              <ChevronRight className="h-4 w-4" />
             </Link>
           )}
         </div>
+
         {similar.length === 0 ? (
           <EmptyState title="No similar products yet." />
         ) : (
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {similar.map((s) => (
-              <li key={s.id}><ProductCard product={s} /></li>
+              <li key={s.id}>
+                <ProductCard product={s} />
+              </li>
             ))}
           </ul>
         )}
       </section>
 
       <div className="mt-12 flex flex-wrap gap-3">
-        {category && <ButtonLink href={`/find/${category.id}`}>Find your perfect match</ButtonLink>}
-        <ButtonLink href="/compare" variant="outline">Compare products</ButtonLink>
+        {category && (
+          <ButtonLink href={`/find/${category.id}`}>
+            Find your perfect match
+          </ButtonLink>
+        )}
+
+        <ButtonLink href="/compare" variant="outline">
+          Compare products
+        </ButtonLink>
       </div>
 
       <div className="mt-10">
