@@ -59,8 +59,8 @@ export function CategoryBadge({ categoryId }: { categoryId: CategoryId }) {
 export function SampleNotice({ className = "" }: { className?: string }) {
   return (
     <p className={`rounded-lg border border-line bg-surface px-3 py-2 text-xs text-muted ${className}`}>
-      <span className="font-semibold text-ink">Curated sample data.</span> Specifications and reference prices are
-      compiled for this version and have not yet been verified against live retailer listings. Prices are not live.
+      <span className="font-semibold text-ink">Specifications are compiled for this version.</span> A price is shown
+      only once it has been verified against a dated source. Retailer scores and review counts are not shown yet.
     </p>
   );
 }

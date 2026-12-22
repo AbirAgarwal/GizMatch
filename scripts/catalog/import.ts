@@ -5,9 +5,13 @@
  *                                        Postgres engine, runs a second (reconcile) import to
  *                                        prove repeat imports change nothing, and checks parity.
  *                                        No network.
- *   npm run catalog:import -- --apply    Applies migrations, then loads the catalogue into the
- *                                        Supabase database named by SUPABASE_DB_URL. The TLS
- *                                        certificate is required: SUPABASE_CA_CERT_PATH.
+ *   npm run catalog:import -- --apply --backup-manifest <file> --restore-record <file> --approved-by <name>
+ *                                        Applies migrations, then loads the catalogue into the
+ *                                        Supabase database named by SUPABASE_DB_URL. Refuses to run
+ *                                        unless the backup manifest validates against its dump AND a
+ *                                        restore record from a scratch database matches it exactly
+ *                                        (see backup-cli.ts). The TLS certificate is required:
+ *                                        SUPABASE_CA_CERT_PATH.
  *   add --reconcile                      Required when the database already has products.
  *   add --accept-changes                 Allows a reconcile that changes existing data. Without it
  *                                        the run stops, lists the changes, and writes nothing.
@@ -25,7 +29,8 @@ import {
 import { loadValidatedCatalog } from "./model";
 import { loadCatalog, type LoadCounts } from "./load";
 import { migrate } from "./migrate";
-import { diffProducts, jsonScope, readCatalogRead } from "./parity";
+import { diffProducts, publicScope, readCatalogRead } from "./parity";
+import { applyGateInputFrom, checkApplyGate } from "./apply-gate";
 
 async function main() {
   const args = new Set(process.argv.slice(2));
@@ -59,12 +64,17 @@ async function main() {
     return;
   }
 
+  // The apply path writes to a real database. It runs only after a validated backup and a passing
+  // restore into a scratch database (see backup-cli.ts). Any missing or mismatched piece stops it here,
+  // before a connection is opened.
+  const gate = checkApplyGate(applyGateInputFrom(process.argv.slice(2), process.env.SUPABASE_DB_URL));
   const url = process.env.SUPABASE_DB_URL;
   if (!url) {
     console.error("SUPABASE_DB_URL is not set. Add it to .env.supabase.local.");
     process.exitCode = 1;
     return;
   }
+  console.log(`Backup gate passed. Approved by: ${gate.approvedBy}. Backup: ${gate.dumpFile}.`);
   const db = await openSupabaseDatabase(url);
   try {
     const applied = await migrate(db);
@@ -80,7 +90,7 @@ async function main() {
 /** Parity check used inside the load transaction. Returns the number of differences. */
 function verifier(db: SqlClient, expected: Product[]) {
   return async () => {
-    const differences = diffProducts(expected, jsonScope(await readCatalogRead(db)));
+    const differences = diffProducts(publicScope(expected), await readCatalogRead(db));
     for (const d of differences.slice(0, 20)) {
       console.error(`  ${d.productId} ${d.field}: expected ${JSON.stringify(d.expected)} got ${JSON.stringify(d.actual)}`);
     }

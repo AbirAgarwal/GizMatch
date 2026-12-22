@@ -1,7 +1,7 @@
 export interface RetailerRating {
   retailerId: string;
-  score: number;
-  reviewCount: number;
+  score: number | null;
+  reviewCount: number | null;
   productUrl: string;
   lastVerified: string;
 }
@@ -59,7 +59,7 @@ export interface RetailerListing {
 
 export interface Variant {
   label: string;
-  priceINR: number;
+  priceINR: number | null;
 }
 
 export interface SourceRecord {
@@ -87,8 +87,9 @@ export interface ProductImage {
   /** Link to the licence or the file's licence page. */
   licenseUrl: string | null;
   /**
-   * approved: licence recorded and checked. legacy_unverified: an image that was already on
-   * the site before the database; its licence has not been recorded yet.
+   * approved: licence recorded and checked. legacy_unverified: a row from the unlicensed legacy
+   * collection, which was permanently removed. No such image is imported; the value remains only
+   * for rows written before the removal.
    */
   reviewStatus: "pending" | "approved" | "rejected" | "legacy_unverified";
 }

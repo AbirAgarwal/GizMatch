@@ -1,9 +1,11 @@
 /**
  * Verifies a live Supabase project against the repository catalogue. Read-only except for a
  * storage round trip, which uploads one tiny probe image with the service role and removes
- * it again. The probes that check write refusal never change any row.
+ * it again. The probes that check write refusal never change any row. The round trip runs only
+ * with --storage-probe.
  *
  *   npm run catalog:verify
+ *   npm run catalog:verify -- --storage-probe   (writes to the live project)
  *
  * Reads NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, and optionally
  * SUPABASE_SERVICE_ROLE_KEY for the storage round trip, from .env.supabase.local.
@@ -12,7 +14,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { loadLocalEnv, supabaseOrigin } from "./db";
 import { loadValidatedCatalog } from "./model";
-import { diffProducts, jsonScope } from "./parity";
+import { diffProducts, publicScope } from "./parity";
 import type { Product } from "../../src/types";
 
 interface Check {
@@ -41,14 +43,18 @@ async function main() {
   }
   const base = url.replace(/\/$/, "");
   const anon = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
-  const expected = loadValidatedCatalog().canonical;
+  const expected = publicScope(loadValidatedCatalog().canonical);
 
-  // 1. Read parity through the public API (row-level security applies). Only the legacy
-  //    images the JSON ships are compared; reviewed images are managed outside the JSON.
+  // 1. Read parity through the public API (row-level security applies). The expected side is the
+  //    public projection of the JSON: unverified prices, legacy images and retailer scores are absent.
   const readPublic = async () => {
     const { data, error } = await anon.from("catalog_products").select("product, position").order("position").range(0, 9999);
     if (error) throw new Error(error.message);
-    return jsonScope((data ?? []).map((r) => r.product as Product));
+    // Reviewed (approved) images are managed outside the JSON, so they are left out, as in readCatalogRead.
+    return (data ?? []).map((r) => {
+      const p = r.product as Product;
+      return { ...p, images: p.images.filter((i) => i.reviewStatus !== "approved") };
+    });
   };
   const parityOf = (actual: Product[]) => diffProducts(expected, actual);
   try {
@@ -97,8 +103,11 @@ async function main() {
   const stamp = Date.now();
   const pendingPath = `__verify__/pending-${stamp}.png`;
   const approvedPath = `__verify__/approved-${stamp}.png`;
-  if (!serviceKey) {
-    record("storage checks", false, "SUPABASE_SERVICE_ROLE_KEY not set; storage was not tested");
+  // The storage round trip writes to the live project. It runs only when asked for explicitly, so a
+  // service key left in the environment cannot trigger a write by accident.
+  const storageProbe = process.argv.includes("--storage-probe");
+  if (!serviceKey || !storageProbe) {
+    record("storage checks", false, serviceKey ? "not run: pass --storage-probe to write and remove one probe object" : "SUPABASE_SERVICE_ROLE_KEY not set; storage was not tested");
   } else {
     const service = { apikey: serviceKey, authorization: `Bearer ${serviceKey}`, "content-type": "image/png" };
     const put = (bucket: string, path: string) =>

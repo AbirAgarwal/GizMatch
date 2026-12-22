@@ -181,9 +181,11 @@ describe("image review status and bucket agree", () => {
   const insertImage = (status: string, bucket: string | null, path: string | null, publicPath: string | null = null) =>
     db.query(
       `insert into public.product_images (product_id, position, storage_bucket, storage_path, public_path, alt, review_status,
-         source_url, credit, license, license_url)
+         source_url, credit, license, license_url, licence_type, attribution_text, retrieved_on, intended_use,
+         commercial_use_allowed, derivatives_allowed, share_alike_required, approved_by)
        select id, 20, $2, $3, $4, 'x', $1,
-         'https://example.com/source', 'Credit', 'CC BY 4.0', 'https://example.com/licence'
+         'https://example.com/source', 'Credit', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/',
+         'cc_by', 'Credit', '2026-12-01', 'display_unchanged', true, true, false, 'test reviewer'
        from public.products where legacy_id = 'samsung-galaxy-s25'`,
       [status, bucket, path, publicPath]
     );

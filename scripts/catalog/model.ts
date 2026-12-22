@@ -12,17 +12,12 @@ import type { Brand, Category, Product, ProductImage, Retailer } from "../../src
 import { PHONE_PRODUCTS } from "../../src/data/phones";
 import { CATEGORY_CONFIG } from "../../src/lib/catalog";
 
-export interface LegacyImageMap {
-  [productId: string]: string[];
-}
-
 export interface SourceCatalog {
   brands: Brand[];
   categories: Category[];
   retailers: Retailer[];
   /** Products in the order the website has always used. */
   products: Product[];
-  legacyImages: LegacyImageMap;
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -59,28 +54,17 @@ export function loadSourceCatalog(root = process.cwd()): SourceCatalog {
     categories: readJson<Category[]>(root, "src/data/categories.json"),
     retailers: readJson<Retailer[]>(root, "src/data/retailers.json"),
     products,
-    legacyImages: readJson<LegacyImageMap>(root, "src/data/legacy-product-images.json"),
   };
 }
 
 /**
  * The canonical website shape for one record. Missing optional fields become null or an
- * empty list, matching how the website already reads them. Legacy images are attached
- * with their licence marked as unverified, because no licence was ever recorded.
+ * empty list, matching how the website already reads them. Images are not carried over from the
+ * JSON: the unlicensed legacy collection was removed, and only approved images are ever published.
  */
-export function toCanonicalProduct(p: Product, legacyImages: LegacyImageMap): Product {
+export function toCanonicalProduct(p: Product): Product {
   const priceStatus = p.priceStatus ?? "sample"; // records without a status are sample prices
-  const images: ProductImage[] = (legacyImages[p.id] ?? []).map((src) => ({
-    src,
-    storageBucket: null,
-    storagePath: null,
-    alt: p.name,
-    sourceUrl: null,
-    credit: null,
-    license: null,
-    licenseUrl: null,
-    reviewStatus: "legacy_unverified",
-  }));
+  const images: ProductImage[] = [];
   return {
     id: p.id,
     slug: p.slug,
@@ -194,7 +178,7 @@ export function validateCatalog(source: SourceCatalog): ValidatedCatalog {
 
     for (const v of p.variants ?? []) {
       if (!v.label) fail(`${where}: variant without label`);
-      if (!Number.isFinite(v.priceINR) || v.priceINR <= 0) fail(`${where}: variant "${v.label}" price invalid`);
+      if (v.priceINR === null || !Number.isFinite(v.priceINR) || v.priceINR <= 0) fail(`${where}: variant "${v.label}" price invalid`);
       if (priceStatus === "unavailable") fail(`${where}: variant "${v.label}" has a price but status is unavailable`);
     }
     if (p.popularityRank !== undefined && p.popularityRank !== null && (!Number.isInteger(p.popularityRank) || p.popularityRank < 1)) {
@@ -219,8 +203,8 @@ export function validateCatalog(source: SourceCatalog): ValidatedCatalog {
       if (!(p.retailerIds ?? []).includes(rating.retailerId)) {
         fail(`${where}: rating for retailer "${rating.retailerId}" that is not in retailerIds`);
       }
-      if (!(rating.score >= 0 && rating.score <= 5)) fail(`${where}: rating score out of range`);
-      if (!Number.isInteger(rating.reviewCount) || rating.reviewCount < 0) fail(`${where}: reviewCount invalid`);
+      if (rating.score === null || !(rating.score >= 0 && rating.score <= 5)) fail(`${where}: rating score out of range`);
+      if (rating.reviewCount === null || !Number.isInteger(rating.reviewCount) || rating.reviewCount < 0) fail(`${where}: reviewCount invalid`);
       if (!rating.productUrl.startsWith("https://")) fail(`${where}: rating productUrl must be https`);
       if (!DATE.test(rating.lastVerified)) fail(`${where}: lastVerified must be YYYY-MM-DD`);
     }
@@ -246,7 +230,7 @@ export function validateCatalog(source: SourceCatalog): ValidatedCatalog {
       specKinds.set(slot, kind);
     }
 
-    canonical.push(toCanonicalProduct(p, source.legacyImages));
+    canonical.push(toCanonicalProduct(p));
   }
 
   // Every spec needs a declared type. A key that is null everywhere in its category has none.

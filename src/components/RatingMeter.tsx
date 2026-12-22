@@ -58,6 +58,10 @@ function RatingArc({ score }: { score: number }) {
   );
 }
 
+/**
+ * One retailer listing. A score and a review count are shown only when present. The public
+ * catalogue removes both until their reuse is confirmed, so normally only the link is shown.
+ */
 function RatingCard({
   name,
   score,
@@ -65,21 +69,23 @@ function RatingCard({
   productUrl,
 }: {
   name: string;
-  score: number;
-  reviewCount?: number;
+  score: number | null;
+  reviewCount?: number | null;
   productUrl?: string;
 }) {
-  const color = getRatingColor(score);
+  const color = score === null ? undefined : getRatingColor(score);
 
   return (
     <div className="rounded-2xl border border-line bg-surface p-4">
       <h3 className="text-center text-base font-bold">{name}</h3>
 
-      <div className="mt-2">
-        <RatingArc score={score} />
-      </div>
+      {score !== null && (
+        <div className="mt-2">
+          <RatingArc score={score} />
+        </div>
+      )}
 
-      {reviewCount !== undefined && (
+      {score !== null && reviewCount !== undefined && reviewCount !== null && (
         <p className="text-center text-xs text-muted">
           {reviewCount.toLocaleString("en-IN")} reviews
         </p>
@@ -96,16 +102,11 @@ function RatingCard({
         </a>
       )}
 
-      <p
-        className="mt-2 text-center text-xs font-semibold"
-        style={{ color }}
-      >
-        {score >= 4
-          ? "Good"
-          : score >= 3
-            ? "Average"
-            : "Below average"}
-      </p>
+      {score !== null && (
+        <p className="mt-2 text-center text-xs font-semibold" style={{ color }}>
+          {score >= 4 ? "Good" : score >= 3 ? "Average" : "Below average"}
+        </p>
+      )}
     </div>
   );
 }
@@ -120,21 +121,25 @@ export function RatingMeter({
   return (
     <section className="mt-12" aria-labelledby="rating-meter">
       <h2 id="rating-meter" className="text-xl font-bold">
-        Ratings & Product Quality
+        Listings & Product Quality
       </h2>
 
       <p className="mt-1 text-sm text-muted">
-        Ratings from shopping platforms and category-specific product quality.
+        Retailer listings, and category-specific product quality scores where they have been verified.
       </p>
 
       <div className="mt-6">
         <h3 className="text-base font-bold">
-          Retailer ratings
+          Retailer listings
         </h3>
+
+        <p className="mt-1 text-xs text-muted">
+          Retailer scores and review counts are not shown on GizMatch yet.
+        </p>
 
         {retailerRatings.length === 0 ? (
           <p className="mt-3 rounded-xl border border-line p-4 text-sm text-muted">
-            Verified retailer ratings are not available yet.
+            No retailer listings have been checked yet.
           </p>
         ) : (
           <div className="mt-4 grid gap-4 sm:grid-cols-2">

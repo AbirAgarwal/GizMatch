@@ -11,6 +11,7 @@
  */
 import { createHash } from "node:crypto";
 import type { SqlClient } from "./db";
+import { evaluateLicence, type IntendedUse, type LicenceInput } from "./licence";
 
 export const PUBLIC_BUCKET = "product-images";
 export const PENDING_BUCKET = "product-images-pending";
@@ -33,6 +34,19 @@ export interface StageInput {
   credit?: string;
   license?: string;
   licenseUrl?: string;
+  /** Machine-readable licence (see licence.ts). Needed before approval. */
+  licenceType?: string;
+  retrievedOn?: string;
+  commercialUseAllowed?: boolean;
+  derivativesAllowed?: boolean;
+  shareAlikeRequired?: boolean;
+  /** For manufacturer_permission: the sources row that records the written permission. */
+  permissionSourceId?: string;
+}
+
+export interface Approval {
+  approvedBy: string;
+  intendedUse: IntendedUse;
 }
 
 export interface ImageRow {
@@ -44,6 +58,13 @@ export interface ImageRow {
   credit: string | null;
   license: string | null;
   license_url: string | null;
+  licence_type: string | null;
+  attribution_text: string | null;
+  retrieved_on: string | null;
+  commercial_use_allowed: boolean | null;
+  derivatives_allowed: boolean | null;
+  share_alike_required: boolean | null;
+  permission_source_id: string | null;
 }
 
 export function validateInput(input: StageInput): void {
@@ -75,12 +96,15 @@ export async function stageImage(db: SqlClient, storage: StorageApi, input: Stag
   try {
     const { rows } = await db.query<{ id: string }>(
       `insert into public.product_images (product_id, position, storage_bucket, storage_path, alt,
-         source_url, credit, license, license_url, review_status)
-       select id, $2, $3, $4, $5, $6, $7, $8, $9, 'pending'
+         source_url, credit, license, license_url, review_status, licence_type, attribution_text,
+         retrieved_on, commercial_use_allowed, derivatives_allowed, share_alike_required, permission_source_id)
+       select id, $2, $3, $4, $5, $6, $7, $8, $9, 'pending', $10, $7, $11, $12, $13, $14, $15
        from public.products where legacy_id = $1
        returning id`,
       [input.legacyId, input.position, PENDING_BUCKET, path, input.alt, input.sourceUrl ?? null,
-        input.credit ?? null, input.license ?? null, input.licenseUrl ?? null]
+        input.credit ?? null, input.license ?? null, input.licenseUrl ?? null,
+        input.licenceType ?? null, input.retrievedOn ?? null, input.commercialUseAllowed ?? null,
+        input.derivativesAllowed ?? null, input.shareAlikeRequired ?? null, input.permissionSourceId ?? null]
     );
     if (rows.length !== 1) throw new Error(`No product with id ${input.legacyId}`);
     return rows[0].id;
@@ -92,7 +116,9 @@ export async function stageImage(db: SqlClient, storage: StorageApi, input: Stag
 
 async function getImage(db: SqlClient, imageId: string): Promise<ImageRow> {
   const { rows } = await db.query<ImageRow>(
-    `select id, review_status, storage_bucket, storage_path, source_url, credit, license, license_url
+    `select id, review_status, storage_bucket, storage_path, source_url, credit, license, license_url,
+       licence_type, attribution_text, retrieved_on::text as retrieved_on, commercial_use_allowed,
+       derivatives_allowed, share_alike_required, permission_source_id
      from public.product_images where id = $1`,
     [imageId]
   );
@@ -100,21 +126,38 @@ async function getImage(db: SqlClient, imageId: string): Promise<ImageRow> {
   return rows[0];
 }
 
-export async function approveImage(db: SqlClient, storage: StorageApi, imageId: string): Promise<void> {
+/** The licence fields as the licence module reads them. */
+export function licenceOf(image: ImageRow): LicenceInput {
+  return {
+    licenceType: image.licence_type,
+    sourceUrl: image.source_url,
+    licenceUrl: image.license_url,
+    attribution: image.attribution_text ?? image.credit,
+    retrievedOn: image.retrieved_on,
+    commercialUseAllowed: image.commercial_use_allowed,
+    derivativesAllowed: image.derivatives_allowed,
+    shareAlikeRequired: image.share_alike_required,
+    permissionSourceId: image.permission_source_id,
+  };
+}
+
+export async function approveImage(db: SqlClient, storage: StorageApi, imageId: string, approval: Approval): Promise<void> {
   const image = await getImage(db, imageId);
   if (image.review_status !== "pending") throw new Error(`Only pending images can be approved (status is ${image.review_status})`);
   if (!image.storage_path) throw new Error("Image has no stored file");
-  const missing = (["source_url", "credit", "license", "license_url"] as const).filter((k) => !image[k]);
-  if (missing.length) throw new Error(`Cannot approve: licence record incomplete (${missing.join(", ")})`);
+  if (!approval.approvedBy.trim()) throw new Error("Cannot approve: approver is required");
+  const decision = evaluateLicence(licenceOf(image), approval.intendedUse);
+  if (!decision.allowed) throw new Error(`Cannot approve: ${decision.reasons.join("; ")}`);
 
   const bytes = await storage.download(PENDING_BUCKET, image.storage_path);
   await storage.upload(PUBLIC_BUCKET, image.storage_path, bytes, contentTypeOf(image.storage_path));
   try {
     await db.query("begin");
     const { rows } = await db.query(
-      `update public.product_images set review_status = 'approved', storage_bucket = $2
+      `update public.product_images
+       set review_status = 'approved', storage_bucket = $2, intended_use = $3, approved_by = $4
        where id = $1 and review_status = 'pending' returning id`,
-      [imageId, PUBLIC_BUCKET]
+      [imageId, PUBLIC_BUCKET, approval.intendedUse, approval.approvedBy.trim()]
     );
     if (rows.length !== 1) throw new Error("Image changed while it was being approved");
     await db.query("commit");

@@ -1,3 +1,4 @@
+import { hasVerifiedPrice } from "@/lib/public-catalogue";
 import type { CategoryId, Product, RecommendationResult, RecommendationScore, SpecValue } from "@/types";
 import { getBrandName } from "@/lib/data";
 import type { Answers } from "@/lib/questionnaires";
@@ -678,6 +679,14 @@ export function recommend(categoryId: CategoryId, answers: Answers, products: Pr
   const budgetMax = Number(get(answers, "budget") ?? Number.POSITIVE_INFINITY);
   const inCategory = products.filter((p) => p.categoryId === categoryId);
   // With a budget, only products with a verified price can be checked against it.
+  const pricedCount = inCategory.filter((p) => hasVerifiedPrice(p)).length;
+  if (Number.isFinite(budgetMax) && pricedCount === 0) {
+    return {
+      ok: false,
+      message: `Verified prices are not published for ${categoryId} yet, so we cannot match products to your budget. Browse the category directly.`,
+      results: [],
+    };
+  }
   const candidates = inCategory.filter(
     (p) =>
       !Number.isFinite(budgetMax) ||
@@ -692,11 +701,14 @@ export function recommend(categoryId: CategoryId, answers: Answers, products: Pr
   }
   const criteria = buildCriteria(categoryId, answers);
   if (Number.isFinite(budgetMax) && budgetMax > 0) {
-    // Value within the stated budget: products well under the ceiling score higher.
+    // Value within the stated budget: products well under the ceiling score higher. Only a
+    // verified price is compared. Candidates above were already limited to products with one, so
+    // the null branch is a defensive neutral score, never a substituted price.
     criteria.push({
       weight: 0.7,
       test: (p) => {
-        const price = p.startingPriceINR ?? budgetMax;
+        if (p.startingPriceINR === null) return { score: 0.4 };
+        const price = p.startingPriceINR;
         const headroom = Math.max(0, Math.min(1, (budgetMax - price) / budgetMax));
         const score = 0.4 + 0.6 * headroom;
         return {

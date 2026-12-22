@@ -12,6 +12,7 @@ import {
   getSimilarProducts,
 } from "@/lib/data";
 import { formatDate, formatINR, formatPrice, formatValue } from "@/lib/format";
+import { hasVerifiedPrice } from "@/lib/public-catalogue";
 import { CATEGORY_CONFIG } from "@/lib/catalog";
 import {
   ProductVisual,
@@ -168,21 +169,28 @@ export default async function ProductPage({ params }: Params) {
           </div>
 
           <div className="mt-5 rounded-2xl border border-line bg-surface p-5">
-            <p className="text-sm text-muted">
-              Reference price (curated sample, not live)
-            </p>
-
-            <p className="mt-1 text-3xl font-bold">
-              {formatPrice(product)}
-              <span className="text-base font-normal text-muted">
-                {" "}onwards
-              </span>
-            </p>
-
-            <p className="mt-1 text-xs text-muted">
-              Last compiled {formatDate(product.dataCompiledOn)}. Not yet
-              verified against live retailer listings.
-            </p>
+            {hasVerifiedPrice(product) ? (
+              <>
+                <p className="text-sm text-muted">Starting price (verified)</p>
+                <p className="mt-1 text-3xl font-bold">
+                  {formatPrice(product)}
+                  <span className="text-base font-normal text-muted">
+                    {" "}onwards
+                  </span>
+                </p>
+                <p className="mt-1 text-xs text-muted">
+                  Last compiled {formatDate(product.dataCompiledOn)}.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-sm text-muted">Price</p>
+                <p className="mt-1 text-2xl font-bold">Price not verified</p>
+                <p className="mt-1 text-xs text-muted">
+                  GizMatch shows a price only after it has been checked against a dated source.
+                </p>
+              </>
+            )}
           </div>
 
           {product.variants.length > 0 && (
@@ -197,7 +205,7 @@ export default async function ProductPage({ params }: Params) {
                   >
                     <span>{v.label}</span>
                     <span className="font-semibold">
-                      {formatINR(v.priceINR)}
+                      {v.priceINR === null ? "Price not verified" : formatINR(v.priceINR)}
                     </span>
                   </li>
                 ))}

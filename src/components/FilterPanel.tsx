@@ -12,9 +12,11 @@ interface Props {
   onChange: (next: FilterState) => void;
   definitions: FilterDefinition[];
   brandIds: string[];
+  /** False when no product has a verified price. The budget control is then hidden. */
+  budgetAvailable: boolean;
 }
 
-export function FilterControls({ state, onChange, definitions, brandIds }: Props) {
+export function FilterControls({ state, onChange, definitions, brandIds, budgetAvailable }: Props) {
   const brands = BRANDS.filter((b) => brandIds.includes(b.id));
   const setValue = (key: string, value: string) => {
     const values = { ...state.values };
@@ -28,6 +30,7 @@ export function FilterControls({ state, onChange, definitions, brandIds }: Props
 
   return (
     <div className="grid gap-6">
+      {budgetAvailable && (
       <fieldset className="grid gap-3">
         <legend className="text-sm font-semibold">Budget</legend>
         <div className="grid grid-cols-2 gap-2">
@@ -61,6 +64,7 @@ export function FilterControls({ state, onChange, definitions, brandIds }: Props
           </div>
         </div>
       </fieldset>
+      )}
 
       <fieldset className="grid gap-2">
         <legend className="text-sm font-semibold">Brand</legend>

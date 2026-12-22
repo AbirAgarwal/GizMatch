@@ -6,6 +6,7 @@ import type { Product, SpecValue } from "@/types";
 import { CATEGORY_CONFIG } from "@/lib/catalog";
 import { PRODUCTS, getBrandName, getCategory, getProductById } from "@/lib/data";
 import { formatPrice, formatValue } from "@/lib/format";
+import { hasVerifiedPrice } from "@/lib/public-catalogue";
 import { COMPARE_LIMIT, useCompare } from "@/lib/storage";
 import { ProductVisual, EmptyState, SampleNotice } from "@/components/common";
 import { SaveButtons } from "@/components/ProductCard";
@@ -107,14 +108,14 @@ export function CompareView() {
           </thead>
           <tbody>
             <tr>
-              <th scope="row" className="sticky left-0 z-10 bg-page p-3 text-left font-semibold">Reference price</th>
+              <th scope="row" className="sticky left-0 z-10 bg-page p-3 text-left font-semibold">Price</th>
               {products.map((p, i) => (
                 <td key={p.id} className="border-b border-line p-3">
                   <p className="text-lg font-bold">{formatPrice(p)}</p>
                   {i === cheapest && products.length > 1 && (
                     <span className="mt-1 inline-block rounded-full bg-mint/15 px-2 py-0.5 text-xs font-semibold text-success">Best value on price</span>
                   )}
-                  <p className="mt-1 text-xs text-muted">Curated sample, not live</p>
+                  <p className="mt-1 text-xs text-muted">{hasVerifiedPrice(p) ? "Verified starting price" : "Not verified yet"}</p>
                 </td>
               ))}
             </tr>

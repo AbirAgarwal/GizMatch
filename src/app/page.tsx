@@ -163,7 +163,7 @@ export default function HomePage() {
           <div>
             <h3 className="text-xl font-bold">Put two or three products side by side</h3>
             <p className="mt-2 max-w-3xl text-sm text-muted">
-              Compare specifications, sample reference prices and pros and cons across any category. Differences are highlighted automatically, and your selection is saved in this browser.
+              Compare specifications, verified prices where they exist, and pros and cons across any category. Differences are highlighted automatically, and your selection is saved in this browser.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link href="/smartphones" className="inline-flex min-h-11 items-center rounded-full bg-electric px-5 text-sm font-semibold text-white hover:bg-electric/90">

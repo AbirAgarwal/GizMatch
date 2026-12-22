@@ -1,3 +1,4 @@
+import { hasVerifiedPrice } from "./public-catalogue";
 const inr = new Intl.NumberFormat("en-IN", {
   style: "currency",
   currency: "INR",
@@ -35,7 +36,7 @@ export function formatDate(iso: string): string {
  * so they are never presented as verified figures.
  */
 export function formatPrice(product: { startingPriceINR: number | null; priceStatus: "sample" | "verified" | "unavailable" }): string {
-  if (product.startingPriceINR === null || product.priceStatus === "unavailable") return "Price not verified";
-  const amount = formatINR(product.startingPriceINR);
-  return product.priceStatus === "sample" ? `${amount} (sample)` : amount;
+  // Only a verified price is ever shown. Sample, estimated and unavailable prices read as "not verified".
+  if (!hasVerifiedPrice(product)) return "Price not verified";
+  return formatINR(product.startingPriceINR);
 }

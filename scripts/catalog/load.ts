@@ -17,7 +17,18 @@
  */
 import type { ValidatedCatalog } from "./model";
 import type { Product } from "../../src/types";
-import { diffProducts, jsonScope, readCatalogRead } from "./parity";
+import { diffProducts, publicScope, readCatalogRead } from "./parity";
+import {
+  configurationKey,
+  flushEvents,
+  syncPrices,
+  syncVariants,
+  type DesiredPrice,
+  type VerificationEvent,
+} from "./sync";
+
+/** Shift used to move rows out of the way while a child table is rewritten. */
+const SHIFT = 100000;
 
 export interface Queryable {
   query<T = Record<string, unknown>>(text: string, params?: unknown[]): Promise<{ rows: T[] }>;
@@ -98,8 +109,8 @@ export async function preflightReconcile(db: Queryable, catalog: ValidatedCatalo
 
   // Field-level changes, for products that are published and therefore visible to the read model.
   const publishedExpected = existingExpected.filter((p) => existing.get(p.id)!.publication_status === "published");
-  const actual = jsonScope(await readCatalogRead(db as Parameters<typeof readCatalogRead>[0]));
-  for (const d of diffProducts(publishedExpected, actual.filter((p) => existing.has(p.id)))) {
+  const actual = await readCatalogRead(db as Parameters<typeof readCatalogRead>[0]);
+  for (const d of diffProducts(publicScope(publishedExpected), actual.filter((p) => existing.has(p.id)))) {
     if (d.productId === "(catalogue)" || d.field === "(missing)" || d.field === "order") continue;
     const entry = report.changedProducts.find((c) => c.productId === d.productId);
     if (entry) entry.fields.push(d.field);
@@ -112,7 +123,7 @@ export async function preflightReconcile(db: Queryable, catalog: ValidatedCatalo
   if (ids.length > 0) {
     const tables: { table: string; sql: string; expect: (p: Product) => number }[] = [
       { table: "prices", sql: "select product_id::text as k, count(*)::int as n from public.prices where product_id = any($1::uuid[]) group by 1", expect: (p) => 1 + (p.variants?.length ?? 0) },
-      { table: "product_variants", sql: "select product_id::text as k, count(*)::int as n from public.product_variants where product_id = any($1::uuid[]) group by 1", expect: (p) => p.variants?.length ?? 0 },
+      { table: "product_variants", sql: "select product_id::text as k, count(*)::int as n from public.product_variants where product_id = any($1::uuid[]) and retired_at is null group by 1", expect: (p) => p.variants?.length ?? 0 },
       { table: "product_specs", sql: "select product_id::text as k, count(*)::int as n from public.product_specs where product_id = any($1::uuid[]) group by 1", expect: (p) => Object.keys(p.specs).length },
       { table: "product_retailers", sql: "select product_id::text as k, count(*)::int as n from public.product_retailers where product_id = any($1::uuid[]) group by 1", expect: (p) => p.retailerIds.length },
       { table: "product_retailer_ratings", sql: "select product_id::text as k, count(*)::int as n from public.product_retailer_ratings where product_id = any($1::uuid[]) group by 1", expect: (p) => p.retailerRatings.length },
@@ -143,16 +154,19 @@ export function describePreflight(p: Preflight): string[] {
 
 export async function loadCatalog(db: Queryable, catalog: ValidatedCatalog, options: LoadOptions): Promise<LoadCounts> {
   const { source, canonical, specDefinitions, sourceRecords } = catalog;
-  const existing = await count(db, "products");
-  if (existing > 0 && !options.reconcile) {
-    throw new Error(
-      `The database already holds ${existing} products. Re-run with --reconcile to update them. ` +
-        "Reconcile never deletes products."
-    );
-  }
-
   await db.query("begin");
   try {
+    // One importer at a time. The lock is transaction-scoped: it is taken before any read or
+    // write below and released automatically on commit or rollback, so a failed run never leaves
+    // it held. Two concurrent runs therefore queue instead of interleaving their preflight and writes.
+    await db.query("select pg_advisory_xact_lock(hashtext('gizmatch:catalogue-import'))");
+    const existing = await count(db, "products");
+    if (existing > 0 && !options.reconcile) {
+      throw new Error(
+        `The database already holds ${existing} products. Re-run with --reconcile to update them. ` +
+          "Reconcile never deletes products."
+      );
+    }
     if (existing > 0) {
       const report = await preflightReconcile(db, catalog);
       if (report.databaseOnly.length) {
@@ -245,82 +259,79 @@ export async function loadCatalog(db: Queryable, catalog: ValidatedCatalog, opti
     const productId = new Map(idRows.map((r) => [r.legacy_id, r.id]));
     const ids = canonical.map((p) => productId.get(p.id)!);
 
-    // Replace the child rows this importer owns for these products.
-    await db.query(`delete from public.product_images where product_id = any($1::uuid[]) and review_status = 'legacy_unverified'`, [ids]);
-    await db.query(`delete from public.product_sources where product_id = any($1::uuid[])`, [ids]);
-    await db.query(`delete from public.product_retailer_ratings where product_id = any($1::uuid[])`, [ids]);
-    await db.query(`delete from public.product_retailers where product_id = any($1::uuid[])`, [ids]);
-    await db.query(`delete from public.product_specs where product_id = any($1::uuid[])`, [ids]);
-    await db.query(`delete from public.prices where product_id = any($1::uuid[])`, [ids]);
-    await db.query(`delete from public.product_variants where product_id = any($1::uuid[])`, [ids]);
-
-    const variantInput = canonical.flatMap((p) =>
-      (p.variants ?? []).map((v, position) => ({ product_id: productId.get(p.id), position, label: v.label, price: v.priceINR }))
+    // Reconcile the child rows. Nothing a verified value depends on is deleted: variants are
+    // retired, prices are history, and verified rows raise a conflict. Rows the JSON owns and
+    // no longer lists are removed, and each removal is recorded in verification_events.
+    const events: VerificationEvent[] = [];
+    const variantIds = await syncVariants(
+      db,
+      canonical.map((p) => ({
+        productId: productId.get(p.id)!,
+        seenOn: p.dataCompiledOn,
+        variants: (p.variants ?? []).map((v, position) => ({ label: v.label, priceINR: v.priceINR, position })),
+      })),
+      events
     );
-    const { rows: variantRows } = await db.query<{ id: string; product_id: string; position: number }>(
-      `insert into public.product_variants (product_id, position, label)
-       select product_id, position, label
-       from jsonb_to_recordset($1::jsonb) as x(product_id uuid, position int, label text)
-       returning id, product_id, position`,
-      [json(variantInput.map(({ product_id, position, label }) => ({ product_id, position, label })))]
-    );
-    const variantId = new Map(variantRows.map((r) => [`${r.product_id}|${r.position}`, r.id]));
 
-    const priceRows = [
+    const priceRows: DesiredPrice[] = [
       ...canonical.map((p) => ({
-        product_id: productId.get(p.id),
+        product_id: productId.get(p.id)!,
         variant_id: null,
         amount: p.startingPriceINR,
         price_status: p.priceStatus,
         observed_on: p.dataCompiledOn,
       })),
       ...canonical.flatMap((p) =>
-        (p.variants ?? []).map((v, position) => ({
-          product_id: productId.get(p.id),
-          variant_id: variantId.get(`${productId.get(p.id)}|${position}`),
+        (p.variants ?? []).map((v) => ({
+          product_id: productId.get(p.id)!,
+          variant_id: variantIds.get(`${productId.get(p.id)}|${configurationKey(v.label)}`) ?? null,
           amount: v.priceINR,
           price_status: p.priceStatus,
           observed_on: p.dataCompiledOn,
         }))
       ),
     ];
-    await db.query(
-      `insert into public.prices (product_id, variant_id, amount, price_status, observed_on)
-       select product_id, variant_id, amount, price_status, observed_on
-       from jsonb_to_recordset($1::jsonb) as x(product_id uuid, variant_id uuid, amount numeric,
-            price_status text, observed_on date)`,
-      [json(priceRows)]
-    );
+    await syncPrices(db, priceRows, events);
 
-    const retailerRows = canonical.flatMap((p) =>
-      p.retailerIds.map((retailerId, position) => ({ product_id: productId.get(p.id), retailer_id: retailerId, position }))
-    );
+    // Retailers and their ratings. Positions are unique per product, so existing rows are
+    // shifted out of the way first; rows that are not written again are pruned at the end.
+    await db.query(`update public.product_retailers set position = position + ${SHIFT} where product_id = any($1::uuid[])`, [ids]);
     await db.query(
       `insert into public.product_retailers (product_id, retailer_id, position)
        select product_id, retailer_id, position
-       from jsonb_to_recordset($1::jsonb) as x(product_id uuid, retailer_id text, position int)`,
-      [json(retailerRows)]
+       from jsonb_to_recordset($1::jsonb) as x(product_id uuid, retailer_id text, position int)
+       on conflict (product_id, retailer_id) do update set position = excluded.position`,
+      [json(canonical.flatMap((p) => p.retailerIds.map((retailerId, position) => ({ product_id: productId.get(p.id), retailer_id: retailerId, position }))))]
     );
-    const ratingRows = canonical.flatMap((p) =>
-      p.retailerRatings.map((r, position) => ({
-        product_id: productId.get(p.id),
-        retailer_id: r.retailerId,
-        position,
-        score: r.score,
-        review_count: r.reviewCount,
-        product_url: r.productUrl,
-        last_verified: r.lastVerified,
-      }))
-    );
+
+    await db.query(`update public.product_retailer_ratings set position = position + ${SHIFT} where product_id = any($1::uuid[])`, [ids]);
     await db.query(
       `insert into public.product_retailer_ratings (product_id, retailer_id, position, score, review_count, product_url, last_verified)
        select product_id, retailer_id, position, score, review_count, product_url, last_verified
        from jsonb_to_recordset($1::jsonb) as x(product_id uuid, retailer_id text, position int,
-            score numeric, review_count int, product_url text, last_verified date)`,
-      [json(ratingRows)]
+            score numeric, review_count int, product_url text, last_verified date)
+       on conflict (product_id, retailer_id) do update set position = excluded.position, score = excluded.score,
+         review_count = excluded.review_count, product_url = excluded.product_url, last_verified = excluded.last_verified`,
+      [json(canonical.flatMap((p) => p.retailerRatings.map((r, position) => ({
+        product_id: productId.get(p.id), retailer_id: r.retailerId, position, score: r.score,
+        review_count: r.reviewCount, product_url: r.productUrl, last_verified: r.lastVerified,
+      }))))]
     );
+    const prunedRatings = await db.query<{ product_id: string; retailer_id: string }>(
+      `delete from public.product_retailer_ratings where product_id = any($1::uuid[]) and position >= ${SHIFT}
+       returning product_id, retailer_id`,
+      [ids]
+    );
+    const prunedRetailers = await db.query<{ product_id: string; retailer_id: string }>(
+      `delete from public.product_retailers where product_id = any($1::uuid[]) and position >= ${SHIFT}
+       returning product_id, retailer_id`,
+      [ids]
+    );
+    for (const r of [...prunedRatings.rows, ...prunedRetailers.rows]) {
+      events.push({ entity_type: "product", entity_id: r.product_id, field: `retailer ${r.retailer_id}`, note: "removed from JSON" });
+    }
 
-    // A null in the JSON is stored as an explicit unknown row.
+    // Specifications: one row per product and key, with explicit unknowns kept as null.
     const specRows = canonical.flatMap((p) =>
       Object.entries(p.specs).map(([key, value]) => ({
         product_id: productId.get(p.id),
@@ -335,28 +346,42 @@ export async function loadCatalog(db: Queryable, catalog: ValidatedCatalog, opti
       `insert into public.product_specs (product_id, category_id, spec_key, value_number, value_text, value_boolean)
        select product_id, category_id, spec_key, value_number, value_text, value_boolean
        from jsonb_to_recordset($1::jsonb) as x(product_id uuid, category_id text, spec_key text,
-            value_number numeric, value_text text, value_boolean boolean)`,
+            value_number numeric, value_text text, value_boolean boolean)
+       on conflict (product_id, spec_key) do update set category_id = excluded.category_id,
+         value_number = excluded.value_number, value_text = excluded.value_text, value_boolean = excluded.value_boolean`,
       [json(specRows)]
     );
-
-    const productSourceRows = canonical.flatMap((p) =>
-      (p.sources ?? []).map((s, position) => ({
-        product_id: productId.get(p.id),
-        position,
-        url: s.url,
-        covers: s.covers,
-        checked_on: s.checkedOn,
-      }))
+    const prunedSpecs = await db.query<{ product_id: string; spec_key: string }>(
+      `delete from public.product_specs s where s.product_id = any($2::uuid[])
+         and not exists (select 1 from jsonb_to_recordset($1::jsonb) as x(product_id uuid, spec_key text)
+                         where x.product_id = s.product_id and x.spec_key = s.spec_key)
+       returning s.product_id, s.spec_key`,
+      [json(specRows.map((r) => ({ product_id: r.product_id, spec_key: r.spec_key }))), ids]
     );
+    for (const r of prunedSpecs.rows) {
+      events.push({ entity_type: "spec", entity_id: r.product_id, field: r.spec_key, note: "removed from JSON" });
+    }
+
+    // Sources, shifted and rewritten the same way (positions are unique per product).
+    await db.query(`update public.product_sources set position = position + ${SHIFT} where product_id = any($1::uuid[])`, [ids]);
     await db.query(
       `insert into public.product_sources (product_id, position, source_id, covers, checked_on)
        select x.product_id, x.position, s.id, x.covers, x.checked_on
        from jsonb_to_recordset($1::jsonb) as x(product_id uuid, position int, url text, covers text, checked_on date)
        join public.sources s on s.url = x.url`,
-      [json(productSourceRows)]
+      [json(canonical.flatMap((p) => (p.sources ?? []).map((s, position) => ({
+        product_id: productId.get(p.id), position, url: s.url, covers: s.covers, checked_on: s.checkedOn,
+      }))))]
     );
+    await db.query(`delete from public.product_sources where product_id = any($1::uuid[]) and position >= ${SHIFT}`, [ids]);
 
-    // Legacy images keep their existing public paths and are marked unverified.
+    // Legacy images only. A reviewed image is never touched; a legacy image cannot take a
+    // position a reviewed image holds, so such a clash fails the load instead of overwriting it.
+    await db.query(
+      `update public.product_images set position = position + ${SHIFT}
+       where product_id = any($1::uuid[]) and review_status = 'legacy_unverified'`,
+      [ids]
+    );
     const imageRows = canonical.flatMap((p) =>
       p.images.map((img, position) => ({ product_id: productId.get(p.id), position, public_path: img.src, alt: img.alt }))
     );
@@ -366,6 +391,13 @@ export async function loadCatalog(db: Queryable, catalog: ValidatedCatalog, opti
        from jsonb_to_recordset($1::jsonb) as x(product_id uuid, position int, public_path text, alt text)`,
       [json(imageRows)]
     );
+    await db.query(
+      `delete from public.product_images where product_id = any($1::uuid[])
+         and review_status = 'legacy_unverified' and position >= ${SHIFT}`,
+      [ids]
+    );
+
+    await flushEvents(db, events);
 
     if (options.verify) {
       const differences = await options.verify();

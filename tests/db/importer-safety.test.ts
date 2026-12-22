@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { loadValidatedCatalog } from "../../scripts/catalog/model";
 import { loadCatalog } from "../../scripts/catalog/load";
-import { diffProducts, readCatalogRead } from "../../scripts/catalog/parity";
+import { diffProducts, publicScope, readCatalogRead } from "../../scripts/catalog/parity";
 import { migrate } from "../../scripts/catalog/migrate";
 import { openMemoryDatabase, prepareSupabaseLikeDatabase, type SqlClient } from "../../scripts/catalog/db";
 import { loadedDatabase } from "./harness";
@@ -70,7 +70,7 @@ describe("repeat imports", () => {
     opened.push(db);
     const again = await loadCatalog(db, catalog, { reconcile: true });
     expect(again).toEqual(counts);
-    expect(diffProducts(catalog.canonical, await readCatalogRead(db))).toEqual([]);
+    expect(diffProducts(publicScope(catalog.canonical), await readCatalogRead(db))).toEqual([]);
   });
 
   it("refuses a reconcile that would overwrite a value changed by hand", async () => {
@@ -129,9 +129,11 @@ describe("repeat imports", () => {
     opened.push(db);
     const imageCount = await count(db, "product_images");
     await db.exec(`insert into public.product_images (product_id, position, storage_bucket, storage_path, alt, review_status,
-        source_url, credit, license, license_url)
+        source_url, credit, license, license_url, licence_type, attribution_text, retrieved_on,
+        intended_use, commercial_use_allowed, derivatives_allowed, share_alike_required, approved_by)
       select id, 50, 'product-images', 'samsung-galaxy-s25/50-abc.webp', 'Approved', 'approved',
-        'https://example.com/s', 'Credit', 'CC BY 4.0', 'https://example.com/l'
+        'https://example.com/s', 'Credit', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/',
+        'cc_by', 'Credit', '2026-12-01', 'display_unchanged', true, true, false, 'test reviewer'
       from public.products where legacy_id = 'samsung-galaxy-s25'`);
     await loadCatalog(db, catalog, { reconcile: true });
     expect(await count(db, "product_images")).toBe(imageCount + 1);

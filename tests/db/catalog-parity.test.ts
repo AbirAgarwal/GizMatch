@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { isLaunchEligible, loadValidatedCatalog, loadSourceCatalog } from "../../scripts/catalog/model";
-import { diffProducts, readCatalogRead } from "../../scripts/catalog/parity";
+import { diffProducts, publicScope, readCatalogRead } from "../../scripts/catalog/parity";
 import type { SqlClient } from "../../scripts/catalog/db";
 import { loadedDatabase } from "./harness";
 import type { Product } from "../../src/types";
@@ -35,10 +35,9 @@ describe("database counts match the JSON catalogue", () => {
     expect(counts.retailers).toBe(full.retailers.length);
   });
 
-  it("stores every legacy image mapping for eligible products", () => {
-    const { legacyImages } = loadSourceCatalog();
-    const legacy = eligibleSource().products.flatMap((p) => legacyImages[p.id] ?? []);
-    expect(counts.legacyImages).toBe(legacy.length);
+  it("stores no legacy image rows, because the unlicensed collection was removed", () => {
+    // The unlicensed legacy images were removed, so the import writes no legacy image rows.
+    expect(counts.legacyImages).toBe(0);
   });
 
   it("stores one specification row per recorded field, including explicit unknowns", () => {
@@ -58,7 +57,7 @@ describe("database counts match the JSON catalogue", () => {
 describe("database read model is identical to the JSON catalogue", () => {
   it("matches every product field for field, in catalogue order", async () => {
     const actual = await readCatalogRead(db);
-    expect(diffProducts(expected, actual)).toEqual([]);
+    expect(diffProducts(publicScope(expected), actual)).toEqual([]);
   });
 
   it("matches the products the website builds at runtime", async () => {
@@ -74,7 +73,7 @@ describe("database read model is identical to the JSON catalogue", () => {
         `update public.product_specs set value_number = value_number + 1
          where spec_key = 'battery_mah' and value_number is not null`
       );
-      const diffs = diffProducts(expected, await readCatalogRead(db));
+      const diffs = diffProducts(publicScope(expected), await readCatalogRead(db));
       expect(diffs.length).toBeGreaterThan(0);
       expect(diffs.some((d) => d.field === "specs")).toBe(true);
     } finally {

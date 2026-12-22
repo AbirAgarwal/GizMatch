@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { CategoryId, RecommendationResult } from "@/types";
 import { PRODUCTS, getBrandName } from "@/lib/data";
-import { formatPrice } from "@/lib/format";
+import { formatINR, formatPrice } from "@/lib/format";
+import { hasVerifiedPrice } from "@/lib/public-catalogue";
 import { SaveButtons } from "@/components/ProductCard";
 import { ProductVisual } from "@/components/common";
 
@@ -35,7 +36,7 @@ export function RecommendationResults({ result, categoryId }: { result: Recommen
                   <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-wide text-muted">Match #{i + 1} · {getBrandName(p.brandId)}</p>
                     <h3 className="text-lg font-bold leading-snug">{p.name}</h3>
-                    <p className="text-sm text-muted">From {formatPrice(p)} (reference price)</p>
+                    <p className="text-sm text-muted">{hasVerifiedPrice(p) ? `From ${formatINR(p.startingPriceINR)} (verified price)` : "Price not verified"}</p>
                   </div>
                   <div className="text-right">
                     <p className="text-2xl font-bold text-accent" aria-label={`${r.matchPercent} percent match`}>{r.matchPercent}%</p>

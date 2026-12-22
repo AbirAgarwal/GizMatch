@@ -7,6 +7,7 @@ import { applyFilters, activeFilterChips, EMPTY_FILTERS, removeChip, sortProduct
 import { searchProducts } from "@/lib/search";
 import { ProductCard } from "@/components/ProductCard";
 import { FilterControls } from "@/components/FilterPanel";
+import { hasAnyVerifiedPrice } from "@/lib/public-catalogue";
 import { EmptyState } from "@/components/common";
 
 type SortOrRelevance = SortValue | "relevance";
@@ -31,6 +32,12 @@ export function ProductBrowser({ products, categoryId, query = "", showSearch = 
   const config = categoryId ? CATEGORY_CONFIG[categoryId] : undefined;
   const defs = config?.filters ?? [];
   const brandIds = useMemo(() => [...new Set(products.map((p) => p.brandId))], [products]);
+  // Price controls appear only when at least one product has a verified price.
+  const priceAvailable = useMemo(() => hasAnyVerifiedPrice(products), [products]);
+  const sortOptions = useMemo(
+    () => SORT_OPTIONS.filter((o) => priceAvailable || !o.value.startsWith("price-")),
+    [priceAvailable]
+  );
 
   const effectiveQuery = (showSearch ? text : query).trim();
 
@@ -64,7 +71,7 @@ export function ProductBrowser({ products, categoryId, query = "", showSearch = 
               </button>
             )}
           </div>
-          <FilterControls state={filters} onChange={setFilters} definitions={defs} brandIds={brandIds} />
+          <FilterControls state={filters} onChange={setFilters} definitions={defs} brandIds={brandIds} budgetAvailable={priceAvailable} />
         </div>
       </aside>
 
@@ -94,7 +101,7 @@ export function ProductBrowser({ products, categoryId, query = "", showSearch = 
               className="min-h-10 rounded-full border border-line bg-page px-4 text-sm"
             >
               {relevance && <option value="relevance">Best match</option>}
-              {SORT_OPTIONS.map((o) => (
+              {sortOptions.map((o) => (
                 <option key={o.value} value={o.value}>{o.label}</option>
               ))}
             </select>
@@ -165,7 +172,7 @@ export function ProductBrowser({ products, categoryId, query = "", showSearch = 
               <button type="button" onClick={() => setDrawerOpen(false)} className="min-h-10 rounded-full px-3 text-sm font-semibold text-accent">Done</button>
             </div>
             <div className="overflow-auto px-5 py-5">
-              <FilterControls state={filters} onChange={setFilters} definitions={defs} brandIds={brandIds} />
+              <FilterControls state={filters} onChange={setFilters} definitions={defs} brandIds={brandIds} budgetAvailable={priceAvailable} />
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-4">
               <button type="button" onClick={() => setFilters(EMPTY_FILTERS)} className="min-h-11 text-sm font-semibold text-muted hover:text-ink">Clear all</button>

@@ -34,7 +34,13 @@ const LICENCE = {
   credit: "Example Photographer",
   license: "CC BY-SA 4.0",
   licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+  licenceType: "cc_by_sa",
+  retrievedOn: "2026-12-01",
+  commercialUseAllowed: true,
+  derivativesAllowed: true,
+  shareAlikeRequired: true,
 };
+const APPROVAL = { approvedBy: "reviewer@example.test", intendedUse: "display_unchanged" as const };
 
 let db: SqlClient;
 let storage: MemoryStorage;
@@ -84,16 +90,16 @@ describe("staging", () => {
 });
 
 describe("approval", () => {
-  it("refuses to approve without a complete licence record, and moves nothing", async () => {
-    const id = await stage({ credit: undefined, license: undefined });
-    await expect(approveImage(db, storage, id)).rejects.toThrow(/licence record incomplete/);
+  it("refuses to approve without a licence type, and moves nothing", async () => {
+    const id = await stage({ licenceType: undefined });
+    await expect(approveImage(db, storage, id, APPROVAL)).rejects.toThrow(/Cannot approve: licence type is unknown/);
     expect(await status(id)).toEqual({ review_status: "pending", storage_bucket: PENDING_BUCKET });
     expect([...storage.objects.keys()].some((k) => k.startsWith(`${PUBLIC_BUCKET}/`))).toBe(false);
   });
 
   it("moves an approved image to the public bucket and removes the private copy", async () => {
     const id = await stage();
-    await approveImage(db, storage, id);
+    await approveImage(db, storage, id, APPROVAL);
     expect(await status(id)).toEqual({ review_status: "approved", storage_bucket: PUBLIC_BUCKET });
     const publicKeys = [...storage.objects.keys()].filter((k) => k.startsWith(`${PUBLIC_BUCKET}/`));
     const pendingKeys = [...storage.objects.keys()].filter((k) => k.startsWith(`${PENDING_BUCKET}/`));
@@ -103,7 +109,7 @@ describe("approval", () => {
 
   it("shows an approved image to anonymous users through the catalogue", async () => {
     const id = await stage();
-    await approveImage(db, storage, id);
+    await approveImage(db, storage, id, APPROVAL);
     const rows = await asRole<{ n: number }>(db, "anon",
       "select count(*)::int as n from public.product_images where id = $1 and review_status = 'approved'", [id]);
     expect(rows[0].n).toBe(1);
@@ -111,15 +117,15 @@ describe("approval", () => {
 
   it("does not approve an image twice", async () => {
     const id = await stage();
-    await approveImage(db, storage, id);
-    await expect(approveImage(db, storage, id)).rejects.toThrow(/Only pending images/);
+    await approveImage(db, storage, id, APPROVAL);
+    await expect(approveImage(db, storage, id, APPROVAL)).rejects.toThrow(/Only pending images/);
   });
 });
 
 describe("rejection", () => {
   it("removes an approved image from the public bucket and hides it", async () => {
     const id = await stage();
-    await approveImage(db, storage, id);
+    await approveImage(db, storage, id, APPROVAL);
     await rejectImage(db, storage, id);
     expect(await status(id)).toEqual({ review_status: "rejected", storage_bucket: PENDING_BUCKET });
     expect([...storage.objects.keys()].some((k) => k.startsWith(`${PUBLIC_BUCKET}/`))).toBe(false);
@@ -136,7 +142,7 @@ describe("rejection", () => {
   it("never lets a rejected image become public again through approval", async () => {
     const id = await stage();
     await rejectImage(db, storage, id);
-    await expect(approveImage(db, storage, id)).rejects.toThrow(/Only pending images/);
+    await expect(approveImage(db, storage, id, APPROVAL)).rejects.toThrow(/Only pending images/);
   });
 });
 

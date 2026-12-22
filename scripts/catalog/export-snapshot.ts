@@ -16,6 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import type { Brand, Category, Product, Retailer } from "../../src/types";
+import { publicLeaks, publicProduct } from "../../src/lib/public-catalogue";
 import { loadLocalEnv, supabaseOrigin } from "./db";
 import { loadValidatedCatalog } from "./model";
 
@@ -85,7 +86,7 @@ export async function snapshotFromSupabase(url: string, key: string): Promise<Ca
       accent: c.accent,
     })) as Category[],
     retailers: (retailers.data ?? []) as Retailer[],
-    products: mappedProducts,
+    products: mappedProducts.map(publicProduct),
   };
 }
 
@@ -97,7 +98,7 @@ export function snapshotFromJson(): CatalogSnapshot {
     brands: catalog.source.brands,
     categories: catalog.source.categories,
     retailers: catalog.source.retailers,
-    products: catalog.canonical,
+    products: catalog.canonical.map(publicProduct),
   };
 }
 
@@ -113,6 +114,8 @@ export function assertSnapshot(snapshot: CatalogSnapshot): void {
   const ids = new Set<string>();
   const slugs = new Set<string>();
   for (const p of snapshot.products) {
+    const leaks = publicLeaks(p);
+    if (leaks.length) throw new Error(`Snapshot is not public-safe: ${leaks.join("; ")}`);
     if (ids.has(p.id) || slugs.has(p.slug)) throw new Error(`Duplicate product in snapshot: ${p.id}`);
     ids.add(p.id);
     slugs.add(p.slug);

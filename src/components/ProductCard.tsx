@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { Product, SpecValue } from "@/types";
 import { formatPrice } from "@/lib/format";
+import { hasVerifiedPrice } from "@/lib/public-catalogue";
 import { getBrandName, getCategory } from "@/lib/data";
 import { useCompare, useWishlist } from "@/lib/storage";
 import { HeartIcon } from "@/components/icons";
@@ -118,7 +119,7 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="mt-auto pt-4">
           <div className="flex items-end justify-between gap-2">
             <div>
-              <p className="text-xs text-muted">From (reference price)</p>
+              <p className="text-xs text-muted">{hasVerifiedPrice(product) ? "From (verified price)" : "Price"}</p>
               <p className="text-lg font-bold text-ink">{formatPrice(product)}</p>
             </div>
             <Stars rating={product.verifiedRating} />

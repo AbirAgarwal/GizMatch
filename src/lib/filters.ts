@@ -1,6 +1,7 @@
 import type { FilterDefinition, Product, SpecValue } from "@/types";
 import { getBrandName } from "@/lib/data";
 import type { SortValue } from "@/lib/catalog";
+import { hasAnyVerifiedPrice, hasVerifiedPrice } from "@/lib/public-catalogue";
 
 export interface FilterState {
   budgetMin: number | null;
@@ -43,12 +44,17 @@ function matchesDefinition(p: Product, def: FilterDefinition, selected: string):
 
 export function applyFilters(products: Product[], state: FilterState, defs: FilterDefinition[]): Product[] {
   const activeDefs = defs.filter((d) => state.values[d.key] !== undefined && state.values[d.key] !== "");
+  // The budget applies only when the catalogue has at least one verified price. Otherwise it is
+  // ignored, so a budget cannot silently empty the list.
+  const budgetAvailable = hasAnyVerifiedPrice(products);
+  const budgetMin = budgetAvailable ? state.budgetMin : null;
+  const budgetMax = budgetAvailable ? state.budgetMax : null;
   return products.filter((p) => {
     // A budget can only be applied to a product with a verified price.
-    const hasBudget = state.budgetMin !== null || state.budgetMax !== null;
-    if (hasBudget && p.startingPriceINR === null) return false;
-    if (state.budgetMin !== null && (p.startingPriceINR as number) < state.budgetMin) return false;
-    if (state.budgetMax !== null && (p.startingPriceINR as number) > state.budgetMax) return false;
+    const hasBudget = budgetMin !== null || budgetMax !== null;
+    if (hasBudget && !hasVerifiedPrice(p)) return false;
+    if (budgetMin !== null && (p.startingPriceINR as number) < budgetMin) return false;
+    if (budgetMax !== null && (p.startingPriceINR as number) > budgetMax) return false;
     if (state.brands.length && !state.brands.includes(p.brandId)) return false;
     if (state.status !== "all" && p.status !== state.status) return false;
     if (state.ratedOnly && !p.verifiedRating) return false;
