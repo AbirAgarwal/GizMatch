@@ -34,12 +34,11 @@ The site makes no database call from the browser or at request time. Pages are p
 | `scripts/catalog/export-snapshot.ts` | Writes the build-time snapshot from Supabase (or the JSON fallback locally) |
 | `scripts/catalog/verify-live.ts` | Checks the live project: parity over the API, refused anonymous writes, storage |
 | `src/data/*.json` | Original catalogue. Kept as the migration source and the local fallback. Not deleted. |
-| `src/data/legacy-product-images.json` | The 69 existing product images, 3 per product, with their current paths |
 | `tests/db/` | Database tests: parity, duplicates, integrity rules, RLS, storage |
 
 ## Data model
 
-Every product keeps its public `legacy_id` (the old JSON `id`) and `slug`, so image mappings and URLs do not change.
+Every product keeps its public `legacy_id` (the old JSON `id`) and `slug`, so product URLs do not change.
 
 - **Products and reference data:** `products`, `brands`, `categories`, `retailers`, `sources`.
 - **Specifications:** `spec_definitions` (one per category and key, with type, unit and group) and `product_specs`. A spec with every value null means the source recorded it as unknown. A missing row means it was never recorded. Nothing is invented.
@@ -47,7 +46,7 @@ Every product keeps its public `legacy_id` (the old JSON `id`) and `slug`, so im
 - **Variants:** `product_variants`.
 - **Retailers and ratings:** `product_retailers`, `product_retailer_ratings`, `product_verified_ratings`, `product_quality_ratings`.
 - **Sources:** `sources` and `product_sources`, recording what each source covers and when it was checked.
-- **Images:** `product_images`. Legacy images keep their public path and are marked `legacy_unverified`, because no licence was ever recorded for them. A new image is stored in Storage and shown only when `approved`, which requires its licence, credit and source to be recorded.
+- **Images:** `product_images`. The unlicensed legacy image collection was permanently removed, so the importer writes no image rows. The `legacy_unverified` value stays in the schema only for rows written before the removal, and reconciliation removes them. A new image is stored in Storage and shown only when `approved`, which requires its licence, credit and source to be recorded.
 
 Integrity rules enforced by the database:
 
@@ -125,11 +124,11 @@ The importer never deletes a product. It runs in one transaction, and parity is 
 
 - **Stack.** The site stays on Next.js. The brief once mentioned Vite; the repository never used it, and a rewrite would discard the static pages, metadata and sitemap.
 - **Freshness.** Prices and products update after the next build. Add a Vercel deploy hook to rebuild on change.
-- **Legacy images are unlicensed.** The 69 images were already on the site. Their licence was never recorded, so they are labelled `legacy_unverified` in the database and in the snapshot. Each one needs its licence confirmed, then its row can be re-marked `approved` with details.
+- **The unlicensed legacy images were permanently removed.** The 69 earlier images had no recorded licence. They are deleted from the repository, and no image is shown for a product until one is approved with its licence, credit and source recorded.
 - **Specifications are secondary sources.** The phone records come from Wikipedia infoboxes and are marked as such. They have not been checked against manufacturer pages.
 - **Locations stay in JSON.** They are site configuration, not product catalogue.
 - **Questionnaires and recommendation rules stay in code.** They are not catalogue data.
-- **The importer owns its rows.** Re-running with `--reconcile` replaces prices, specs, variants, retailers, ratings, sources and legacy images for the products in the JSON. It never deletes products, never changes a product's publication status, never touches reviewed (approved, pending or rejected) images, and keeps products that exist only in the database (it reports them).
+- **The importer owns its rows.** Re-running with `--reconcile` replaces prices, specs, variants, retailers, ratings and sources for the products in the JSON, and removes any remaining unlicensed legacy images. It never deletes products, never changes a product's publication status, never touches reviewed (approved, pending or rejected) images, and keeps products that exist only in the database (it reports them).
 - **Reconcile is checked before it writes.** Before any write it compares the database with the JSON. If an existing product's published data differs, a product is not published, or a child table holds rows the import would replace (for example price history added by hand), it stops, lists the changes and writes nothing. Re-run with `--accept-changes` only after reviewing that list.
 - **Everything is one transaction.** Writes, the reconcile preflight and the parity check run together. Any failure rolls the whole load back. Migrations run first, each in its own transaction; a failure there leaves schema only, never product data.
 - **TLS to the database is verified.** The importer requires the Supabase root certificate (`SUPABASE_CA_CERT_PATH`) and refuses to connect without it. It never disables verification, and it ignores `sslmode` in the URL so a URL parameter cannot weaken TLS. Download the certificate from the Supabase dashboard (Project Settings, Database, SSL Configuration).

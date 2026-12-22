@@ -25,7 +25,7 @@
 
 ## Known limitations
 
-- **Product photography is not included.** The brief asks for realistic product imagery. No licensed or manufacturer-supplied photos were available in the project, and this build did not download images. Product cards and pages use clearly labelled illustrative placeholders. Replace them by adding image files under `public/products/` and updating `ProductVisual`.
+- **Product photography is not included.** The brief asks for realistic product imagery. No licensed or manufacturer-supplied photos were available in the project, and this build did not download images. The unlicensed legacy images were permanently removed, and cards and pages show the neutral placeholder. New images are added only through the approval workflow (Storage, with licence, credit and source recorded). Do not add product photos under `public/`.
 - **Verified ratings are not available.** No rating source is integrated, so the "highest rated" sort and the "verified rating" filter have little effect. Products show "Rating not yet verified".
 - **Retailer prices, offers and stock are not captured.** Each product's retailer section lists the retailers but not prices, and links to retailer homepages rather than verified product listings.
 - **Popularity ranks are editorial.**
@@ -37,7 +37,7 @@
 - **Search uses only the local dataset.** There is no external search or live catalogue.
 - **The compare button shows a browser alert** when more than three products are chosen. A toast would be better and is a candidate for a follow-up.
 - **Two brand logo images** are rendered on each page, one hidden by CSS per theme. A single responsive asset would save a small amount of bandwidth.
-- **Brand board copy is local only.** A full copy of the supplied brand board sits in `public/branding/reference/` on this machine for reference. It is listed in `.gitignore`, so it is not committed or deployed. Remove that folder from the working tree before publishing if it is not needed locally.
+- **Brand board copy is local only.** A full copy of the supplied brand board sits in `archive/local-reference/` on this machine for reference. That folder is listed in `.gitignore`, so the file is not committed or deployed, and it is outside `public/`, so it is not in the static build.
 
 ## Follow-up work (not in this version)
 

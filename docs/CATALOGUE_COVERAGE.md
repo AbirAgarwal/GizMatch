@@ -91,7 +91,7 @@ Batch 1 covers 2021–2025 only. Earlier years and 2026 have no phones yet.
 
 - **No new images were added in Batch 1.** The brief asks for genuine images with verified licences. Wikimedia Commons licences were not checked per file in this batch.
 - New records have no `images` entry, so the UI shows the existing placeholder ("No product images available" in the gallery and the placeholder visual on cards).
-- The four existing smartphones use image files in `public/products/smartphones/`, linked from hard-coded maps in `src/components/common.tsx` and `src/components/ProductGallery.tsx`. Their licence details are not recorded in the data. This is a known gap.
+- The four existing smartphones previously used unlicensed images. Those images were permanently removed, and the products show the placeholder until an approved image is added through the review workflow.
 
 ## Researched but not included in Batch 1
 
