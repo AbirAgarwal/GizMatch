@@ -95,10 +95,11 @@ describe("repeat imports", () => {
   it("refuses a reconcile that would replace price history added by hand", async () => {
     const { db } = await loadedDatabase();
     opened.push(db);
+    const priceCount = await count(db, "prices");
     await db.exec(`insert into public.prices (product_id, amount, price_status, observed_on)
       select id, 70000, 'sample', '2026-12-01' from public.products where legacy_id = 'apple-iphone-16'`);
     await expect(loadCatalog(db, catalog, { reconcile: true })).rejects.toThrow(/prices for apple-iphone-16/);
-    expect(await count(db, "prices")).toBe(63 + 1);
+    expect(await count(db, "prices")).toBe(priceCount + 1);
   });
 
   it("never republishes an archived product", async () => {
@@ -126,12 +127,13 @@ describe("repeat imports", () => {
   it("never touches approved storage images during a reconcile", async () => {
     const { db } = await loadedDatabase();
     opened.push(db);
+    const imageCount = await count(db, "product_images");
     await db.exec(`insert into public.product_images (product_id, position, storage_bucket, storage_path, alt, review_status,
         source_url, credit, license, license_url)
       select id, 50, 'product-images', 'samsung-galaxy-s25/50-abc.webp', 'Approved', 'approved',
         'https://example.com/s', 'Credit', 'CC BY 4.0', 'https://example.com/l'
       from public.products where legacy_id = 'samsung-galaxy-s25'`);
     await loadCatalog(db, catalog, { reconcile: true });
-    expect(await count(db, "product_images")).toBe(69 + 1);
+    expect(await count(db, "product_images")).toBe(imageCount + 1);
   });
 });

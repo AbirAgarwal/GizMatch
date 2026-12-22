@@ -284,7 +284,19 @@ export function validateCatalog(source: SourceCatalog): ValidatedCatalog {
   };
 }
 
-/** Loads and validates the catalogue in one call. */
+/**
+ * GizMatch lists only products officially launched on or after this date. Products launched
+ * earlier are archived in the database (see the archive migration) and are left out of the
+ * canonical list, so the import, the parity check and the JSON fallback all agree with it.
+ */
+export const MIN_LAUNCH_DATE = "2022-01-01";
+
+export function isLaunchEligible(product: { launchedOn: string }): boolean {
+  return product.launchedOn >= MIN_LAUNCH_DATE;
+}
+
+/** Loads and validates the catalogue in one call. Products launched before MIN_LAUNCH_DATE are excluded. */
 export function loadValidatedCatalog(root = process.cwd()): ValidatedCatalog {
-  return validateCatalog(loadSourceCatalog(root));
+  const validated = validateCatalog(loadSourceCatalog(root));
+  return { ...validated, canonical: validated.canonical.filter(isLaunchEligible) };
 }

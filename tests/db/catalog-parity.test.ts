@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { loadValidatedCatalog, loadSourceCatalog } from "../../scripts/catalog/model";
+import { isLaunchEligible, loadValidatedCatalog, loadSourceCatalog } from "../../scripts/catalog/model";
 import { diffProducts, readCatalogRead } from "../../scripts/catalog/parity";
 import type { SqlClient } from "../../scripts/catalog/db";
 import { loadedDatabase } from "./harness";
@@ -19,28 +19,36 @@ afterAll(async () => {
   await db?.close();
 });
 
+/** The JSON records the database is expected to hold: launched 2022 or later. */
+function eligibleSource() {
+  const source = loadSourceCatalog();
+  return { ...source, products: source.products.filter(isLaunchEligible) };
+}
+
 describe("database counts match the JSON catalogue", () => {
   it("has the same number of products, brands, categories and retailers", () => {
-    const source = loadSourceCatalog();
+    const source = eligibleSource();
+    const full = loadSourceCatalog();
     expect(counts.products).toBe(source.products.length);
-    expect(counts.brands).toBe(source.brands.length);
-    expect(counts.categories).toBe(source.categories.length);
-    expect(counts.retailers).toBe(source.retailers.length);
+    expect(counts.brands).toBe(full.brands.length);
+    expect(counts.categories).toBe(full.categories.length);
+    expect(counts.retailers).toBe(full.retailers.length);
   });
 
-  it("stores every legacy image mapping", () => {
-    const legacy = Object.values(loadSourceCatalog().legacyImages).flat();
+  it("stores every legacy image mapping for eligible products", () => {
+    const { legacyImages } = loadSourceCatalog();
+    const legacy = eligibleSource().products.flatMap((p) => legacyImages[p.id] ?? []);
     expect(counts.legacyImages).toBe(legacy.length);
   });
 
   it("stores one specification row per recorded field, including explicit unknowns", () => {
-    const source = loadSourceCatalog();
+    const source = eligibleSource();
     const total = source.products.reduce((n, p) => n + Object.keys(p.specs).length, 0);
     expect(counts.specs).toBe(total);
   });
 
   it("stores one price row per product and per variant", () => {
-    const source = loadSourceCatalog();
+    const source = eligibleSource();
     const variants = source.products.reduce((n, p) => n + (p.variants?.length ?? 0), 0);
     expect(counts.prices).toBe(source.products.length + variants);
     expect(counts.variants).toBe(variants);
@@ -77,7 +85,7 @@ describe("database read model is identical to the JSON catalogue", () => {
 
 describe("no information is lost from the JSON records", () => {
   it("keeps every recorded value; only documented defaults are added", () => {
-    const source = loadSourceCatalog();
+    const source = eligibleSource();
     const canonical = new Map(expected.map((p) => [p.id, p]));
     for (const raw of source.products) {
       const c = canonical.get(raw.id) as unknown as Record<string, unknown>;

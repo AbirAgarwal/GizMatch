@@ -3,7 +3,7 @@ import type { SqlClient } from "../../scripts/catalog/db";
 import { asRole, expectDenied, loadedDatabase } from "./harness";
 
 let db: SqlClient;
-const PUBLISHED_COUNT = 34;
+const PUBLISHED_COUNT = 31;
 
 beforeAll(async () => {
   ({ db } = await loadedDatabase());
@@ -39,15 +39,15 @@ describe("row-level security for anon", () => {
 
   it("lets anon read the source of a published product", async () => {
     const rows = await asRole<{ url: string }>(db, "anon",
-      "select s.url from public.sources s join public.product_sources ps on ps.source_id = s.id join public.products p on p.id = ps.product_id where p.legacy_id = 'samsung-galaxy-s21'");
-    expect(rows.map((r) => r.url)).toContain("https://en.wikipedia.org/wiki/Samsung_Galaxy_S21");
+      "select s.url from public.sources s join public.product_sources ps on ps.source_id = s.id join public.products p on p.id = ps.product_id where p.legacy_id = 'samsung-galaxy-s24'");
+    expect(rows.map((r) => r.url)).toContain("https://en.wikipedia.org/wiki/Samsung_Galaxy_S24");
   });
 
   it("shows the source inside the public read model", async () => {
     const rows = await asRole<{ product: { id: string; sources: { url: string }[] } }>(db, "anon",
       "select product from public.catalog_products");
-    const phone = rows.find((r) => r.product.id === "samsung-galaxy-s21");
-    expect(phone?.product.sources.map((s) => s.url)).toContain("https://en.wikipedia.org/wiki/Samsung_Galaxy_S21");
+    const phone = rows.find((r) => r.product.id === "samsung-galaxy-s24");
+    expect(phone?.product.sources.map((s) => s.url)).toContain("https://en.wikipedia.org/wiki/Samsung_Galaxy_S24");
   });
 
   it("cannot see child rows of a draft product", async () => {
