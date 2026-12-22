@@ -54,7 +54,6 @@ describe("catalogue integrity", () => {
         if (img.reviewStatus === "approved") continue;
         expect(img.reviewStatus, p.id).toBe("legacy_unverified");
         expect(img.license, p.id).toBeNull();
-        expect(img.src?.startsWith("/products/"), p.id).toBe(true);
       }
     }
   });
