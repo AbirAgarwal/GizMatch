@@ -5,6 +5,8 @@ import { Footer } from "@/components/Footer";
 import { CompareBar } from "@/components/CompareBar";
 import { THEME_SCRIPT } from "@/components/ThemeToggle";
 import { JsonLd } from "@/components/JsonLd";
+import { PublicChrome } from "@/components/PublicChrome";
+import { AnalyticsBeacon } from "@/components/AnalyticsBeacon";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
 
@@ -79,14 +81,10 @@ export default function RootLayout({
           Skip to content
         </a>
 
-        <Header />
-
-        <main id="main" className="flex-1">
+        <PublicChrome header={<Header />} footer={<Footer />} bar={<CompareBar />}>
           {children}
-        </main>
-
-        <Footer />
-        <CompareBar />
+        </PublicChrome>
+        <AnalyticsBeacon />
       </body>
     </html>
   );

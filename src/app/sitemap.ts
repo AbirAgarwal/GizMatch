@@ -10,7 +10,7 @@ export const dynamic = "force-static";
  * pages have none, so no date is invented: search engines ignore a lastmod that is always "today".
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["/", "/find", "/about"];
+  const staticPaths = ["/", "/find", "/about", "/feedback", "/privacy"];
 
   return [
     ...staticPaths.map((path) => ({
