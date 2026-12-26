@@ -91,11 +91,12 @@ describe("date ranges", () => {
   it("returns rolling windows for day, week and month", () => {
     const week = resolveRange({ range: "week" }, now);
     expect("error" in week).toBe(false);
-    if (!("error" in week)) expect(week.end.getTime() - week.start.getTime()).toBe(7 * DAY);
+    if (!("error" in week)) expect(now - week.start.getTime()).toBe(7 * DAY);
     const month = resolveRange({ range: "month" }, now);
-    if (!("error" in month)) expect(month.end.getTime() - month.start.getTime()).toBe(30 * DAY);
+    if (!("error" in month)) expect(now - month.start.getTime()).toBe(30 * DAY);
     const day = resolveRange({ range: "day" }, now);
-    if (!("error" in day)) expect(day.end.getTime() - day.start.getTime()).toBe(DAY);
+    if (!("error" in day)) expect(now - day.start.getTime()).toBe(DAY);
+    if (!("error" in day)) expect(day.end.getTime()).toBeGreaterThan(now);
   });
 
   it("uses a week when the preset is unknown", () => {

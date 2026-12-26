@@ -82,7 +82,7 @@ These steps need your Supabase and Vercel accounts. They have not been done.
 4. **Set `RATE_LIMIT_SECRET`** to a random string of 16 or more characters.
 5. **Set `DATABASE_URL`** in Vercel as a server-side variable. Do not prefix it with `NEXT_PUBLIC_`.
 6. **Deploy** and sign in at `/admin/login`. Submit one test feedback entry from `/feedback` with a number you control, then confirm it appears in `/admin/feedback`, and delete it.
-7. **Schedule retention.** `public.purge_expired_records()` exists but nothing calls it yet. See `docs/PRIVACY_OPERATIONS.md`.
+7. **Retention.** A daily Vercel Cron job calls `/api/cron/purge`, which runs `public.purge_expired_records()`. Set `CRON_SECRET` in Vercel. See `docs/PRIVACY_OPERATIONS.md`.
 
 ## Testing
 
@@ -97,7 +97,7 @@ These steps need your Supabase and Vercel accounts. They have not been done.
 - No SMS verification of phone numbers.
 - Only two administrators; there is no role model beyond "administrator". The allowlist and session table are structured so roles can be added later.
 - The public header and footer are hidden on `/admin`, but the admin shell is not a separate app.
-- Retention is not scheduled, so old analytics and expired rows are not removed until the purge function is run.
+- Retention runs through a daily Vercel Cron job that needs `CRON_SECRET`. Until the first successful run, old rows remain.
 - The admin audit log is append-only at the database trigger level. Anyone with database owner access can still change the schema, so the owner role must stay tightly controlled.
 - Feedback has no export to a secure store other than the CSV download, and the CSV contains personal data.
 - The admin dates use India Standard Time, fixed on the server. Administrators in another time zone still see IST.

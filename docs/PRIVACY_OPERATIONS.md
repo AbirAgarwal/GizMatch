@@ -29,12 +29,17 @@ Access requests work the same way, but send a copy of the record through a chann
 
 ## Scheduling retention
 
-`public.purge_expired_records()` deletes analytics older than 180 days, expired sessions and old rate-limit windows. Nothing calls it yet. Choose one of these before launch and record which one you used:
+`public.purge_expired_records()` deletes analytics older than 180 days, sessions expired more than a day ago, and rate-limit windows that closed more than a day ago.
 
-- a Supabase scheduled job (pg_cron, if your plan enables it) that runs `select public.purge_expired_records();` daily, or
-- a Vercel cron route that calls a server-only endpoint which runs the same statement. This would need a new route and the same administrator guard.
+It is called daily by a Vercel Cron job, set in `vercel.json`:
 
-Until a schedule is in place, the privacy notice's 180-day statement is **not** true in practice. Do not launch the analytics feature without this step.
+- **Route:** `GET /api/cron/purge` (`src/app/api/cron/purge/route.ts`), scheduled at 21:30 UTC (03:00 IST).
+- **Authentication:** Vercel sends `Authorization: Bearer <CRON_SECRET>`. The route refuses any other request with 401, and returns 503 if `CRON_SECRET` is missing or shorter than 16 characters.
+- **Setup:** set `CRON_SECRET` in Vercel as a server-only variable, in Production. Generate it with a password manager or a trusted local tool. Do not commit it.
+- **Plan limits:** Vercel Hobby allows cron jobs to run at most once per day, at a time within the scheduled hour. Vercel describes Cron Jobs as a legacy feature that will move to Schedules, so check the setup again when that migration is announced. Check the current limits before relying on the schedule.
+- **Verify:** after deployment, open the Vercel project's Cron Jobs page and confirm the last run succeeded. Then check that `analytics_events` contains no rows older than 180 days.
+
+The schedule has not run yet. It runs only after a deployment that includes `vercel.json` and `CRON_SECRET`. Until that first successful run, the 180-day statement in the privacy notice applies to the schedule, not to the data already stored.
 
 ## Retention of feedback
 

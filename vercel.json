@@ -1,7 +1,6 @@
 {
-  "framework": null,
-  "buildCommand": "npm run build",
-  "installCommand": "npm install",
-  "outputDirectory": "out",
-  "cleanUrls": true
+  "framework": "nextjs",
+  "crons": [
+    { "path": "/api/cron/purge", "schedule": "30 21 * * *" }
+  ]
 }

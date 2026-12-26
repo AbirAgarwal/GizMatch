@@ -52,7 +52,9 @@ export function resolveRange(
     const days = preset === "day" ? 1 : preset === "week" ? 7 : 30;
     const start = new Date(nowMs - days * DAY_MS);
     const label = preset === "day" ? "Last 24 hours" : preset === "week" ? "Last 7 days" : "Last 30 days";
-    return { preset, label, start, end: now, from: istDateString(start), to: istDateString(now) };
+    // The end is a day in the future so that rows stamped by the database clock, which can be a few milliseconds ahead of this server, are counted.
+    const end = new Date(nowMs + DAY_MS);
+    return { preset, label, start, end, from: istDateString(start), to: istDateString(now) };
   }
 
   const from = parseDate(params.from ?? "");
