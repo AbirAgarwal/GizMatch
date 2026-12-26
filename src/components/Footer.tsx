@@ -39,6 +39,11 @@ export function Footer() {
             <li><Link href="/about" className="hover:text-ink hover:underline">About GizMatch</Link></li>
             <li><Link href="/feedback" className="hover:text-ink hover:underline">Send feedback</Link></li>
             <li><Link href="/privacy" className="hover:text-ink hover:underline">Privacy Policy</Link></li>
+            <li><Link href="/terms" className="hover:text-ink hover:underline">Terms</Link></li>
+            <li><Link href="/disclaimer" className="hover:text-ink hover:underline">Disclaimer</Link></li>
+            <li><Link href="/review-policy" className="hover:text-ink hover:underline">Review Policy</Link></li>
+            <li><Link href="/pricing-and-product-information" className="hover:text-ink hover:underline">Pricing and product information</Link></li>
+            <li><Link href="/contact" className="hover:text-ink hover:underline">Contact</Link></li>
           </ul>
         </nav>
 

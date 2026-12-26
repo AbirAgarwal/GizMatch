@@ -25,7 +25,7 @@ GizMatch is one Next.js 15 application deployed as one Vercel project. The publi
 
 ## Administrator authentication
 
-1. The two administrator identities are frozen in `src/server/admin-allowlist.ts`. No other phone number can sign in, and the list cannot be changed by a request, a database row or the browser. Changing it needs a reviewed code change and a deploy.
+1. The two administrator phone numbers are read from the server-only variables `ADMIN_PHONE_1` and `ADMIN_PHONE_2` (see `src/server/admin-allowlist.ts`). They are not in source code, not in the client bundle and not in any repository file. The allowlist is rebuilt on each request and frozen, so no request, database row or browser input can add to it. A missing, invalid, or duplicated number removes that administrator. Changing a number takes effect on the next request, after the variable is changed in Vercel.
 2. A sign-in needs the phone number **and** the 6-digit code from that administrator's authenticator app (RFC 6238, SHA-1, 30-second steps, one step of clock tolerance).
 3. The TOTP secret for each administrator is read from `ADMIN_TOTP_SECRET_1` or `ADMIN_TOTP_SECRET_2`. If a secret is missing, sign-in is unavailable for that administrator. There is **no fixed or development code**, including 1519.
 4. Each code is accepted once. The last accepted time step is stored and a code from the same or an earlier step is refused.
@@ -60,6 +60,7 @@ See `.env.example`. In short:
 |---|---|---|
 | `DATABASE_URL` | Server | Postgres connection string for the app's role. |
 | `DATABASE_CA_CERT` | Server | Optional PEM CA if the database chain is not trusted by default. Verification stays on. |
+| `ADMIN_PHONE_1`, `ADMIN_PHONE_2` | Server | The two administrator phone numbers, for example `+91XXXXXXXXXX`. Must be different. Never commit them. |
 | `ADMIN_TOTP_SECRET_1`, `ADMIN_TOTP_SECRET_2` | Server | Base32, 20 random bytes each, one per administrator. |
 | `RATE_LIMIT_SECRET` | Server | 16+ characters. Required in production. |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public | Used only for the catalogue build when `CATALOG_SOURCE` is not `json`. |
@@ -72,7 +73,12 @@ These steps need your Supabase and Vercel accounts. They have not been done.
 
 1. **Create a database role for the app.** In the Supabase SQL editor, as the project owner, create a role for the app and grant it only what it needs on the new tables (for example `select, insert, update, delete` on the five app tables and `usage` on the identity sequences). Do not use the service-role key in `DATABASE_URL`.
 2. **Apply the migration.** Review `supabase/migrations/20261226000000_feedback_analytics_admin.sql`, then apply it with the Supabase CLI or the SQL editor. It has not been applied to any database.
-3. **Enrol the authenticator apps.** For each administrator, generate 20 random bytes, encode them in base32, and add the value to the authenticator app (or enter it manually). Set `ADMIN_TOTP_SECRET_1` and `ADMIN_TOTP_SECRET_2` in Vercel (Production, and Preview if you want it there). Confirm the codes match before relying on them.
+3. **Enrol each administrator (one time, in person).**
+   1. Choose the two phone numbers. Set `ADMIN_PHONE_1` and `ADMIN_PHONE_2` in Vercel as server-only variables, in Production. Use the exact number each administrator will sign in with.
+   2. Generate a separate 20-byte random secret for each administrator, encode it in base32 (RFC 4648, no padding is needed), and set it as `ADMIN_TOTP_SECRET_1` or `ADMIN_TOTP_SECRET_2`. Use a password manager or a trusted local tool. Do not paste the secret into chat, a ticket or a commit.
+   3. Add the same secret to that administrator's authenticator app, either by scanning a QR code made from an `otpauth://totp/` URI or by entering the key manually (SHA-1, 6 digits, 30 seconds).
+   4. Check one code before relying on it: the app's current code should be accepted at `/admin/login` with that administrator's number.
+   5. Record, outside the repository, who holds each secret and when it was set. Rotate a secret by replacing the variable and re-enrolling the app; the old code stops working at once.
 4. **Set `RATE_LIMIT_SECRET`** to a random string of 16 or more characters.
 5. **Set `DATABASE_URL`** in Vercel as a server-side variable. Do not prefix it with `NEXT_PUBLIC_`.
 6. **Deploy** and sign in at `/admin/login`. Submit one test feedback entry from `/feedback` with a number you control, then confirm it appears in `/admin/feedback`, and delete it.

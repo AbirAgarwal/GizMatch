@@ -43,6 +43,9 @@ npm run build        # production build (prerendered pages and server routes)
 - [Architecture](docs/ARCHITECTURE.md): structure, modules, state, recommendation engine.
 - [Admin, feedback and analytics](docs/ADMIN_AND_FEEDBACK.md): administrator sign-in, feedback, analytics, environment variables, production setup.
 - [Privacy operations](docs/PRIVACY_OPERATIONS.md): what personal data is held, deletion requests, retention.
+- [Search Console setup](docs/SEARCH_CONSOLE_SETUP.md): verification, sitemap and robots checks that need your Google account.
+- [Product data sources](docs/PRODUCT_DATA_SOURCES.md): launch scope, field meanings, what is published, known gaps.
+- [Image attribution](docs/IMAGE_ATTRIBUTION.md): licence rules and the attribution record. No images are in the repository yet.
 - [Environment variables](.env.example): every variable name, with its scope.
 - [Product data](docs/PRODUCT_DATA.md): dataset schema, identifiers, sourcing, verification status, how to add products.
 - [Deployment](docs/DEPLOYMENT.md): GitHub and Vercel setup, preview deployments, production.
