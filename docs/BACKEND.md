@@ -1,6 +1,6 @@
 # GizMatch backend
 
-Supabase Postgres is the source of truth for the product catalogue. Product images live in Supabase Storage. The website stays a Next.js 15 static export on Vercel, and GitHub holds the code.
+Supabase Postgres is the source of truth for the product catalogue. Product images live in Supabase Storage. The website is one Next.js 15 application on Vercel, with server routes for feedback, analytics and administration (see [Admin, feedback and analytics](ADMIN_AND_FEEDBACK.md)). GitHub holds the code.
 
 ## How data flows
 
@@ -17,7 +17,7 @@ src/generated/catalog.snapshot.json     gitignored, rebuilt on every build
 src/lib/data.ts  →  pages, search, filters, comparison, recommendations (unchanged)
 ```
 
-The site makes no database call from the browser or at request time. Pages are prerendered from the snapshot, which keeps the static export, SEO and speed exactly as before. A change in the database appears on the website after the next build. Use a Vercel deploy hook to rebuild automatically when data changes.
+Catalogue pages make no database call from the browser or at request time: they are prerendered from the snapshot, which keeps SEO and speed as before. The feedback, analytics and administrator routes do use the database at request time (see [Admin, feedback and analytics](ADMIN_AND_FEEDBACK.md)). A change in the database appears on the website after the next build. Use a Vercel deploy hook to rebuild automatically when data changes.
 
 ## Where things live
 
@@ -104,7 +104,7 @@ npm run catalog:import -- --apply --reconcile --accept-changes   # only after re
 npm run catalog:export              # write the snapshot now (Supabase if configured, else JSON)
 npm run catalog:verify              # live checks: parity over the API, refused writes, storage round trip
 npm test                            # all tests, including the database tests
-npm run build                       # snapshot, then static export
+npm run build                       # snapshot, then production build
 ```
 
 The importer never deletes a product. It runs in one transaction, and parity is checked before commit, so a mismatch rolls the whole load back.

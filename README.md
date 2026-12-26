@@ -21,8 +21,9 @@ GizMatch is a product of **TantraYantra**. Powered by TantraYantra.
 
 ## Constraints this project follows
 
-- **Frontend only.** No backend, database, authentication, or server-side APIs. Everything runs in the browser from static JSON.
-- Static export (`output: "export"`), deployable to Vercel as static files.
+- **One Vercel project.** GizMatch is a full-stack Next.js 15 application: the public catalogue is prerendered from static JSON, and the feedback, analytics and administrator routes run as server functions on Vercel.
+- **Zero-cost stack.** Supabase Postgres (free tier), Vercel (free tier), no paid APIs or services.
+- Feedback and analytics are privacy-limited. See [Privacy Policy](src/app/privacy/page.tsx) and [Privacy operations](docs/PRIVACY_OPERATIONS.md).
 - Brand logos and app icons are the exact approved crops from the supplied concept board, unmodified.
 
 ## Getting started
@@ -34,12 +35,15 @@ npm install
 npm run dev          # local development at http://localhost:3000
 npm test             # unit tests for data integrity, search, filters and recommendations
 npm run typecheck    # TypeScript check
-npm run build        # static export to ./out
+npm run build        # production build (prerendered pages and server routes)
 ```
 
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md): structure, modules, state, recommendation engine.
+- [Admin, feedback and analytics](docs/ADMIN_AND_FEEDBACK.md): administrator sign-in, feedback, analytics, environment variables, production setup.
+- [Privacy operations](docs/PRIVACY_OPERATIONS.md): what personal data is held, deletion requests, retention.
+- [Environment variables](.env.example): every variable name, with its scope.
 - [Product data](docs/PRODUCT_DATA.md): dataset schema, identifiers, sourcing, verification status, how to add products.
 - [Deployment](docs/DEPLOYMENT.md): GitHub and Vercel setup, preview deployments, production.
 - [Status and limitations](docs/STATUS.md): what was verified, what is not, known issues.

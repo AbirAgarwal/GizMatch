@@ -1,12 +1,12 @@
 # Architecture
 
-GizMatch is a statically generated Next.js (App Router) application written in TypeScript with Tailwind CSS. All product data is bundled from JSON files in the repository. All search, filtering, sorting, comparison, recommendation, wishlist and location logic runs in the browser.
+GizMatch is a Next.js (App Router) application written in TypeScript with Tailwind CSS. Product pages are prerendered at build time from the catalogue snapshot. Search, filtering, sorting, comparison, recommendation, wishlist and location logic runs in the browser. Feedback, anonymous analytics and the administrator area run as server routes (see [Admin, feedback and analytics](ADMIN_AND_FEEDBACK.md)).
 
 ## Folder layout
 
 ```
 src/
-  app/                    Routes (App Router). Pages are static; client islands are marked "use client".
+  app/                    Routes (App Router). Catalogue pages are static; `api/` and `admin/` are server-rendered; client islands are marked "use client".
     page.tsx              Homepage
     [category]/page.tsx   Category listing (/smartphones, /laptops, ...)
     product/[slug]/      Product detail page
@@ -15,6 +15,10 @@ src/
     compare/              Comparison (client, reads LocalStorage)
     wishlist/             Wishlist (client, reads LocalStorage)
     about/                About GizMatch and TantraYantra attribution
+    feedback/             Feedback form (server-validated, stored in Supabase)
+    privacy/              Privacy Policy
+    admin/                GizMatch Admin: sign-in, dashboard, feedback, audit log (server-guarded)
+    api/                  Feedback, analytics and admin route handlers (Node.js runtime)
     sitemap.ts, robots.ts SEO files
   components/             UI. Shared presentation in common.tsx, icons.tsx; layout in Header/Footer.
   data/                   Structured JSON datasets (see PRODUCT_DATA.md)

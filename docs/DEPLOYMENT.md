@@ -1,6 +1,6 @@
 # Deployment
 
-GizMatch is a static site. Vercel builds it with `npm run build` and serves the `out/` directory.
+GizMatch is one Next.js 15 application deployed as one Vercel project. Vercel runs `npm run build`, serves the prerendered pages, and runs the feedback, analytics and `/admin` routes as server functions. Production setup steps for the database, migration and administrator authenticators are in [Admin, feedback and analytics](ADMIN_AND_FEEDBACK.md).
 
 ## Build settings (Vercel project)
 
@@ -9,7 +9,7 @@ GizMatch is a static site. Vercel builds it with `npm run build` and serves the 
 | Framework preset | Next.js (auto-detected) |
 | Install command | `npm install` (default) |
 | Build command | `npm run build` |
-| Output | Next.js static export, `out/` (set by `output: "export"` in `next.config.ts`) |
+| Output | Next.js default build (`.next/`). There is no static export. |
 | Node.js version | 20.9 or later (Vercel default is fine) |
 | Production branch | `main` |
 
@@ -46,4 +46,4 @@ npx --yes serve out
 
 ## Future backend
 
-The app avoids server APIs so it can stay on static hosting. A future backend should replace the data loaders in `src/lib/data.ts` and the retailer listing builder, not the UI components.
+The catalogue pages still come from the build-time snapshot. The server routes use `DATABASE_URL` at run time. Never prefix a server variable with `NEXT_PUBLIC_`.
