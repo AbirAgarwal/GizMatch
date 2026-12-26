@@ -35,3 +35,4 @@ npm-debug.log*
 
 # documented variable names only (no values)
 !.env.supabase.example
+!.env.example

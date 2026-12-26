@@ -1,5 +1,6 @@
 /**
- * Runs after `next build` (npm's postbuild). Walks out/ and fails the build if it publishes anything
+ * Runs after `next build` (npm's postbuild). Walks the build output (prerendered pages and static assets)
+ * and the public folder, and fails the build if it publishes anything
  * the catalogue safety rules forbid. See static-output.ts for the list.
  *
  * The allowed prices are read from the generated snapshot (src/generated/catalog.snapshot.json),
@@ -9,7 +10,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { scanStaticOutput, type OutputFile } from "./static-output";
 
-const OUT = path.join(process.cwd(), "out");
+// Since the move to a full-stack deployment there is no out/ folder. These are the folders that ship.
+const OUTPUT_ROOTS = [
+  path.join(process.cwd(), ".next", "server", "app"),
+  path.join(process.cwd(), ".next", "static"),
+  path.join(process.cwd(), "public"),
+];
 const SNAPSHOT = path.join(process.cwd(), "src", "generated", "catalog.snapshot.json");
 const BINARY = /\.(png|jpe?g|webp|gif|svg|ico|avif|woff2?|ttf|otf|eot|mp4|webm|pdf|zip|gz)$/i;
 
@@ -42,8 +48,9 @@ function verifiedPricesFromSnapshot(): number[] {
 }
 
 function main(): void {
-  if (!fs.existsSync(OUT)) throw new Error("out/ not found; run the static build first.");
-  const files = walk(OUT);
+  const missing = OUTPUT_ROOTS.filter((dir) => !fs.existsSync(dir));
+  if (missing.length > 0) throw new Error("Build output not found; run the build first: " + missing.join(", "));
+  const files = OUTPUT_ROOTS.flatMap((dir) => walk(dir));
   const violations = scanStaticOutput(files, verifiedPricesFromSnapshot());
   if (violations.length) {
     console.error(`Static output refused (${violations.length} problem(s)):`);
@@ -51,7 +58,7 @@ function main(): void {
     process.exitCode = 1;
     return;
   }
-  console.log(`Static output checked: ${files.length} files, no forbidden material.`);
+  console.log(`Build output checked: ${files.length} files, no forbidden material.`);
 }
 
 main();

@@ -113,10 +113,15 @@ describe("the unlicensed legacy images are removed from the repository", () => {
   });
 });
 
-describe("the built static site (out/) contains none of the forbidden material", () => {
-  const out = path.join(process.cwd(), "out");
+describe("the build output contains none of the forbidden material", () => {
+  // Same folders as scripts/catalog/verify-static-output.ts: prerendered pages, static assets and public/.
+  const roots = [
+    path.join(process.cwd(), ".next", "server", "app"),
+    path.join(process.cwd(), ".next", "static"),
+    path.join(process.cwd(), "public"),
+  ];
 
-  /** Reads every file in out/ into the checker's form. */
+  /** Reads every file under the given folders into the checker's form. */
   function readOut(dir: string, base = dir): OutputFile[] {
     const files: OutputFile[] = [];
     for (const e of readdirSync(dir)) {
@@ -131,8 +136,8 @@ describe("the built static site (out/) contains none of the forbidden material",
     return files;
   }
 
-  // Runs only after `npm run build` has produced out/. Skipped otherwise, and reported as skipped.
-  it.skipIf(!existsSync(out))("the build output passes every check", () => {
+  // Runs only after `npm run build` has produced the output. Skipped otherwise, and reported as skipped.
+  it.skipIf(!roots.every((r) => existsSync(r)))("the build output passes every check", () => {
     const snapshot = path.join(process.cwd(), "src", "generated", "catalog.snapshot.json");
     const data = JSON.parse(readFileSync(snapshot, "utf8")) as {
       products: { priceStatus: string; startingPriceINR: number | null; variants: { priceINR: number | null }[] }[];
@@ -142,6 +147,6 @@ describe("the built static site (out/) contains none of the forbidden material",
       if (p.priceStatus === "verified" && p.startingPriceINR !== null) verified.push(p.startingPriceINR);
       for (const v of p.variants) if (p.priceStatus === "verified" && v.priceINR !== null) verified.push(v.priceINR);
     }
-    expect(scanStaticOutput(readOut(out), verified)).toEqual([]);
+    expect(scanStaticOutput(roots.flatMap((r) => readOut(r)), verified)).toEqual([]);
   });
 });
