@@ -6,6 +6,7 @@ import type { CategoryId, Product, RecommendationResult } from "@/types";
 import { getBrandName, getBrandsForCategory, getCategory, PRODUCTS } from "@/lib/data";
 import { QUESTIONNAIRES, visibleQuestions, type Answers, type Question } from "@/lib/questionnaires";
 import { recommend } from "@/lib/recommend";
+import { sendAnalyticsEvent } from "@/lib/analytics-client";
 import { RecommendationResults } from "@/components/RecommendationResults";
 import { ButtonLink } from "@/components/common";
 
@@ -52,6 +53,7 @@ export function QuestionnaireWizard({ categoryId }: Props) {
     if (step + 1 >= questions.length) {
       const finalAnswers = skipping ? { ...answers, [current.id]: undefined } : answers;
       setResult(recommend(categoryId, finalAnswers, products));
+      sendAnalyticsEvent(window, { eventType: "recommendation_completed", categorySlug: categoryId, path: window.location.pathname });
     } else {
       setStep(step + 1);
     }

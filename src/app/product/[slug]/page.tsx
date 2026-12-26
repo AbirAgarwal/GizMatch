@@ -25,6 +25,7 @@ import {
 import { ProductGallery } from "@/components/ProductGallery";
 import { RatingMeter } from "@/components/RatingMeter";
 import { SaveButtons, ProductCard } from "@/components/ProductCard";
+import { RetailerLink } from "@/components/RetailerLink";
 import { ChevronRight } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, productSchema } from "@/lib/schema";
@@ -337,14 +338,14 @@ export default async function ProductPage({ params }: Params) {
                   </div>
 
                   {r && (
-                    <a
+                    <RetailerLink
                       href={l.url ?? r.homepage}
-                      rel="noopener noreferrer nofollow"
-                      target="_blank"
+                      productSlug={product.slug}
+                      retailerSlug={String(l.retailerId)}
                       className="inline-flex min-h-10 items-center justify-center rounded-full border border-line px-4 text-sm font-semibold hover:border-electric hover:text-accent"
                     >
                       Find model on {r.name}
-                    </a>
+                    </RetailerLink>
                   )}
                 </li>
               );

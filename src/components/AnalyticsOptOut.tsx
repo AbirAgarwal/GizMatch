@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ANALYTICS_OPT_OUT_KEY } from "@/lib/analytics-client";
+import { ANALYTICS_OPT_OUT_KEY, clearVisitorId } from "@/lib/analytics-client";
 
 /** Lets a visitor turn anonymous page analytics off in this browser. Reads and writes localStorage only. */
 export function AnalyticsOptOut() {
@@ -18,7 +18,10 @@ export function AnalyticsOptOut() {
   function toggle() {
     const next = !optedOut;
     try {
-      if (next) window.localStorage.setItem(ANALYTICS_OPT_OUT_KEY, "off");
+      if (next) {
+        window.localStorage.setItem(ANALYTICS_OPT_OUT_KEY, "off");
+        clearVisitorId(window); // opting out also forgets the returning-visitor identifier
+      }
       else window.localStorage.removeItem(ANALYTICS_OPT_OUT_KEY);
       setOptedOut(next);
     } catch {

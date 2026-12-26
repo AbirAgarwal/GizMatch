@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDatabase } from "@/server/db";
-import { clientKey, readJson, sameOrigin } from "@/server/request";
+import { clientKey, readJson, sameOrigin, visitorKey } from "@/server/request";
 import { consumeRateLimit } from "@/server/rate-limit";
 import { recordAnalyticsEvent } from "@/server/analytics-store";
 import { validateAnalyticsEvent } from "@/lib/analytics";
@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const MAX_BYTES = 1024;
-const LIMIT = 120;
+const LIMIT = 240;
 const WINDOW_SECONDS = 10 * 60;
 
 /**
@@ -33,7 +33,8 @@ export async function POST(request: Request) {
     const db = getDatabase();
     const limit = await consumeRateLimit(db, `analytics:${clientKey(request)}`, LIMIT, WINDOW_SECONDS);
     if (!limit.allowed) return new NextResponse(null, { status: 429 });
-    await recordAnalyticsEvent(db, event);
+    const hash = event.visitorId ? visitorKey(event.visitorId) : null;
+    await recordAnalyticsEvent(db, event, hash);
     return new NextResponse(null, { status: 204 });
   } catch {
     return new NextResponse(null, { status: 503 });

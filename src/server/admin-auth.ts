@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { Queryable } from "./db";
 import { consumeRateLimit, clearRateLimit } from "./rate-limit";
-import { ADMIN_IDENTITIES, findAdminByPhone, isAllowedAdminId, type AdminIdentity } from "./admin-allowlist";
+import { adminById, findAdminByPhone, type AdminIdentity } from "./admin-allowlist";
 import { base32Decode, matchTotp } from "./totp";
 
 export const SESSION_HOURS = 8;
@@ -40,7 +40,7 @@ export async function loginAdmin(
   if (!ipLimit.allowed) return { ok: false, reason: "rate_limited", retryAfterSeconds: ipLimit.retryAfterSeconds };
 
   const code = typeof input.code === "string" ? input.code.replace(/\s/g, "") : "";
-  const admin = findAdminByPhone(input.phone);
+  const admin = findAdminByPhone(input.phone, env);
 
   if (!admin) {
     // Spend the same work as a real check, so timing does not reveal allowlist membership.
@@ -101,8 +101,9 @@ export async function sessionAdmin(ctx: AdminAuthContext, token: string | undefi
     [hashSessionToken(token), new Date(ctx.nowMs).toISOString()]
   );
   const adminId = rows[0]?.admin_id;
-  if (!adminId || !isAllowedAdminId(adminId)) return null;
-  return ADMIN_IDENTITIES.find((a) => a.id === adminId) ?? null;
+  if (!adminId) return null;
+  // Re-check the allowlist on every request, so removing a number from the environment ends access at once.
+  return adminById(adminId, ctx.env) ?? null;
 }
 
 export async function revokeSession(db: Queryable, token: string | undefined): Promise<void> {

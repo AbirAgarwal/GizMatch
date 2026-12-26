@@ -1,7 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { migrate } from "../../scripts/catalog/migrate";
 import { openMemoryDatabase, prepareSupabaseLikeDatabase, type SqlClient } from "../../scripts/catalog/db";
-import { ADMIN_IDENTITIES } from "@/server/admin-allowlist";
 import { base32Decode, totpCode } from "@/server/totp";
 
 // Route handlers receive the in-memory database instead of a live connection.
@@ -25,6 +24,8 @@ let db: SqlClient;
 const savedEnv = { ...process.env };
 
 beforeAll(() => {
+  process.env.ADMIN_PHONE_1 = "+919000000001";
+  process.env.ADMIN_PHONE_2 = "+919000000002";
   process.env.ADMIN_TOTP_SECRET_1 = TEST_SECRET_B32;
   process.env.ADMIN_TOTP_SECRET_2 = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP";
 });
@@ -147,7 +148,7 @@ describe("POST /api/analytics", () => {
 });
 
 describe("administrator sign-in and protected endpoints", () => {
-  const phone = ADMIN_IDENTITIES[0].phoneE164;
+  const phone = "+919000000001";
   const code = () => totpCode(base32Decode(TEST_SECRET_B32), Math.floor(Date.now() / 30000));
 
   async function signIn(): Promise<string> {

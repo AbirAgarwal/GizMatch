@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { CATEGORIES } from "@/lib/data";
-import { deviceClass, eventForPath, tabSessionId, trackingAllowed } from "@/lib/analytics-client";
+import { eventForPath, sendAnalyticsEvent } from "@/lib/analytics-client";
 import { isAdminPath } from "@/components/PublicChrome";
 
 const CATEGORY_IDS = CATEGORIES.map((c) => c.id as string);
@@ -18,22 +18,7 @@ export function AnalyticsBeacon() {
 
   useEffect(() => {
     if (isAdminPath(pathname)) return;
-    if (!trackingAllowed(window)) return;
-
-    const event = eventForPath(pathname, CATEGORY_IDS);
-    const body = JSON.stringify({
-      ...event,
-      sessionId: tabSessionId(window),
-      device: deviceClass(window.innerWidth),
-    });
-
-    fetch("/api/analytics", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body,
-      keepalive: true,
-      credentials: "same-origin",
-    }).catch(() => undefined);
+    sendAnalyticsEvent(window, eventForPath(pathname, CATEGORY_IDS));
   }, [pathname]);
 
   return null;

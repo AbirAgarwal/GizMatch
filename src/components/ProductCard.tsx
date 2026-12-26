@@ -6,6 +6,7 @@ import { formatPrice } from "@/lib/format";
 import { hasVerifiedPrice } from "@/lib/public-catalogue";
 import { getBrandName, getCategory } from "@/lib/data";
 import { useCompare, useWishlist } from "@/lib/storage";
+import { sendAnalyticsEvent } from "@/lib/analytics-client";
 import { HeartIcon } from "@/components/icons";
 import { ProductVisual, Stars } from "@/components/common";
 
@@ -72,8 +73,10 @@ export function SaveButtons({ product, compact = false }: { product: Product; co
       <button
         type="button"
         onClick={() => {
+          const wasIn = inCompare;
           const r = compare.toggle(product.id);
           if (!r.ok && r.message) window.alert(r.message);
+          else if (!wasIn && r.ok) sendAnalyticsEvent(window, { eventType: "compare_add", productSlug: product.slug });
         }}
         aria-pressed={inCompare}
         className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors ${
@@ -84,7 +87,10 @@ export function SaveButtons({ product, compact = false }: { product: Product; co
       </button>
       <button
         type="button"
-        onClick={() => wishlist.toggle(product.id)}
+        onClick={() => {
+          if (!saved) sendAnalyticsEvent(window, { eventType: "wishlist_add", productSlug: product.slug });
+          wishlist.toggle(product.id);
+        }}
         aria-pressed={saved}
         aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
         className={`inline-flex h-9 min-w-9 items-center justify-center rounded-full border px-2.5 transition-colors ${

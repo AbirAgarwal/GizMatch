@@ -56,3 +56,18 @@ export async function readJson(
     return { ok: false, status: 400 };
   }
 }
+
+/**
+ * Keys a browser-local visitor identifier with the server secret before it is stored. The raw identifier
+ * never reaches the database, so the stored value cannot be matched without the secret.
+ */
+export function visitorKey(visitorId: string, env: NodeJS.ProcessEnv = process.env): string {
+  const secret = env.RATE_LIMIT_SECRET;
+  const usable = secret !== undefined && secret.length >= 16;
+  if (!usable && env.NODE_ENV === "production") {
+    throw new Error("RATE_LIMIT_SECRET must be set (16+ characters) in production");
+  }
+  return createHmac("sha256", usable ? secret : "development-only-not-secret")
+    .update(`visitor:${visitorId}`)
+    .digest("base64url");
+}

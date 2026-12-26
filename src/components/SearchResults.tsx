@@ -6,6 +6,7 @@ import { useEffect, useMemo } from "react";
 import { CATEGORIES, PRODUCTS } from "@/lib/data";
 import { searchProducts } from "@/lib/search";
 import { addSearchHistory, clearSearchHistory, useSearchHistory } from "@/lib/storage";
+import { sendAnalyticsEvent } from "@/lib/analytics-client";
 import { ProductBrowser } from "@/components/ProductBrowser";
 import { ProductCard } from "@/components/ProductCard";
 import { EmptyState, SampleNotice } from "@/components/common";
@@ -21,6 +22,10 @@ export function SearchResults() {
   }, [q]);
 
   const hits = useMemo(() => (q ? searchProducts(q).map((h) => h.product) : []), [q]);
+
+  useEffect(() => {
+    if (q) sendAnalyticsEvent(window, { eventType: "search", path: "/search", searchQuery: q, resultCount: hits.length });
+  }, [q, hits.length]);
   const popular = useMemo(() => [...PRODUCTS].sort((a, b) => (a.popularityRank ?? 9999) - (b.popularityRank ?? 9999)).slice(0, 3), []);
 
   return (

@@ -2,19 +2,22 @@ import type { AnalyticsDevice, AnalyticsEventType } from "./analytics";
 
 /** localStorage key. The value "off" disables anonymous analytics in this browser. */
 export const ANALYTICS_OPT_OUT_KEY = "gizmatch:analytics";
+/** localStorage key for the random visitor identifier used to count returning visitors. Removed on opt-out. */
+export const VISITOR_KEY = "gizmatch:visitor";
 const SESSION_KEY = "gizmatch:analytics-session";
 
-export interface ClientEvent {
-  sessionId: string;
+export interface ClientEventPayload {
   eventType: AnalyticsEventType;
-  path: string;
-  categorySlug: string | null;
-  productSlug: string | null;
-  device: AnalyticsDevice;
+  path?: string;
+  categorySlug?: string | null;
+  productSlug?: string | null;
+  retailerSlug?: string | null;
+  searchQuery?: string | null;
+  resultCount?: number | null;
 }
 
 /** Turns a pathname into one analytics event. Query strings are never part of the pathname. */
-export function eventForPath(path: string, categoryIds: readonly string[]): Omit<ClientEvent, "sessionId" | "device"> {
+export function eventForPath(path: string, categoryIds: readonly string[]): Pick<ClientEventPayload, "eventType" | "path" | "categorySlug" | "productSlug"> {
   const clean = path.split(/[?#]/)[0] || "/";
   const segments = clean.split("/").filter(Boolean);
   if (segments[0] === "product" && segments[1]) {
@@ -62,6 +65,54 @@ export function tabSessionId(win: Window): string {
   } catch {
     return randomUuid(win);
   }
+}
+
+/** A random identifier for this browser, kept in localStorage so returning visitors can be counted. */
+export function persistentVisitorId(win: Window): string | null {
+  try {
+    const existing = win.localStorage.getItem(VISITOR_KEY);
+    if (existing && /^[a-f0-9-]{36}$/.test(existing)) return existing;
+    const created = randomUuid(win);
+    win.localStorage.setItem(VISITOR_KEY, created);
+    return created;
+  } catch {
+    return null;
+  }
+}
+
+/** Removes the persistent identifier, so the browser is no longer linked to earlier activity. */
+export function clearVisitorId(win: Window): void {
+  try {
+    win.localStorage.removeItem(VISITOR_KEY);
+  } catch {
+    // Nothing to clear if storage is blocked.
+  }
+}
+
+export function deviceOf(win: Window): AnalyticsDevice {
+  return deviceClass(win.innerWidth);
+}
+
+/**
+ * Sends one event if tracking is allowed. Fire and forget: analytics never affects the page, and a
+ * failed request is ignored.
+ */
+export function sendAnalyticsEvent(win: Window, payload: ClientEventPayload): void {
+  if (!trackingAllowed(win)) return;
+  const body = JSON.stringify({
+    ...payload,
+    path: payload.path ?? win.location.pathname,
+    sessionId: tabSessionId(win),
+    visitorId: persistentVisitorId(win),
+    device: deviceOf(win),
+  });
+  win.fetch("/api/analytics", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body,
+    keepalive: true,
+    credentials: "same-origin",
+  }).catch(() => undefined);
 }
 
 function randomUuid(win: Window): string {

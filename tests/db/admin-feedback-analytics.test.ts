@@ -3,10 +3,10 @@ import { migrate } from "../../scripts/catalog/migrate";
 import { openMemoryDatabase, prepareSupabaseLikeDatabase, type SqlClient } from "../../scripts/catalog/db";
 import { expectDenied } from "./harness";
 import { loginAdmin, sessionAdmin, revokeSession, hashSessionToken, type AdminAuthContext } from "@/server/admin-auth";
-import { ADMIN_IDENTITIES } from "@/server/admin-allowlist";
 import { base32Decode, totpCode } from "@/server/totp";
 import { insertFeedback, listFeedback, updateFeedback, deleteFeedback } from "@/server/feedback-store";
-import { recordAnalyticsEvent, analyticsSummary } from "@/server/analytics-store";
+import { recordAnalyticsEvent, analyticsReport } from "@/server/analytics-store";
+import { resolveRange, type DateRange } from "@/lib/date-range";
 import { consumeRateLimit } from "@/server/rate-limit";
 import { validateFeedback } from "@/lib/feedback";
 import { validateAnalyticsEvent } from "@/lib/analytics";
@@ -14,11 +14,14 @@ import { validateAnalyticsEvent } from "@/lib/analytics";
 // Base32 for the RFC 6238 test secret. Used only in tests, never in production.
 const TEST_SECRET_B32 = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
 const TEST_ENV = {
+  ADMIN_PHONE_1: "+919000000001",
+  ADMIN_PHONE_2: "+919000000002",
   ADMIN_TOTP_SECRET_1: TEST_SECRET_B32,
   ADMIN_TOTP_SECRET_2: "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP",
 } as unknown as NodeJS.ProcessEnv;
-const PHONE_1 = ADMIN_IDENTITIES[0].phoneE164;
+const PHONE_1 = "+919000000001"; // test-only placeholder, set through ADMIN_PHONE_1
 const SESSION = "11111111-2222-4333-8444-555555555555";
+const VISITOR = "66666666-7777-4888-8999-aaaaaaaaaaaa";
 
 let db: SqlClient;
 
@@ -106,21 +109,53 @@ describe("feedback storage", () => {
   });
 });
 
+function rangeWeek(): DateRange {
+  const r = resolveRange({ range: "week" }, Date.now());
+  if ("error" in r) throw new Error(r.error);
+  return r;
+}
+
 describe("analytics storage", () => {
-  it("records only accepted events and summarises them", async () => {
+  it("records only accepted events and reports them", async () => {
     const q = { query: db.query.bind(db) };
-    const product = validateAnalyticsEvent({ sessionId: SESSION, eventType: "product_view", path: "/product/x", productSlug: "x" });
-    const category = validateAnalyticsEvent({ sessionId: SESSION, eventType: "category_view", path: "/laptops", categorySlug: "laptops" });
-    expect(product && category).toBeTruthy();
-    await recordAnalyticsEvent(q, product!);
-    await recordAnalyticsEvent(q, product!);
-    await recordAnalyticsEvent(q, category!);
-    const summary = await analyticsSummary(q, 7);
-    expect(summary.pageViews).toBe(3);
-    expect(summary.productViews).toBe(2);
-    expect(summary.sessions).toBe(1);
-    expect(summary.topProducts).toEqual([{ slug: "x", views: 2 }]);
-    expect(summary.topCategories).toEqual([{ slug: "laptops", views: 1 }]);
+    const make = (input: Record<string, unknown>) => validateAnalyticsEvent({ sessionId: SESSION, visitorId: VISITOR, ...input });
+    const product = make({ eventType: "product_view", path: "/product/x", productSlug: "x" });
+    const category = make({ eventType: "category_view", path: "/laptops", categorySlug: "laptops" });
+    const search = make({ eventType: "search", path: "/search", searchQuery: "zen book", resultCount: 0 });
+    const compare = make({ eventType: "compare_add", path: "/compare", productSlug: "x" });
+    const click = make({ eventType: "retailer_click", path: "/product/x", productSlug: "x", retailerSlug: "flipkart" });
+    for (const e of [product, category, search, compare, click]) expect(e).not.toBeNull();
+    await recordAnalyticsEvent(q, product!, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    await recordAnalyticsEvent(q, product!, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    await recordAnalyticsEvent(q, category!, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    await recordAnalyticsEvent(q, search!, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    await recordAnalyticsEvent(q, compare!, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    await recordAnalyticsEvent(q, click!, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    const report = await analyticsReport(q, rangeWeek());
+    expect(report.pageViews).toBe(3);
+    expect(report.productViews).toBe(2);
+    expect(report.sessions).toBe(1);
+    expect(report.uniqueVisitors).toBe(1);
+    expect(report.zeroResultSearches).toBe(1);
+    expect(report.comparisons).toBe(1);
+    expect(report.retailerClicks).toBe(1);
+    expect(report.topProducts).toEqual([{ label: "x", count: 2 }]);
+    expect(report.topCategories).toEqual([{ label: "laptops", count: 1 }]);
+    expect(report.topSearches).toEqual([]);
+    expect(report.topRetailers).toEqual([{ label: "flipkart", count: 1 }]);
+  });
+
+  it("counts returning visitors only when an earlier event exists", async () => {
+    const q = { query: db.query.bind(db) };
+    await q.query(
+      "insert into public.analytics_events (session_id, visitor_hash, event_type, path, occurred_at) values ($1, 'ooooooooooooooooooooooooooooooooooooooooooo', 'page_view', '/', now() - interval '40 days')",
+      [SESSION]
+    );
+    await q.query("insert into public.analytics_events (session_id, visitor_hash, event_type, path) values ($1, 'ooooooooooooooooooooooooooooooooooooooooooo', 'page_view', '/')", [SESSION]);
+    await q.query("insert into public.analytics_events (session_id, visitor_hash, event_type, path) values ($1, 'nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn', 'page_view', '/')", [SESSION]);
+    const report = await analyticsReport(q, rangeWeek());
+    expect(report.uniqueVisitors).toBe(2);
+    expect(report.returningVisitors).toBe(1);
   });
 });
 
@@ -189,7 +224,7 @@ describe("administrator sign-in", () => {
 
   it("reports sign-in as unavailable when an administrator secret is missing", async () => {
     const now = Date.now();
-    const noSecret = { db: ctx(now).db, env: {} as NodeJS.ProcessEnv, nowMs: now };
+    const noSecret = { db, env: { ADMIN_PHONE_1: PHONE_1 } as unknown as NodeJS.ProcessEnv, nowMs: now };
     const result = await loginAdmin(noSecret, { phone: PHONE_1, code: "123456", clientKey: "k7" });
     expect(result).toEqual({ ok: false, reason: "unavailable" });
   });
