@@ -5,32 +5,35 @@ Nothing here has been deployed. No production migration has been applied, no PR 
 
 ## Completed in this phase
 
-- **Least-privilege catalogue role.** Migration `20261228000000_catalogue_admin.sql` creates `gizmatch_admin` (NOLOGIN). It can edit descriptive product fields, create products (never delete), add and retire variants (never delete), manage retailer links per variant, append verified prices with a source, and add retailers and sources. It cannot read feedback, analytics or administrator tables, cannot read or change the audit log, and cannot change verified rows. Row-level security policies state the allowed row shapes.
-- **Validation** (`src/lib/catalogue-validation.ts`). Pure rules for products, exact variants, retailer links and prices. Launch-window check for publication (on or after 2022-01-01). RAM and storage are required for smartphones, laptops and tablets. Links must be https and carry no affiliate or referral parameters. Prices need a real observed date (not in the future), a named https source, and at most two decimal places.
-- **Database operations** (`src/server/catalogue-admin.ts`). Listing, detail, product create and edit, variant create, edit and retire, retailer link add, edit and delete, verified price recording, and retailer upsert. Every variant and link operation is scoped to its product. A price can only name a retailer that has a link for that exact variant. Database errors are translated to safe messages.
-- **Admin API** (`src/app/api/admin/catalogue/route.ts`). `GET` lists products. `POST` creates a product or retailer. Requires an admin session and a same-origin request. Each write is audited.
-- **Tests.** `tests/db/catalogue-admin.test.ts` (25 tests across the catalogue role and the validators) loads the real 31-product catalogue through the importer and checks that every product and variant survives. It then performs each operation as `gizmatch_admin` and asserts the refusals.
+- **Least-privilege catalogue role.** Migration `20261228000000_catalogue_admin.sql` creates `gizmatch_admin` (NOLOGIN). It can edit descriptive product fields, create products (never delete), add and retire variants (never delete), manage retailer links per variant, append verified prices with a source, and add retailers and sources. It cannot read feedback, analytics, administrator tables or the audit log, and cannot change verified rows.
+- **Validation** (`src/lib/catalogue-validation.ts`): launch-window check for publication (on or after 2022-01-01); RAM and storage required for phones, laptops and tablets; https links with no affiliate parameters; dated, sourced prices with at most two decimals.
+- **Database operations** (`src/server/catalogue-admin.ts`): listing, detail, product create and edit, variant create, edit and retire, retailer link add, edit and remove, verified price recording, retailer upsert. Every variant and link operation is scoped to its product.
+- **Admin API** (all under `src/app/api/admin/catalogue/`): `GET`/`POST` on the collection (list; create product or retailer); `GET`/`PATCH` on `[id]` (detail; edit product); `POST` on `[id]/variants` (add variant); `PATCH` on `[id]/variants/[variantId]` (edit, or retire with `action: "retire"`); `POST`/`PATCH`/`DELETE` on `[id]/listings` (link add, edit, remove); `POST` on `[id]/prices` (record price). Shared guard and safe error mapping are in `src/server/catalogue-api.ts`. Every write is audited and requires a same-origin request and an administrator session.
+- **Admin pages**: `/admin/catalogue` (list, create product, save retailer) and `/admin/catalogue/[id]` (edit product; per variant: edit or retire, its own retailer links, verified prices and a price form; add variant). Forms are in `src/components/admin/CatalogueForms.tsx`. Verified variants are shown read-only, because only a curator may change them. The navigation has a Catalogue link.
+- **Browser-side data minimisation**: the admin forms receive a server-computed `isVerified` flag and display text instead of the raw internal status.
+- **Tests**: `tests/db/catalogue-admin.test.ts` (25 tests against the real 31-product catalogue, as the catalogue role, including refusals) and `tests/api/catalogue-routes.test.ts` (401 without a session on every write route, 403 for cross-origin writes, 404 for malformed identifiers).
 
 ## Verification run on this phase
 
 - `npx tsc --noEmit`: passes.
-- `npx vitest run`: 29 files, 529 tests passed, 1 skipped (the PostgreSQL test that needs `TEST_POSTGRES_URL`).
-- `npm run build`: passes. Output includes `/api/admin/catalogue`. Postbuild check: 340 files, no forbidden material.
+- `npx vitest run`: 30 files, 534 tests passed, 1 skipped (the PostgreSQL test that needs `TEST_POSTGRES_URL`).
+- `npm run build`: passes; postbuild check reports 369 files, no forbidden material.
+
+NOT yet tested: the admin pages in a browser against a running database; any write against a live Supabase project (none attempted, by design).
 
 ## Database changes
 
 - Added: `supabase/migrations/20261228000000_catalogue_admin.sql` (role, grants, policies). Applied only to the in-memory test database. **Not applied to production.**
 - No existing migration was edited.
 
-## Remaining work (not started or not finished)
+## Remaining work (not finished)
 
-1. **Admin catalogue pages.** `/admin/catalogue` (list) and `/admin/catalogue/[id]` (edit) are not built. The API covers create and list only.
-2. **Remaining admin API actions.** Product edit, variant add/edit/retire, retailer link add/edit/delete, and price recording still need HTTP routes. The database functions for them exist and are tested.
-3. **Public site reads the JSON snapshot.** Pages still use `src/generated/catalog.snapshot.json`. Edits made in the admin will not appear publicly until the public site reads the database.
-4. **Customer features.** Search suggestions, sorting, exact-variant selection on product pages, comparison, wishlist, category questionnaire and recommendation changes are not in this phase.
-5. **Analytics.** Trend and date-comparison reporting is not built. The events in the earlier phase are in place.
-6. **Catalogue expansion.** No products have been added. Any addition needs a verified source and verification date.
-7. **Legal, privacy and SEO completion.** Legal pages exist; a full review pass is not done.
+1. **Public catalogue still reads the JSON snapshot.** The public site is built from `src/generated/catalog.snapshot.json`, exported from Supabase at build time. Administrator changes reach the public site only after a new export and rebuild. Switching pages to read the database at runtime is an architecture decision (hosting cost, caching, and re-proving the verified-data rules on live reads). It is not implemented.
+2. **Customer features not started in this phase**: search suggestions, sorting, exact-variant selection on product pages, comparison, wishlist changes, category questionnaire and recommendation engine changes.
+3. **Analytics trend reporting** beyond the earlier date comparison.
+4. **Catalogue expansion**: no products added. Any addition needs a verified source and verification date, and needs web research that has not been done.
+5. **Product image, attribution and review-source admin editors**: not built. The database tables exist.
+6. **Legal, privacy, SEO, responsive and accessibility review**: not completed in this phase.
 
 ## Operator steps (cannot be done from this repository)
 

@@ -131,7 +131,7 @@ describe("exact variant management", () => {
     const created = detail!.variants.find((v) => v.id === id);
     expect(created?.ramGb).toBe(8);
     expect(created?.storageGb).toBe(256);
-    expect(created?.verificationStatus).toBe("unverified");
+    expect(created?.isVerified).toBe(false);
   });
 
   it("refuses a second variant with the same label for the same product", async () => {

@@ -96,7 +96,8 @@ export interface AdminVariant {
   connectivity: string | null;
   caseSizeMm: number | null;
   marketCode: string | null;
-  verificationStatus: string;
+  isVerified: boolean;
+  statusText: string;
   retiredAt: string | null;
   listings: AdminListing[];
   prices: AdminPrice[];
@@ -199,7 +200,8 @@ export async function getCatalogueProduct(db: Queryable, productId: string): Pro
     connectivity: (v.connectivity as string | null) ?? null,
     caseSizeMm: v.case_size_mm === null ? null : Number(v.case_size_mm),
     marketCode: (v.market_code as string | null) ?? null,
-    verificationStatus: String(v.verification_status),
+    isVerified: v.verification_status === "verified",
+    statusText: String(v.verification_status).replace(/_/g, " "),
     retiredAt: (v.retired_at as string | null) ?? null,
     listings: listingRows.rows
       .filter((l) => String(l.variant_id) === String(v.id))
