@@ -1,0 +1,458 @@
+import type { Queryable } from "./db";
+import {
+  configurationKeyFor,
+  type ListingInput,
+  type PriceInput,
+  type ProductInput,
+  type VariantInput,
+  validateProductUrl,
+} from "@/lib/catalogue-validation";
+
+/**
+ * Catalogue administration queries. Every write runs as the database role gizmatch_admin (migration 20261228000000),
+ * so the database enforces the same limits even if this code were wrong. Every variant and listing operation is
+ * scoped to its product, so a link or price can only be attached to a variant of the product being edited.
+ */
+
+export class CatalogueError extends Error {
+  constructor(
+    readonly code: "validation" | "not_found" | "conflict" | "locked" | "not_allowed" | "invalid_reference",
+    message: string
+  ) {
+    super(message);
+    this.name = "CatalogueError";
+  }
+}
+
+/** Translates a database error into a safe, specific message. Raw database text is never shown to the administrator. */
+function translate(error: unknown): never {
+  if (error instanceof CatalogueError) throw error;
+  const code = (error as { code?: string }).code ?? "";
+  if (code === "23505") throw new CatalogueError("conflict", "That already exists for this product.");
+  if (code === "42501") {
+    const message = String((error as { message?: string }).message ?? "");
+    if (/row-level security/i.test(message)) {
+      throw new CatalogueError("locked", "This record is verified and locked, or the change is not allowed for it. A curator must correct verified data.");
+    }
+    throw new CatalogueError("not_allowed", "The catalogue role is not allowed to make this change.");
+  }
+  if (code === "23503") throw new CatalogueError("invalid_reference", "A referenced record does not exist.");
+  if (code === "23514") throw new CatalogueError("validation", "The change does not meet the catalogue rules.");
+  throw error;
+}
+
+export interface AdminProductSummary {
+  id: string;
+  slug: string;
+  name: string;
+  model: string;
+  brandName: string;
+  categoryId: string;
+  categoryName: string;
+  status: string;
+  launchedOn: string;
+  publicationStatus: string;
+  variantCount: number;
+  listingCount: number;
+}
+
+export async function listCatalogueProducts(db: Queryable): Promise<AdminProductSummary[]> {
+  const { rows } = await db.query<Record<string, unknown>>(
+    `select p.id, p.slug, p.name, p.model, p.status, p.launched_on::text as launched_on, p.publication_status,
+            b.name as brand_name, c.id as category_id, c.name as category_name,
+            (select count(*) from public.product_variants v where v.product_id = p.id and v.retired_at is null)::int as variant_count,
+            (select count(*) from public.variant_listings l join public.product_variants v on v.id = l.variant_id
+               where v.product_id = p.id)::int as listing_count
+       from public.products p
+       join public.brands b on b.id = p.brand_id
+       join public.categories c on c.id = p.category_id
+      order by p.catalogue_position, p.name`
+  );
+  return rows.map((r) => ({
+    id: String(r.id),
+    slug: String(r.slug),
+    name: String(r.name),
+    model: String(r.model),
+    brandName: String(r.brand_name),
+    categoryId: String(r.category_id),
+    categoryName: String(r.category_name),
+    status: String(r.status),
+    launchedOn: String(r.launched_on),
+    publicationStatus: String(r.publication_status),
+    variantCount: Number(r.variant_count),
+    listingCount: Number(r.listing_count),
+  }));
+}
+
+export interface AdminVariant {
+  id: string;
+  label: string;
+  position: number;
+  ramGb: number | null;
+  storageGb: number | null;
+  colour: string | null;
+  processor: string | null;
+  gpu: string | null;
+  connectivity: string | null;
+  caseSizeMm: number | null;
+  marketCode: string | null;
+  verificationStatus: string;
+  retiredAt: string | null;
+  listings: AdminListing[];
+  prices: AdminPrice[];
+}
+
+export interface AdminListing {
+  id: string;
+  retailerId: string;
+  retailerName: string;
+  productUrl: string;
+  retailerSku: string | null;
+  linkStatus: string;
+  checkedOn: string | null;
+}
+
+export interface AdminPrice {
+  id: string;
+  retailerId: string | null;
+  amount: string;
+  observedOn: string;
+  sourceTitle: string;
+  sourceUrl: string;
+}
+
+export interface AdminProductDetail {
+  product: {
+    id: string;
+    slug: string;
+    name: string;
+    model: string;
+    overview: string;
+    brandId: string;
+    brandName: string;
+    categoryId: string;
+    categoryName: string;
+    status: string;
+    launchedOn: string;
+    announcedOn: string | null;
+    releaseRegion: string | null;
+    publicationStatus: string;
+    sourceName: string;
+    sourceUrl: string | null;
+  };
+  variants: AdminVariant[];
+  retailers: { id: string; name: string; homepage: string }[];
+}
+
+export async function getCatalogueProduct(db: Queryable, productId: string): Promise<AdminProductDetail | null> {
+  const productRows = await db.query<Record<string, unknown>>(
+    `select p.id, p.slug, p.name, p.model, p.overview, p.status, p.launched_on::text as launched_on,
+            p.announced_on::text as announced_on, p.release_region, p.publication_status, p.source_name, p.source_url,
+            p.brand_id, b.name as brand_name, p.category_id, c.name as category_name
+       from public.products p
+       join public.brands b on b.id = p.brand_id
+       join public.categories c on c.id = p.category_id
+      where p.id = $1`,
+    [productId]
+  );
+  const p = productRows.rows[0];
+  if (!p) return null;
+
+  const variantRows = await db.query<Record<string, unknown>>(
+    `select id, label, position, ram_gb, storage_gb, colour, processor, gpu, connectivity, case_size_mm, market_code,
+            verification_status, retired_at::text as retired_at
+       from public.product_variants where product_id = $1 order by position`,
+    [productId]
+  );
+  const listingRows = await db.query<Record<string, unknown>>(
+    `select l.id, l.variant_id, l.retailer_id, r.name as retailer_name, l.product_url, l.retailer_sku,
+            l.link_status, l.checked_on::text as checked_on
+       from public.variant_listings l
+       join public.product_variants v on v.id = l.variant_id
+       join public.retailers r on r.id = l.retailer_id
+      where v.product_id = $1
+      order by r.name`,
+    [productId]
+  );
+  const priceRows = await db.query<Record<string, unknown>>(
+    `select pr.id, pr.variant_id, pr.retailer_id, pr.amount::text as amount, pr.observed_on::text as observed_on,
+            s.title as source_title, s.url as source_url
+       from public.prices pr
+       join public.sources s on s.id = pr.source_id
+      where pr.product_id = $1 and pr.price_status = 'verified'
+      order by pr.observed_on desc, pr.created_at desc`,
+    [productId]
+  );
+  const retailerRows = await db.query<Record<string, unknown>>(
+    "select id, name, homepage from public.retailers order by name"
+  );
+
+  const variants: AdminVariant[] = variantRows.rows.map((v) => ({
+    id: String(v.id),
+    label: String(v.label),
+    position: Number(v.position),
+    ramGb: v.ram_gb === null ? null : Number(v.ram_gb),
+    storageGb: v.storage_gb === null ? null : Number(v.storage_gb),
+    colour: (v.colour as string | null) ?? null,
+    processor: (v.processor as string | null) ?? null,
+    gpu: (v.gpu as string | null) ?? null,
+    connectivity: (v.connectivity as string | null) ?? null,
+    caseSizeMm: v.case_size_mm === null ? null : Number(v.case_size_mm),
+    marketCode: (v.market_code as string | null) ?? null,
+    verificationStatus: String(v.verification_status),
+    retiredAt: (v.retired_at as string | null) ?? null,
+    listings: listingRows.rows
+      .filter((l) => String(l.variant_id) === String(v.id))
+      .map((l) => ({
+        id: String(l.id),
+        retailerId: String(l.retailer_id),
+        retailerName: String(l.retailer_name),
+        productUrl: String(l.product_url),
+        retailerSku: (l.retailer_sku as string | null) ?? null,
+        linkStatus: String(l.link_status),
+        checkedOn: (l.checked_on as string | null) ?? null,
+      })),
+    prices: priceRows.rows
+      .filter((pr) => String(pr.variant_id) === String(v.id))
+      .map((pr) => ({
+        id: String(pr.id),
+        retailerId: (pr.retailer_id as string | null) ?? null,
+        amount: String(pr.amount),
+        observedOn: String(pr.observed_on),
+        sourceTitle: String(pr.source_title),
+        sourceUrl: String(pr.source_url),
+      })),
+  }));
+
+  return {
+    product: {
+      id: String(p.id),
+      slug: String(p.slug),
+      name: String(p.name),
+      model: String(p.model),
+      overview: String(p.overview),
+      brandId: String(p.brand_id),
+      brandName: String(p.brand_name),
+      categoryId: String(p.category_id),
+      categoryName: String(p.category_name),
+      status: String(p.status),
+      launchedOn: String(p.launched_on),
+      announcedOn: (p.announced_on as string | null) ?? null,
+      releaseRegion: (p.release_region as string | null) ?? null,
+      publicationStatus: String(p.publication_status),
+      sourceName: String(p.source_name),
+      sourceUrl: (p.source_url as string | null) ?? null,
+    },
+    variants,
+    retailers: retailerRows.rows.map((r) => ({ id: String(r.id), name: String(r.name), homepage: String(r.homepage) })),
+  };
+}
+
+/** Returns the product's own categoryId, needed to apply category rules to variants. */
+export async function categoryOfProduct(db: Queryable, productId: string): Promise<string | null> {
+  const { rows } = await db.query<{ category_id: string }>("select category_id from public.products where id = $1", [productId]);
+  return rows[0]?.category_id ?? null;
+}
+
+export async function updateProductCore(db: Queryable, productId: string, input: ProductInput): Promise<boolean> {
+  try {
+    const { rows } = await db.query<{ id: string }>(
+      `update public.products
+          set name = $2, model = $3, overview = $4, status = $5, launched_on = $6, announced_on = $7,
+              release_region = $8, publication_status = $9, updated_at = now()
+        where id = $1
+        returning id`,
+      [productId, input.name, input.model, input.overview, input.status, input.launchedOn, input.announcedOn, input.releaseRegion, input.publicationStatus]
+    );
+    return rows.length === 1;
+  } catch (error) {
+    return translate(error);
+  }
+}
+
+export interface NewProductInput extends ProductInput {
+  slug: string;
+  brandId: string;
+  categoryId: string;
+  sourceName: string;
+  sourceUrl: string;
+}
+
+export async function createProduct(db: Queryable, input: NewProductInput, today: string): Promise<string> {
+  try {
+    const { rows } = await db.query<{ id: string }>(
+      `insert into public.products
+         (legacy_id, slug, brand_id, category_id, name, model, overview, status, launched_on, announced_on, release_region,
+          source_name, source_url, data_compiled_on, publication_status, catalogue_position, updated_at)
+       values ($1, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14,
+               (select coalesce(max(catalogue_position), -1) + 1 from public.products), now())
+       returning id`,
+      [
+        input.slug, input.brandId, input.categoryId, input.name, input.model, input.overview, input.status,
+        input.launchedOn, input.announcedOn, input.releaseRegion, input.sourceName, input.sourceUrl, today, input.publicationStatus,
+      ]
+    );
+    return rows[0].id;
+  } catch (error) {
+    return translate(error);
+  }
+}
+
+async function variantBelongsTo(db: Queryable, productId: string, variantId: string, requireLive: boolean): Promise<boolean> {
+  const { rows } = await db.query<{ id: string }>(
+    `select id from public.product_variants where id = $1 and product_id = $2${requireLive ? " and retired_at is null" : ""}`,
+    [variantId, productId]
+  );
+  return rows.length === 1;
+}
+
+export async function createVariant(db: Queryable, productId: string, input: VariantInput): Promise<string> {
+  try {
+    const { rows } = await db.query<{ id: string }>(
+      `insert into public.product_variants
+         (product_id, position, label, configuration_key, ram_gb, storage_gb, colour, connectivity, processor, gpu,
+          case_size_mm, attributes, identity_status, parse_status, verification_status, market_code, updated_at)
+       values ($1, (select coalesce(max(position), -1) + 1 from public.product_variants where product_id = $1),
+               $2, $3, $4, $5, $6, $7, $8, $9, $10, '{}'::jsonb, 'partial', 'unparsed', 'unverified', $11, now())
+       returning id`,
+      [productId, input.label, configurationKeyFor(input.label), input.ramGb, input.storageGb, input.colour,
+        input.connectivity, input.processor, input.gpu, input.caseSizeMm, input.marketCode]
+    );
+    return rows[0].id;
+  } catch (error) {
+    return translate(error);
+  }
+}
+
+export async function updateVariant(db: Queryable, productId: string, variantId: string, input: VariantInput): Promise<boolean> {
+  try {
+    const { rows } = await db.query<{ id: string }>(
+      `update public.product_variants
+          set label = $3, configuration_key = $4, ram_gb = $5, storage_gb = $6, colour = $7, connectivity = $8,
+              processor = $9, gpu = $10, case_size_mm = $11, market_code = $12, updated_at = now()
+        where id = $1 and product_id = $2
+        returning id`,
+      [variantId, productId, input.label, configurationKeyFor(input.label), input.ramGb, input.storageGb, input.colour,
+        input.connectivity, input.processor, input.gpu, input.caseSizeMm, input.marketCode]
+    );
+    return rows.length === 1;
+  } catch (error) {
+    return translate(error);
+  }
+}
+
+/** Retires a variant. Retired variants stay in the history, are hidden from the catalogue and cannot take new links or prices. */
+export async function retireVariant(db: Queryable, productId: string, variantId: string): Promise<boolean> {
+  try {
+    const { rows } = await db.query<{ id: string }>(
+      `update public.product_variants set retired_at = now(), updated_at = now()
+        where id = $1 and product_id = $2 and retired_at is null returning id`,
+      [variantId, productId]
+    );
+    return rows.length === 1;
+  } catch (error) {
+    return translate(error);
+  }
+}
+
+export async function addListing(db: Queryable, productId: string, variantId: string, input: ListingInput): Promise<string> {
+  if (!(await variantBelongsTo(db, productId, variantId, true))) {
+    throw new CatalogueError("not_found", "That variant does not belong to this product, or it has been retired.");
+  }
+  try {
+    const { rows } = await db.query<{ id: string }>(
+      `insert into public.variant_listings (variant_id, retailer_id, product_url, retailer_sku, link_status)
+       values ($1, $2, $3, $4, $5) returning id`,
+      [variantId, input.retailerId, input.productUrl, input.retailerSku, input.linkStatus]
+    );
+    return rows[0].id;
+  } catch (error) {
+    return translate(error);
+  }
+}
+
+export async function updateListing(
+  db: Queryable,
+  productId: string,
+  listingId: string,
+  input: Pick<ListingInput, "productUrl" | "retailerSku" | "linkStatus">
+): Promise<boolean> {
+  try {
+    const { rows } = await db.query<{ id: string }>(
+      `update public.variant_listings l
+          set product_url = $3, retailer_sku = $4, link_status = $5
+         from public.product_variants v
+        where l.id = $1 and v.id = l.variant_id and v.product_id = $2
+        returning l.id`,
+      [listingId, productId, input.productUrl, input.retailerSku, input.linkStatus]
+    );
+    return rows.length === 1;
+  } catch (error) {
+    return translate(error);
+  }
+}
+
+export async function deleteListing(db: Queryable, productId: string, listingId: string): Promise<boolean> {
+  try {
+    const { rows } = await db.query<{ id: string }>(
+      `delete from public.variant_listings l
+        using public.product_variants v
+        where l.id = $1 and v.id = l.variant_id and v.product_id = $2
+        returning l.id`,
+      [listingId, productId]
+    );
+    return rows.length === 1;
+  } catch (error) {
+    return translate(error);
+  }
+}
+
+/**
+ * Records a verified price for an exact variant. A retailer can only be named if that retailer's link exists
+ * for this same variant, so a price is never attached to a retailer that has no link for the configuration.
+ */
+export async function addPrice(db: Queryable, productId: string, variantId: string, input: PriceInput, region = "IN"): Promise<string> {
+  if (!(await variantBelongsTo(db, productId, variantId, true))) {
+    throw new CatalogueError("not_found", "That variant does not belong to this product, or it has been retired.");
+  }
+  if (input.retailerId) {
+    const { rows } = await db.query<{ id: string }>(
+      "select id from public.variant_listings where variant_id = $1 and retailer_id = $2",
+      [variantId, input.retailerId]
+    );
+    if (rows.length === 0) {
+      throw new CatalogueError("validation", "Add a retailer link for this exact variant before recording a price for that retailer.");
+    }
+  }
+  try {
+    await db.query(
+      "insert into public.sources (url, title) values ($1, $2) on conflict (url) do nothing",
+      [input.sourceUrl, input.sourceTitle]
+    );
+    const { rows: sources } = await db.query<{ id: string }>("select id from public.sources where url = $1", [input.sourceUrl]);
+    const { rows } = await db.query<{ id: string }>(
+      `insert into public.prices
+         (product_id, variant_id, retailer_id, region, currency, amount, price_status, observed_on, source_id)
+       values ($1, $2, $3, $4, 'INR', $5, 'verified', $6, $7)
+       returning id`,
+      [productId, variantId, input.retailerId, region, input.amount, input.observedOn, sources[0].id]
+    );
+    return rows[0].id;
+  } catch (error) {
+    return translate(error);
+  }
+}
+
+export async function upsertRetailer(db: Queryable, input: { id: string; name: string; homepage: string }): Promise<void> {
+  const homepage = validateProductUrl(input.homepage);
+  if (!homepage.ok) throw new CatalogueError("validation", homepage.error);
+  try {
+    await db.query(
+      `insert into public.retailers (id, name, homepage) values ($1, $2, $3)
+       on conflict (id) do update set name = excluded.name, homepage = excluded.homepage`,
+      [input.id, input.name, homepage.value]
+    );
+  } catch (error) {
+    return translate(error);
+  }
+}
