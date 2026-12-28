@@ -160,5 +160,29 @@
     "name": "Valve",
     "origin": "International",
     "website": "https://store.steampowered.com/"
+  },
+  {
+    "id": "infinix",
+    "name": "Infinix",
+    "origin": "International",
+    "website": "https://www.infinixmobility.com/"
+  },
+  {
+    "id": "tecno",
+    "name": "Tecno",
+    "origin": "International",
+    "website": "https://www.tecno-mobile.com/"
+  },
+  {
+    "id": "lava",
+    "name": "Lava",
+    "origin": "Indian",
+    "website": "https://www.lavamobiles.com/"
+  },
+  {
+    "id": "cmf",
+    "name": "CMF by Nothing",
+    "origin": "International",
+    "website": "https://cmf.tech/"
   }
 ]
