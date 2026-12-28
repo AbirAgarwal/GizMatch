@@ -567,3 +567,132 @@ export async function duplicateProduct(
   }
   return newId;
 }
+
+export interface AdminProductSource {
+  position: number;
+  sourceId: string;
+  url: string;
+  title: string;
+  sourceType: string | null;
+  covers: string;
+  checkedOn: string;
+  fields: string[];
+  notes: string | null;
+  removedAt: string | null;
+}
+
+/** Every source association for a product, including removed ones (kept for history), in position order. */
+export async function listProductSources(db: Queryable, productId: string): Promise<AdminProductSource[]> {
+  const { rows } = await db.query<Record<string, unknown>>(
+    `select ps.position, s.id as source_id, s.url, s.title, s.source_type, ps.covers,
+            to_char(ps.checked_on, 'YYYY-MM-DD') as checked_on, ps.fields, ps.notes, ps.removed_at
+       from public.product_sources ps join public.sources s on s.id = ps.source_id
+      where ps.product_id = $1
+      order by ps.position`,
+    [productId]
+  );
+  return rows.map((r) => ({
+    position: Number(r.position),
+    sourceId: String(r.source_id),
+    url: String(r.url),
+    title: String(r.title),
+    sourceType: r.source_type === null ? null : String(r.source_type),
+    covers: String(r.covers),
+    checkedOn: String(r.checked_on),
+    fields: (r.fields as string[] | null) ?? [],
+    notes: r.notes === null ? null : String(r.notes),
+    removedAt: r.removed_at === null ? null : String(r.removed_at),
+  }));
+}
+
+/**
+ * Adds a source to a product. A URL that is already recorded is reused, never duplicated, and its title must match
+ * what is stored. An unclassified existing source may be given its type once; a classified one keeps its type.
+ */
+export async function addProductSource(
+  db: Queryable,
+  productId: string,
+  input: { url: string; title: string; sourceType: string; fields: string[]; checkedOn: string; notes: string | null },
+  fieldLabels: (key: string) => string
+): Promise<number> {
+  try {
+    const existing = await db.query<{ id: string; title: string; source_type: string | null }>(
+      "select id, title, source_type from public.sources where url = $1",
+      [input.url]
+    );
+    let sourceId: string;
+    if (existing.rows.length === 0) {
+      const inserted = await db.query<{ id: string }>(
+        "insert into public.sources (url, title, source_type) values ($1, $2, $3) returning id",
+        [input.url, input.title, input.sourceType]
+      );
+      sourceId = inserted.rows[0].id;
+    } else {
+      const row = existing.rows[0];
+      if (row.title !== input.title) {
+        throw new CatalogueError("conflict", `This link is already recorded as "${row.title}". Use that name.`);
+      }
+      if (row.source_type === null) {
+        await db.query("update public.sources set source_type = $2 where id = $1 and source_type is null", [row.id, input.sourceType]);
+      } else if (row.source_type !== input.sourceType) {
+        throw new CatalogueError("conflict", `This link is already recorded as a ${row.source_type.replace(/_/g, " ")} source.`);
+      }
+      sourceId = row.id;
+    }
+
+    const active = await db.query<{ n: number }>(
+      "select count(*)::int as n from public.product_sources where product_id = $1 and source_id = $2 and removed_at is null",
+      [productId, sourceId]
+    );
+    if (active.rows[0].n > 0) throw new CatalogueError("conflict", "This source is already attached to the product.");
+
+    const covers = input.fields.map((f) => fieldLabels(f)).join(", ");
+    const { rows } = await db.query<{ position: number }>(
+      `insert into public.product_sources (product_id, position, source_id, covers, checked_on, fields, notes)
+       values ($1, (select coalesce(max(position), -1) + 1 from public.product_sources where product_id = $1), $2, $3, $4, $5, $6)
+       returning position`,
+      [productId, sourceId, covers, input.checkedOn, input.fields, input.notes]
+    );
+    return rows[0].position;
+  } catch (error) {
+    return translate(error);
+  }
+}
+
+/** Changes which fields a source supports, its date or its note. The link and the source name are not changed here. */
+export async function updateProductSource(
+  db: Queryable,
+  productId: string,
+  position: number,
+  input: { fields: string[]; checkedOn: string; notes: string | null },
+  fieldLabels: (key: string) => string
+): Promise<boolean> {
+  try {
+    const covers = input.fields.map((f) => fieldLabels(f)).join(", ");
+    const { rows } = await db.query<{ position: number }>(
+      `update public.product_sources
+          set fields = $3, checked_on = $4, notes = $5, covers = $6
+        where product_id = $1 and position = $2 and removed_at is null
+        returning position`,
+      [productId, position, input.fields, input.checkedOn, input.notes, covers]
+    );
+    return rows.length === 1;
+  } catch (error) {
+    return translate(error);
+  }
+}
+
+/** Removes a source from a product. The association is kept with a timestamp, so the history is not lost. */
+export async function removeProductSource(db: Queryable, productId: string, position: number): Promise<boolean> {
+  try {
+    const { rows } = await db.query<{ position: number }>(
+      `update public.product_sources set removed_at = now()
+        where product_id = $1 and position = $2 and removed_at is null
+        returning position`,
+      [productId, position]
+    );
+    return rows.length === 1;
+  } catch (error) {
+    return translate(error);
+  }
+}

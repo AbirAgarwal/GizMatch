@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { PUT as putSpecs } from "@/app/api/admin/catalogue/[id]/specs/route";
 import { POST as duplicate } from "@/app/api/admin/catalogue/[id]/duplicate/route";
 import { PATCH as patchProduct } from "@/app/api/admin/catalogue/[id]/route";
+import { POST as addSource } from "@/app/api/admin/catalogue/[id]/sources/route";
+import { PATCH as patchSource, DELETE as deleteSource } from "@/app/api/admin/catalogue/[id]/sources/[position]/route";
 
 /**
  * Server-side authorisation for the product write routes. These run without a session cookie, so they must be refused
@@ -43,5 +45,24 @@ describe("unauthenticated and cross-origin requests to product writes", () => {
   it("refuses a write with no origin header", async () => {
     const r = await duplicate(req("POST", { slug: "copy-x", name: "Copy", model: "C1" }), ctx);
     expect(r.status).toBe(403);
+  });
+});
+
+describe("unauthenticated and cross-origin source writes", () => {
+  const srcCtx = { params: Promise.resolve({ id: ID, position: "0" }) };
+  const body = { url: "https://www.gsmarena.com/x.php", title: "GSMArena page", sourceType: "independent_publication", fields: ["battery_mah"], checkedOn: "2026-12-01" };
+
+  it("refuses adding a source with no session", async () => {
+    expect((await addSource(req("POST", body, { origin: SITE }), ctx)).status).toBe(401);
+  });
+  it("refuses changing a source with no session", async () => {
+    expect((await patchSource(req("PATCH", { fields: ["battery_mah"], checkedOn: "2026-12-01" }, { origin: SITE }), srcCtx)).status).toBe(401);
+  });
+  it("refuses removing a source with no session", async () => {
+    expect((await deleteSource(req("DELETE", undefined, { origin: SITE }), srcCtx)).status).toBe(401);
+  });
+  it("refuses a source write from another origin", async () => {
+    expect((await addSource(req("POST", body, { origin: "https://evil.example" }), ctx)).status).toBe(403);
+    expect((await deleteSource(req("DELETE", undefined, { origin: "https://evil.example" }), srcCtx)).status).toBe(403);
   });
 });

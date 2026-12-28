@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/server/admin-guard";
-import { getCatalogueProduct, getProductSpecs } from "@/server/catalogue-admin";
+import { getCatalogueProduct, getProductSpecs, listProductSources } from "@/server/catalogue-admin";
+import { SourceManager } from "@/components/admin/SourceManager";
+import { fieldProvenance, sourceFieldsFor, type SourceType } from "@/lib/source-management";
 import { ListingForm, ListingRow, PriceForm, ProductEditForm, VariantForm } from "@/components/admin/CatalogueForms";
 import { SmartphoneSpecForm } from "@/components/admin/SpecForm";
 import { ArchiveProductControl, DuplicateProductForm } from "@/components/admin/ProductLifecycle";
@@ -19,6 +21,21 @@ export default async function AdminProductPage({ params }: { params: Promise<{ i
   if (!detail) notFound();
   const { product, variants, retailers } = detail;
   const specs = product.categoryId === "smartphones" ? await getProductSpecs(admin.db, product.id) : null;
+  const sources = await listProductSources(admin.db, product.id);
+  const fields = sourceFieldsFor(product.categoryId);
+  const activeLinks = sources
+    .filter((s) => !s.removedAt)
+    .map((s) => ({ fields: s.fields, sourceType: (s.sourceType ?? null) as SourceType | null }));
+  const provenance = fieldProvenance(fields.map((f) => f.key), activeLinks);
+  const counts = { verified: 0, "single-source": 0, unsupported: 0 };
+  for (const f of fields) counts[provenance[f.key]] += 1;
+  const summary = activeLinks.length === 0
+    ? "Incomplete: no active sources. Nothing about this product is shown as supported."
+    : counts.unsupported > 0
+      ? `Incomplete: ${counts.verified} fields verified, ${counts["single-source"]} single-source, ${counts.unsupported} not supported.`
+      : counts["single-source"] > 0
+        ? `Single-source: ${counts["single-source"]} fields rely on one source, ${counts.verified} are verified.`
+        : "Verified: every field is supported by a manufacturer or official source and an independent publication.";
 
   return (
     <div className="grid gap-8">
@@ -31,6 +48,10 @@ export default async function AdminProductPage({ params }: { params: Promise<{ i
 
       <Section title="Product details">
         <ProductEditForm productId={product.id} product={product} />
+      </Section>
+
+      <Section title="Sources and verification">
+        <SourceManager productId={product.id} fields={fields} sources={sources} provenance={provenance} summary={summary} />
       </Section>
 
       <Section title="Template and archive">
