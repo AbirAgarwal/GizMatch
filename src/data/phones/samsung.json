@@ -168,7 +168,13 @@
     },
     "sources": [
       {
-        "covers": "launch dates, chipset, display, battery, charging, dimensions",
+        "covers": "secondary only: launch dates, chipset, display, battery, charging, dimensions",
+        "title": "Wikipedia: Samsung Galaxy S24",
+        "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "verification status: Independent cross-check not completed: Android Authority returned 403, TechRadar content unreadable. All values are from Wikipedia only (secondary).",
         "title": "Wikipedia: Samsung Galaxy S24",
         "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24",
         "checkedOn": "2026-12-28"

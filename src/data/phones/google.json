@@ -129,7 +129,13 @@
     },
     "sources": [
       {
-        "covers": "announcement and release dates, chipset, memory, display, charging, dimensions, weight",
+        "covers": "secondary only: announcement and release dates, chipset, memory, display, charging, dimensions, weight",
+        "title": "Wikipedia: Pixel 8a",
+        "url": "https://en.wikipedia.org/wiki/Pixel_8a",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "verification status: Independent cross-check not completed: TechRadar content unreadable, GSMArena redirected to a bot gate. All values are from Wikipedia only (secondary). Battery left null.",
         "title": "Wikipedia: Pixel 8a",
         "url": "https://en.wikipedia.org/wiki/Pixel_8a",
         "checkedOn": "2026-12-28"

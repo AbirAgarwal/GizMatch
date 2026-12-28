@@ -146,6 +146,32 @@ Not done in this batch:
 - Laptops, tablets, smartwatches, headphones/earbuds, and gaming/peripherals: not researched. No new products in those categories.
 - Product images: no suitable CC0, public-domain or CC BY image was searched for or verified. Image count is 0.
 
+## Phone source cross-checks, tablet/laptop attempt, images (this batch)
+
+Phone records (published catalogue remains 33 products in JSON; production still 31 until an approved import):
+- Nothing Phone (2a): cross-checked against Notebookcheck (independent review, partly read verbatim) and Beebom (spec database). Confirmed: 6.7 in AMOLED, 120 Hz, 5000 mAh, 45 W wired, 190 g, 161.74 x 76.32 x 8.55 mm, no wireless charging (Beebom). Variants: 8 GB / 128 GB (Notebookcheck and Beebom) and 12 GB / 256 GB (Notebookcheck only). 8 GB / 256 GB is removed: Wikipedia listed it, and neither independent source does. Conflicts: chipset named "Dimensity 7200 Pro" (Wikipedia, Beebom) and "Dimensity 7200" (Notebookcheck); launch 5 Mar (Beebom) and release 12 Mar (Wikipedia), with Beebom also giving availability 6 Mar.
+- Galaxy S24: cross-check NOT completed. Android Authority returned 403; the TechRadar page returned only navigation. Values remain Wikipedia-only, and the record says so.
+- Pixel 8a: cross-check NOT completed. TechRadar returned only navigation; GSMArena redirected to a bot gate. Values remain Wikipedia-only; battery stays null.
+
+Laptops and tablets: none added.
+- Pixel Tablet: Beebom and Notebookcheck URLs returned 404 or "page not found". Google's store spec page is script-only. A search snippet gave Tensor G2, 8 GB, 128/256 GB, 27 Wh, but no fetched page supports it.
+- Galaxy Tab S9 FE: Beebom 404; Notebookcheck "page not found".
+- Laptop search returned roundups and retailer listings (not spec databases). No laptop was verified from an independent source.
+
+Images: no suitable CC0, public-domain or CC BY image was found. A Commons search returned no matching file. The registry remains empty and the text fallback is shown.
+
+Customer tests (local production build, JSON catalogue):
+- Nothing 2a page: two variants, each with retailer search links (search only, no listings).
+- Similar products: all linked product pages return 200.
+- Earlier batch checks still stand: compare removal, brand filter, dark mode, three new product pages.
+
+Production import plan (NOT executed; needs approval):
+1. Confirm the current production catalogue is the 31 products in the database (read-only query).
+2. Run the catalogue validator against the JSON (33 products) locally.
+3. Import with the existing importer in dry-run mode first, and review the diff: 2 new products (Pixel 8a, Nothing Phone (2a)) plus the S24 record and the Nothing 2a variant change.
+4. Only after approval: run the non-dry-run import against production, then confirm the public view lists 33 products and the archived count is unchanged.
+No migration is required; the new records use existing columns.
+
 ## Verification run on this phase
 
 - `npx tsc --noEmit`: passes.

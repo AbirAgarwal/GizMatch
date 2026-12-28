@@ -60,10 +60,6 @@
         "priceINR": null
       },
       {
-        "label": "8 GB / 256 GB",
-        "priceINR": null
-      },
-      {
         "label": "12 GB / 256 GB",
         "priceINR": null
       }
@@ -109,7 +105,7 @@
     "model": "Phone (2a)",
     "launchedOn": "2024-03-12",
     "status": "unknown",
-    "overview": "Nothing Phone (2a), announced 5 March 2024 and released 12 March 2024. It has the MediaTek Dimensity 7200 Pro, a 6.7-inch AMOLED display at 120 Hz, a 5000 mAh battery and 45 W wired charging.",
+    "overview": "Nothing Phone (2a), announced 5 March 2024. Independent reviews and spec databases agree on the 6.7-inch AMOLED display, 5000 mAh battery, 45 W wired charging and 190 g weight. Base model only.",
     "specs": {
       "display_in": 6.7,
       "display_type": "AMOLED",
@@ -125,16 +121,28 @@
       "has_5g": true,
       "os": "Android",
       "weight_g": 190,
-      "dimensions_mm": null,
+      "dimensions_mm": "161.74 x 76.32 x 8.55",
       "ip_rating": null
     },
     "source": {
-      "name": "Wikipedia (Nothing Phone (2a))",
-      "url": "https://en.wikipedia.org/wiki/Nothing_Phone_2a"
+      "name": "Notebookcheck review and Beebom spec database (cross-checked); Wikipedia for dates",
+      "url": "https://www.notebookcheck.net/Nothing-Phone-2a-Review-The-first-affordable-Nothing-smartphone.830990.0.html"
     },
     "sources": [
       {
-        "covers": "announcement and release dates, chipset, memory configurations, display, battery, charging, weight",
+        "covers": "independent review: display, battery, charging, weight, dimensions, memory configurations, release-date mention (one conflict noted: chipset named Dimensity 7200 in this source)",
+        "title": "Notebookcheck: Nothing Phone (2a) review",
+        "url": "https://www.notebookcheck.net/Nothing-Phone-2a-Review-The-first-affordable-Nothing-smartphone.830990.0.html",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "spec database: display, chipset (Dimensity 7200 Pro), RAM/storage, battery, charging, weight, dimensions, wireless charging (No), launch date 05 Mar 2024",
+        "title": "Beebom: Nothing Phone (2a) full specifications",
+        "url": "https://gadgets.beebom.com/mobile/nothing-phone-2a?view=specs",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "secondary only: launch and release dates, chipset name, RAM/storage variant list (Wikipedia, not independently confirmed for 8 GB / 256 GB)",
         "title": "Wikipedia: Nothing Phone 2a",
         "url": "https://en.wikipedia.org/wiki/Nothing_Phone_2a",
         "checkedOn": "2026-12-28"
