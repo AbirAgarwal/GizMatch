@@ -678,18 +678,14 @@ export function scoreProduct(p: Product, criteria: Criterion[]): RecommendationS
 export function recommend(categoryId: CategoryId, answers: Answers, products: Product[]): RecommendationResult {
   const budgetMax = Number(get(answers, "budget") ?? Number.POSITIVE_INFINITY);
   const inCategory = products.filter((p) => p.categoryId === categoryId);
-  // With a budget, only products with a verified price can be checked against it.
+  // A budget can only be checked against verified prices. When the category has none, the budget is not
+  // applied (no product is excluded or ranked by price) and the result says so. No price is ever estimated.
   const pricedCount = inCategory.filter((p) => hasVerifiedPrice(p)).length;
-  if (Number.isFinite(budgetMax) && pricedCount === 0) {
-    return {
-      ok: false,
-      message: `Verified prices are not published for ${categoryId} yet, so we cannot match products to your budget. Browse the category directly.`,
-      results: [],
-    };
-  }
+  const budgetChecked = Number.isFinite(budgetMax) && pricedCount > 0;
+  const budgetNotApplied = Number.isFinite(budgetMax) && pricedCount === 0;
   const candidates = inCategory.filter(
     (p) =>
-      !Number.isFinite(budgetMax) ||
+      !budgetChecked ||
       (p.startingPriceINR !== null && p.startingPriceINR <= budgetMax)
   );
   if (candidates.length === 0) {
@@ -700,10 +696,9 @@ export function recommend(categoryId: CategoryId, answers: Answers, products: Pr
     };
   }
   const criteria = buildCriteria(categoryId, answers);
-  if (Number.isFinite(budgetMax) && budgetMax > 0) {
+  if (budgetChecked && budgetMax > 0) {
     // Value within the stated budget: products well under the ceiling score higher. Only a
-    // verified price is compared. Candidates above were already limited to products with one, so
-    // the null branch is a defensive neutral score, never a substituted price.
+    // verified price is compared. Candidates above were already limited to products with one.
     criteria.push({
       weight: 0.7,
       test: (p) => {
@@ -723,11 +718,14 @@ export function recommend(categoryId: CategoryId, answers: Answers, products: Pr
     .map((p) => scoreProduct(p, criteria))
     .sort((a, b) => b.matchPercent - a.matchPercent || popularity(products, a.productId) - popularity(products, b.productId));
   const top = scored.slice(0, 3);
-  const message =
-    top.length < 3
-      ? `Only ${top.length} ${top.length === 1 ? "product" : "products"} in our catalogue fit your budget in this category. We are showing ${top.length === 1 ? "it" : "them"} rather than padding the list. Add a higher budget to see more options.`
-      : undefined;
-  return { ok: true, message, results: top };
+  const notes: string[] = [];
+  if (budgetNotApplied) {
+    notes.push(`Your budget was not applied: verified prices are not published for ${categoryId} yet. These matches are ranked on specifications only.`);
+  }
+  if (top.length < 3) {
+    notes.push(`Only ${top.length} ${top.length === 1 ? "product" : "products"} in our catalogue fit your answers in this category. We are showing ${top.length === 1 ? "it" : "them"} rather than padding the list.`);
+  }
+  return { ok: true, message: notes.length ? notes.join(" ") : undefined, results: top };
 }
 
 function popularity(products: Product[], id: string): number {

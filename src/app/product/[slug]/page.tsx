@@ -19,6 +19,7 @@ import { ProductGallery } from "@/components/ProductGallery";
 import { RatingMeter } from "@/components/RatingMeter";
 import { SaveButtons, ProductCard } from "@/components/ProductCard";
 import { RetailerLink } from "@/components/RetailerLink";
+import { VariantSelector } from "@/components/VariantSelector";
 import { ChevronRight } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, productSchema } from "@/lib/schema";
@@ -190,23 +191,19 @@ export default async function ProductPage({ params }: Params) {
           </div>
 
           {product.variants.length > 0 && (
-            <section aria-labelledby="variants" className="mt-6">
-              <h2 className="text-sm font-bold">Available variants</h2>
-
-              <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-                {product.variants.map((v) => (
-                  <li
-                    key={v.label}
-                    className="flex items-center justify-between rounded-xl border border-line px-4 py-3 text-sm"
-                  >
-                    <span>{v.label}</span>
-                    <span className="font-semibold">
-                      {v.priceINR === null ? "Price not verified" : formatINR(v.priceINR)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <VariantSelector
+              productSlug={product.slug}
+              variants={product.variants.map((v) => ({ label: v.label, priceINR: v.priceINR }))}
+              linksByVariant={Object.fromEntries(
+                product.variants.map((v) => [
+                  v.label,
+                  buildRetailerListings(product, v.label).flatMap((l) => {
+                    const r = getRetailer(l.retailerId);
+                    return r && l.url ? [{ retailerId: String(l.retailerId), retailerName: r.name, url: l.url }] : [];
+                  }),
+                ])
+              )}
+            />
           )}
 
           <div className="mt-6 flex flex-wrap items-center gap-3">

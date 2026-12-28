@@ -52,12 +52,13 @@ describe("budget matching uses verified prices only", () => {
     expect(r.message).toMatch(/No smartphones in our catalogue start at or below your budget/);
   });
 
-  it("when no product in the category has a verified price, it refuses the budget with a clear message", () => {
+  it("when no product in the category has a verified price, the budget is not applied and the result says so", () => {
     const unpriced = withVerifiedPrices(phones, []);
     const r = recommend("smartphones", { budget: "100000" }, unpriced);
-    expect(r.ok).toBe(false);
-    expect(r.results).toEqual([]);
-    expect(r.message).toMatch(/Verified prices are not published for smartphones yet/);
+    expect(r.ok).toBe(true);
+    expect(r.results.length).toBeGreaterThan(0);
+    expect(r.message).toMatch(/Your budget was not applied: verified prices are not published for smartphones yet/);
+    for (const res of r.results) expect(res.matchPercent).toBeGreaterThanOrEqual(0);
   });
 });
 

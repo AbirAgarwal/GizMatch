@@ -11,17 +11,18 @@ describe("recommendation engine", () => {
     expect(r.results.length).toBeLessThanOrEqual(3);
   });
 
-  it("respects the budget and never recommends products above it", () => {
+  it("never shows a price above the budget, and says when the budget could not be applied", () => {
     const r = recommend("smartphones", { budget: "50000" }, getProducts());
     for (const res of r.results) {
       const p = getProducts().find((x) => x.id === res.productId)!;
-      expect(p.startingPriceINR).toBeLessThanOrEqual(50000);
+      if (p.startingPriceINR !== null) expect(p.startingPriceINR).toBeLessThanOrEqual(50000);
     }
+    // The catalogue has no verified prices, so the budget cannot be checked and the result must say so.
+    expect(r.message ?? "").toMatch(/budget was not applied/);
   });
 
   it("explains when fewer than three products fit", () => {
     const r = recommend("smartphones", { budget: "30000" }, getProducts());
-    expect(r.ok).toBe(false);
     expect(r.message).toMatch(/budget/i);
   });
 

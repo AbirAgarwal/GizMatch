@@ -60,9 +60,10 @@ export function CompareView() {
     const vals = products.map((p) => valueOf(p, key));
     if (!vals.every((v) => typeof v === "number")) return null;
     const nums = vals as number[];
-    if (HIGHER_IS_BETTER.has(key)) return nums.indexOf(Math.max(...nums));
-    if (LOWER_IS_BETTER.has(key)) return nums.indexOf(Math.min(...nums));
-    return null;
+    // A tie has no winner: marking one product "Best" would be arbitrary.
+    const target = HIGHER_IS_BETTER.has(key) ? Math.max(...nums) : LOWER_IS_BETTER.has(key) ? Math.min(...nums) : null;
+    if (target === null || nums.filter((n) => n === target).length !== 1) return null;
+    return nums.indexOf(target);
   };
 
   const differs = (key: string): boolean => {
@@ -70,7 +71,11 @@ export function CompareView() {
     return new Set(vals).size > 1;
   };
 
-  const cheapest = products.reduce((best, p, i) => (p.startingPriceINR !== null && (products[best].startingPriceINR === null || p.startingPriceINR < products[best].startingPriceINR) ? i : best), 0);
+  // Only a verified price can be the best value. No badge when no price is verified, and none on a tie.
+  const pricedIndexes = products.flatMap((p, i) => (hasVerifiedPrice(p) && p.startingPriceINR !== null ? [i] : []));
+  const lowestPrice = pricedIndexes.length ? Math.min(...pricedIndexes.map((i) => products[i].startingPriceINR as number)) : null;
+  const cheapestWinners = pricedIndexes.filter((i) => products[i].startingPriceINR === lowestPrice);
+  const cheapest = cheapestWinners.length === 1 ? cheapestWinners[0] : null;
   const differences = fields.filter((f) => differs(f.key)).length;
 
   return (

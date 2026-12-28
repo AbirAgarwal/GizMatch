@@ -178,8 +178,13 @@ export function validateCatalog(source: SourceCatalog): ValidatedCatalog {
 
     for (const v of p.variants ?? []) {
       if (!v.label) fail(`${where}: variant without label`);
-      if (v.priceINR === null || !Number.isFinite(v.priceINR) || v.priceINR <= 0) fail(`${where}: variant "${v.label}" price invalid`);
-      if (priceStatus === "unavailable") fail(`${where}: variant "${v.label}" has a price but status is unavailable`);
+      // A variant price is null when no verified price exists (status unavailable). Any price present must be valid.
+      if (v.priceINR === null) {
+        if (priceStatus !== "unavailable") fail(`${where}: variant "${v.label}" price missing for status ${priceStatus}`);
+      } else {
+        if (!Number.isFinite(v.priceINR) || v.priceINR <= 0) fail(`${where}: variant "${v.label}" price invalid`);
+        if (priceStatus === "unavailable") fail(`${where}: variant "${v.label}" has a price but status is unavailable`);
+      }
     }
     if (p.popularityRank !== undefined && p.popularityRank !== null && (!Number.isInteger(p.popularityRank) || p.popularityRank < 1)) {
       fail(`${where}: popularityRank must be a positive integer`);

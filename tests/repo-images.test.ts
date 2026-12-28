@@ -23,9 +23,9 @@ const good: RepoImageRecord = {
   alt: "Apple iPhone 16",
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Example.jpg",
   creator: "Example Author",
-  license: "CC BY-SA 4.0",
-  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-  attribution: "Example by Example Author, CC BY-SA 4.0, via Wikimedia Commons",
+  license: "CC BY 4.0",
+  licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+  attribution: "Example by Example Author, CC BY 4.0, via Wikimedia Commons",
   retrievedOn: "2026-12-28",
   verifiedOn: "2026-12-28",
 };
@@ -99,10 +99,18 @@ describe("repository image records", () => {
   });
 
   it("accepts only the licences in the allowlist", () => {
-    expect(Object.keys(ACCEPTED_LICENCES)).toEqual(
-      expect.arrayContaining(["CC BY 4.0", "CC BY-SA 4.0", "CC0", "Public domain"])
-    );
+    expect(Object.keys(ACCEPTED_LICENCES)).toEqual(expect.arrayContaining(["CC BY 4.0", "CC0", "Public domain"]));
     expect(Object.keys(ACCEPTED_LICENCES).some((name) => name.includes("NC") || name.includes("ND"))).toBe(false);
+  });
+
+  it("refuses share-alike licences, because resized WebP copies would carry share-alike obligations", () => {
+    expect(Object.keys(ACCEPTED_LICENCES).some((name) => name.includes("SA"))).toBe(false);
+    const problems = validateRepoImageRecords(
+      [{ ...good, license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" }],
+      productIds,
+      () => true
+    );
+    expect(problems.map((p) => p.message).join(" ")).toMatch(/licence not accepted: CC BY-SA 4.0/);
   });
 
   it("validates the committed registry against the real files and catalogue", () => {

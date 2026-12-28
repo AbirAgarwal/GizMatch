@@ -22,19 +22,30 @@ export function getRetailers(): Retailer[] {
 }
 
 /** Retailer links for a product: the verified listing URL where one exists, otherwise a search for the model. Prices are never invented. */
-export function buildRetailerListings(product: Product): RetailerListing[] {
+/** Search text for a product, without repeating the model when the name already contains it. */
+export function searchQuery(product: Pick<Product, "name" | "model">, variantLabel?: string): string {
+  const model = product.name.toLowerCase().includes(product.model.toLowerCase()) ? "" : product.model;
+  const variant = variantLabel ? variantLabel.replace(/\s*\/\s*/g, " ") : "";
+  return [product.name, model, variant].filter(Boolean).join(" ");
+}
+
+/**
+ * Retailer links for a product. With a variant label, each link is a search for that exact variant, and no
+ * product-page URL is used, because a stored product page is not tied to a variant.
+ */
+export function buildRetailerListings(product: Product, variantLabel?: string): RetailerListing[] {
   return product.retailerIds
     .map((id) => catalogueIndex().retailerById.get(id))
     .filter((r): r is Retailer => Boolean(r))
     .map((r) => {
-      const query = encodeURIComponent(`${product.name} ${product.model}`);
+      const query = encodeURIComponent(searchQuery(product, variantLabel));
       const searchUrls: Record<string, string> = {
         "amazon-in": `https://www.amazon.in/s?k=${query}`,
         flipkart: `https://www.flipkart.com/search?q=${query}`,
         croma: `https://www.croma.com/searchB?q=${query}`,
         "reliance-digital": `https://www.reliancedigital.in/search?q=${query}`,
       };
-      const verifiedUrl = product.retailerRatings?.find((rating) => rating.retailerId === r.id)?.productUrl;
+      const verifiedUrl = variantLabel ? undefined : product.retailerRatings?.find((rating) => rating.retailerId === r.id)?.productUrl;
       return {
         retailerId: r.id,
         price: null,

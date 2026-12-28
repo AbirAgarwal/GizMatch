@@ -58,7 +58,7 @@ describe("public projection", () => {
   });
 
   it("the unprojected JSON product does leak, so the check is not vacuous", () => {
-    expect(publicLeaks(sample).length).toBeGreaterThan(0);
+    expect(publicLeaks({ ...sample, startingPriceINR: 79900, priceStatus: "sample" }).length).toBeGreaterThan(0);
   });
 
   it("reports that no product has a verified price in the current catalogue", () => {

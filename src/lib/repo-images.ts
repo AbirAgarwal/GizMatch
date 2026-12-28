@@ -41,13 +41,15 @@ export interface RepoImageRecord {
  * The licences the repository accepts. Anything else is refused, including "All rights reserved",
  * non-commercial and no-derivatives variants, because a shopping site needs commercial reuse and
  * resized copies.
+ *
+ * Share-alike licences (CC BY-SA) are refused on purpose. The site resizes and re-encodes every image to WebP,
+ * which is an adaptation, so share-alike would require each published copy to carry the same licence and
+ * attribution. The site cannot yet guarantee that for each image (see docs/PROGRESS.md, image licence review).
  */
 export const ACCEPTED_LICENCES: Record<string, string> = {
   "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
   "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
   "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
-  "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
   "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
   "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/",
 };

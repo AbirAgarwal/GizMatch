@@ -432,6 +432,7 @@ describe("verified prices cannot be rewritten or removed", () => {
 
   it("the importer may still update an unverified price (history is only frozen once verified)", async () => {
     const db = await fresh();
+    await db.query(`insert into public.prices (product_id, region, currency, amount, price_status, observed_on) select id, 'IN', 'INR', 79900, 'sample', '2026-12-01' from public.products where legacy_id = 'apple-iphone-16'`);
     const rows = await asImporter(
       db,
       "update public.prices set amount = 1234.00 where price_status <> 'verified' and amount is not null returning id"

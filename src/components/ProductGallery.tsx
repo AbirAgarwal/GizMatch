@@ -11,8 +11,10 @@ export function ProductGallery({
   images: ProductImage[];
   productName: string;
 }) {
-  const images = imageList.flatMap((image) => (image.src ? [image.src] : []));
+  const shown = imageList.filter((image): image is ProductImage & { src: string } => Boolean(image.src));
+  const images = shown.map((image) => image.src);
   const [selectedImage, setSelectedImage] = useState(0);
+  const current = shown[selectedImage];
 
   if (images.length === 0) {
     return (

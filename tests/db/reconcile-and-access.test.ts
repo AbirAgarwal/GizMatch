@@ -96,6 +96,7 @@ describe("verified values are protected", () => {
 
   it("the database itself refuses to change a verified price", async () => {
     const { db } = await fresh();
+    await db.query(`insert into public.prices (product_id, region, currency, amount, price_status, observed_on) select id, 'IN', 'INR', 79900, 'sample', '2026-12-01' from public.products where legacy_id = 'apple-iphone-16'`);
     const { rows: src } = await db.query<{ id: string }>("select id from public.sources limit 1");
     await db.query(
       `update public.prices set price_status = 'verified', amount = 79900, source_id = $1

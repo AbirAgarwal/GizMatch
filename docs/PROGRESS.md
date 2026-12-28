@@ -77,6 +77,43 @@ Not done in this batch:
 - Images for the other 30 products: no suitable accepted-licence photo has been imported yet.
 - Browser checks of search, filters, comparison, wishlist, questionnaire and mobile layout beyond the product page and homepage.
 
+## Data cleanup, image licence review and customer checks (this batch)
+
+Data cleanup (source files in src/data/products):
+- 23 starting prices with no verified status were set to null, with priceStatus "unavailable". Variant prices in those records were set to null as well.
+- 12 retailer entries were removed. Each carried a score, a review count, a last-verified date and a product-page URL that could not be confirmed. Retailer links now fall back to a search link, which does not claim a particular listing.
+- The validator now accepts a null variant price only when the product's price status is unavailable. Any price that is present must still be valid.
+- Public output is unchanged: the public projection and the output guard already hid these values.
+
+Image licence review (the iPhone 16 image, removed):
+- Source: Wikimedia Commons, File:About_iPhone_16_Ultramarine.jpg. Creator: メイド理世 (credited as "Own work"). Licence: CC BY-SA 4.0. Commons states attribution is required.
+- Resizing and re-encoding to WebP is an adaptation, so share-alike would apply to each published copy.
+- The site did not display any credit, licence or source for product images, so the attribution condition was not met.
+- Outcome: the file and its record were removed. Share-alike licences are refused by the registry (lib/repo-images.ts). The product gallery now shows the photographer, licence and source under any image that has them. No image is currently registered, so this caption is not yet exercised on a live image.
+- Coverage: 0 repository images. All 31 products use the text fallback.
+
+Customer-facing checks (browser, desktop unless stated):
+- Search: suggestions appear as you type; results page lists matches; the verified-rating filter gives a clear empty state; reset clears it; sorting changes the order.
+- Comparison: adding two products works; the compare page shows differences.
+  - Fixed: a "Best value on price" badge appeared on the first product when no price was verified.
+  - Fixed: when two products tied on a value, only the first was marked "Best". Ties now mark neither.
+- Wishlist: saving a product updates the button; the item still shows after a fresh page load.
+- Questionnaire: all eight questions can be answered, skipped where optional, and changed.
+- Recommendations: fixed. Previously, every budget returned "No matches", because budget matching needs verified prices and none exist. The budget is now not applied in that case, and the result says so. Three matches are returned with reasons.
+- Variant selection (product page): fixed. Variants were a display list with no selection and no variant-specific retailer link. They are now selectable. The selected variant's retailer links search for that variant.
+  - Fixed: the search text repeated the model (for example "Google Pixel 9 Pixel 9 ..."). It no longer does.
+- Mobile (375 px): product page header, search, breadcrumb and price card lay out correctly.
+
+Known open issues (not fixed in this batch):
+- Matching ranks products that fall outside the stated screen-size preference, and the first result can be one of them (it lists this as a weakness). The scoring weights need review.
+- The compare tray truncates product names on mobile.
+- Analytics writes return 503 in this environment because no database is configured. This is expected locally.
+- Not browser-tested: category-page filters, removing a product from comparison, related products, dark mode, retailer link destinations (not opened, to avoid external visits).
+
+Catalogue expansion: not done in this batch. The Pixel 8a, Galaxy S24 and Nothing Phone (2a) are still not imported. Their exact variants and specifications could not be verified from accessible sources in this session.
+
+Verification (this batch): typecheck passes; 33 test files, 570 tests passed, 1 skipped (the PostgreSQL lock test, which needs a database URL); clean production build passes the output check with 369 files and no forbidden material.
+
 ## Verification run on this phase
 
 - `npx tsc --noEmit`: passes.
