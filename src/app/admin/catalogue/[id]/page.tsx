@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/server/admin-guard";
 import { getCatalogueProduct, getProductSpecs } from "@/server/catalogue-admin";
@@ -24,6 +25,7 @@ export default async function AdminProductPage({ params }: { params: Promise<{ i
       <header>
         <p className="text-sm text-muted">{product.brandName} · {product.categoryName} · {product.slug}</p>
         <h1 className="text-2xl font-extrabold tracking-tight">{product.name}</h1>
+        <p className="mt-2"><Link href={`/admin/catalogue/${product.id}/preview`} className="text-sm font-semibold text-accent underline">Preview as published</Link></p>
         <p className="mt-1 text-sm text-muted">Source: {product.sourceName}{product.sourceUrl ? ` (${product.sourceUrl})` : ""}</p>
       </header>
 
