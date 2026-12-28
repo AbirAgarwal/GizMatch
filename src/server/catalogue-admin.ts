@@ -38,6 +38,8 @@ function translate(error: unknown): never {
   }
   if (code === "23503") throw new CatalogueError("invalid_reference", "A referenced record does not exist.");
   if (code === "23514") throw new CatalogueError("validation", "The change does not meet the catalogue rules.");
+  // Raised by the specification trigger: a value of the wrong type, or a field from another category.
+  if (code === "P0001") throw new CatalogueError("validation", "A specification does not match this product category or its value type.");
   throw error;
 }
 
@@ -457,4 +459,111 @@ export async function upsertRetailer(db: Queryable, input: { id: string; name: s
   } catch (error) {
     return translate(error);
   }
+}
+
+/**
+ * Replaces a product's specification values for the fields given. A null value removes the stored value, which
+ * means "unknown". Type and category rules are enforced by the database, and a refusal is reported as a safe error.
+ */
+export async function setProductSpecs(
+  db: Queryable,
+  productId: string,
+  categoryId: string,
+  values: Record<string, number | string | boolean | null>
+): Promise<void> {
+  try {
+    for (const [key, value] of Object.entries(values)) {
+      if (value === null) {
+        await db.query("delete from public.product_specs where product_id = $1 and spec_key = $2", [productId, key]);
+        continue;
+      }
+      const isNumber = typeof value === "number";
+      const isBoolean = typeof value === "boolean";
+      await db.query(
+        `insert into public.product_specs (product_id, category_id, spec_key, value_number, value_text, value_boolean)
+         values ($1, $2, $3, $4, $5, $6)
+         on conflict (product_id, spec_key) do update
+           set value_number = excluded.value_number, value_text = excluded.value_text, value_boolean = excluded.value_boolean`,
+        [
+          productId,
+          categoryId,
+          key,
+          isNumber ? value : null,
+          !isNumber && !isBoolean ? value : null,
+          isBoolean ? value : null,
+        ]
+      );
+    }
+  } catch (error) {
+    return translate(error);
+  }
+}
+
+/** Reads a product's stored specification values as plain JSON values. Unknown fields are simply absent. */
+export async function getProductSpecs(db: Queryable, productId: string): Promise<Record<string, number | string | boolean>> {
+  const { rows } = await db.query<{ spec_key: string; value_number: string | null; value_text: string | null; value_boolean: boolean | null }>(
+    "select spec_key, value_number, value_text, value_boolean from public.product_specs where product_id = $1",
+    [productId]
+  );
+  const out: Record<string, number | string | boolean> = {};
+  for (const r of rows) {
+    if (r.value_number !== null) out[r.spec_key] = Number(r.value_number);
+    else if (r.value_text !== null) out[r.spec_key] = r.value_text;
+    else if (r.value_boolean !== null) out[r.spec_key] = r.value_boolean;
+  }
+  return out;
+}
+
+/**
+ * Creates an unpublished copy of a product to use as a starting template. Copies the descriptive fields, the
+ * specifications and the live variants. Retailer links and prices are NOT copied: they belong to the exact
+ * variant they were sourced for, and a copy must not inherit them. The copy is always a draft.
+ */
+export async function duplicateProduct(
+  db: Queryable,
+  sourceId: string,
+  input: { slug: string; name: string; model: string },
+  today: string
+): Promise<string | null> {
+  const detail = await getCatalogueProduct(db, sourceId);
+  if (!detail) return null;
+  const specs = await getProductSpecs(db, sourceId);
+  const p = detail.product;
+  if (!p.sourceUrl) throw new CatalogueError("validation", "This product has no source link, so it cannot be copied until a source is added.");
+  const newId = await createProduct(
+    db,
+    {
+      slug: input.slug,
+      brandId: p.brandId,
+      categoryId: p.categoryId,
+      name: input.name,
+      model: input.model,
+      overview: p.overview,
+      status: "unknown",
+      launchedOn: p.launchedOn,
+      announcedOn: p.announcedOn,
+      releaseRegion: p.releaseRegion,
+      publicationStatus: "draft",
+      sourceName: `Template copied from ${p.name}. Verify every field before publishing.`,
+      sourceUrl: p.sourceUrl,
+    },
+    today
+  );
+  for (const v of detail.variants.filter((x) => !x.retiredAt)) {
+    await createVariant(db, newId, {
+      label: v.label,
+      ramGb: v.ramGb,
+      storageGb: v.storageGb,
+      colour: v.colour,
+      processor: v.processor,
+      gpu: v.gpu,
+      connectivity: v.connectivity,
+      caseSizeMm: v.caseSizeMm,
+      marketCode: v.marketCode,
+    });
+  }
+  if (Object.keys(specs).length > 0) {
+    await setProductSpecs(db, newId, p.categoryId, specs);
+  }
+  return newId;
 }

@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/server/admin-guard";
-import { getCatalogueProduct } from "@/server/catalogue-admin";
+import { getCatalogueProduct, getProductSpecs } from "@/server/catalogue-admin";
 import { ListingForm, ListingRow, PriceForm, ProductEditForm, VariantForm } from "@/components/admin/CatalogueForms";
+import { SmartphoneSpecForm } from "@/components/admin/SpecForm";
+import { ArchiveProductControl, DuplicateProductForm } from "@/components/admin/ProductLifecycle";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Edit product" };
@@ -15,6 +17,7 @@ export default async function AdminProductPage({ params }: { params: Promise<{ i
   const detail = await getCatalogueProduct(admin.db, id);
   if (!detail) notFound();
   const { product, variants, retailers } = detail;
+  const specs = product.categoryId === "smartphones" ? await getProductSpecs(admin.db, product.id) : null;
 
   return (
     <div className="grid gap-8">
@@ -27,6 +30,25 @@ export default async function AdminProductPage({ params }: { params: Promise<{ i
       <Section title="Product details">
         <ProductEditForm productId={product.id} product={product} />
       </Section>
+
+      <Section title="Template and archive">
+        <div className="grid gap-6">
+          <DuplicateProductForm productId={product.id} productName={product.name} />
+          {product.publicationStatus !== "archived" && (
+            <ArchiveProductControl
+              productId={product.id}
+              productName={product.name}
+              product={{ name: product.name, model: product.model, overview: product.overview, status: product.status, launchedOn: product.launchedOn, announcedOn: product.announcedOn, releaseRegion: product.releaseRegion }}
+            />
+          )}
+        </div>
+      </Section>
+
+      {specs && (
+        <Section title="Specifications (smartphone)">
+          <SmartphoneSpecForm productId={product.id} values={specs} />
+        </Section>
+      )}
 
       <Section title={`Exact variants (${variants.filter((v) => !v.retiredAt).length} active)`}>
         <div className="grid gap-6">
