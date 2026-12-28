@@ -7,6 +7,9 @@ import { fieldProvenance, sourceFieldsFor, type SourceType } from "@/lib/source-
 import { ListingForm, ListingRow, PriceForm, ProductEditForm, VariantForm } from "@/components/admin/CatalogueForms";
 import { SmartphoneSpecForm } from "@/components/admin/SpecForm";
 import { ArchiveProductControl, DuplicateProductForm } from "@/components/admin/ProductLifecycle";
+import { ImageManager } from "@/components/admin/ImageManager";
+import { repoImageRecords } from "@/lib/repo-images";
+import reviewLogRecords from "@/data/image-review-log.json";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Edit product" };
@@ -52,6 +55,15 @@ export default async function AdminProductPage({ params }: { params: Promise<{ i
 
       <Section title="Sources and verification">
         <SourceManager productId={product.id} fields={fields} sources={sources} provenance={provenance} summary={summary} />
+      </Section>
+
+      <Section title="Images">
+        <ImageManager
+          catalogueId={product.id}
+          productId={product.slug}
+          images={repoImageRecords().filter((r) => r.productId === product.slug).map((r) => ({ file: r.file, alt: r.alt, creator: r.creator, license: r.license, attribution: r.attribution, sourceUrl: r.sourceUrl }))}
+          reviews={(reviewLogRecords as { proposalId: string; productId: string; status: "pending" | "rejected"; summary: string; recordedOn: string }[]).filter((r) => r.productId === product.slug)}
+        />
       </Section>
 
       <Section title="Template and archive">

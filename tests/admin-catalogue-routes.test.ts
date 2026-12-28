@@ -4,6 +4,7 @@ import { POST as duplicate } from "@/app/api/admin/catalogue/[id]/duplicate/rout
 import { PATCH as patchProduct } from "@/app/api/admin/catalogue/[id]/route";
 import { POST as addSource } from "@/app/api/admin/catalogue/[id]/sources/route";
 import { PATCH as patchSource, DELETE as deleteSource } from "@/app/api/admin/catalogue/[id]/sources/[position]/route";
+import { POST as imageProposal } from "@/app/api/admin/catalogue/[id]/image-proposals/route";
 
 /**
  * Server-side authorisation for the product write routes. These run without a session cookie, so they must be refused
@@ -64,5 +65,21 @@ describe("unauthenticated and cross-origin source writes", () => {
   it("refuses a source write from another origin", async () => {
     expect((await addSource(req("POST", body, { origin: "https://evil.example" }), ctx)).status).toBe(403);
     expect((await deleteSource(req("DELETE", undefined, { origin: "https://evil.example" }), srcCtx)).status).toBe(403);
+  });
+});
+
+describe("image proposal route", () => {
+  const add = { kind: "add", imageUrl: "https://upload.wikimedia.org/a/b.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:B.jpg", creator: "A Creator", license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", attribution: "B by A Creator, CC0", alt: "A phone photo", verifiedOn: "2026-12-27", evidenceNote: "Shown on the Commons page" };
+
+  it("refuses a proposal with no session", async () => {
+    expect((await imageProposal(req("POST", add, { origin: SITE }), ctx)).status).toBe(401);
+  });
+
+  it("refuses a proposal from another origin", async () => {
+    expect((await imageProposal(req("POST", add, { origin: "https://evil.example" }), ctx)).status).toBe(403);
+  });
+
+  it("refuses a proposal with no origin header", async () => {
+    expect((await imageProposal(req("POST", add), ctx)).status).toBe(403);
   });
 });
