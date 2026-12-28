@@ -108,20 +108,34 @@
     ]
   },
   {
-    "variants": [],
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
     "keywords": [],
     "keyFeatures": [],
     "pros": [],
     "cons": [],
     "startingPriceINR": null,
     "priceStatus": "unavailable",
-    "announcedOn": null,
+    "announcedOn": "2024-01-17",
     "releaseRegion": null,
     "popularityRank": null,
     "verifiedRating": null,
     "categoryId": "smartphones",
-    "retailerIds": [],
-    "dataCompiledOn": "2026-12-21",
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "dataCompiledOn": "2026-12-28",
     "id": "samsung-galaxy-s24",
     "slug": "samsung-galaxy-s24",
     "name": "Samsung Galaxy S24",
@@ -129,19 +143,19 @@
     "model": "Galaxy S24",
     "launchedOn": "2024-01-31",
     "status": "discontinued",
-    "overview": "Samsung Galaxy S24 Android flagship released 31 January 2024. Infobox lists 8 GB RAM, 128/256 GB storage, a 4000 mAh battery and 168 g weight. Chipset depends on region.",
+    "overview": "Samsung Galaxy S24 Android flagship, announced 17 January 2024 and released 31 January 2024. The processor depends on the market: Snapdragon 8 Gen 3 in North America and East Asia, Exynos 2400 elsewhere.",
     "specs": {
-      "display_in": null,
-      "display_type": null,
-      "refresh_hz": null,
-      "processor": "Region-dependent (Qualcomm Snapdragon 8 Gen 3 or Exynos)",
+      "display_in": 6.2,
+      "display_type": "Dynamic AMOLED 2X",
+      "refresh_hz": 120,
+      "processor": "Qualcomm Snapdragon 8 Gen 3 or Samsung Exynos 2400 (region-dependent)",
       "processor_family": null,
       "ram_gb": 8,
       "storage_gb": 128,
       "main_camera_mp": null,
       "battery_mah": 4000,
-      "charging_w": null,
-      "wireless_charging": null,
+      "charging_w": 25,
+      "wireless_charging": true,
       "has_5g": true,
       "os": "Android",
       "weight_g": 168,
@@ -149,15 +163,15 @@
       "ip_rating": null
     },
     "source": {
-      "name": "Wikipedia (Samsung Galaxy S24 infobox)",
+      "name": "Wikipedia (Samsung Galaxy S24)",
       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24"
     },
     "sources": [
       {
-        "covers": "release date and specifications (infobox)",
+        "covers": "launch dates, chipset, display, battery, charging, dimensions",
         "title": "Wikipedia: Samsung Galaxy S24",
         "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24",
-        "checkedOn": "2026-12-21"
+        "checkedOn": "2026-12-28"
       }
     ]
   },

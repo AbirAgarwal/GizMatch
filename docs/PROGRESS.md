@@ -114,6 +114,38 @@ Catalogue expansion: not done in this batch. The Pixel 8a, Galaxy S24 and Nothin
 
 Verification (this batch): typecheck passes; 33 test files, 570 tests passed, 1 skipped (the PostgreSQL lock test, which needs a database URL); clean production build passes the output check with 369 files and no forbidden material.
 
+## Customer bug fixes, phone additions and attribution test (this batch)
+
+Recommendations:
+- A stated screen-size preference is now an eligibility rule, not a weighted score. A phone outside the size range is excluded, and so is one whose size is not in the data. Previously such a phone could be ranked first.
+- The result says how many products were left out and why. If none match, the result refuses with a clear message.
+- Tests: tests/recommend-constraints.test.ts (7 tests).
+
+Comparison tray (mobile): product names wrap onto further lines instead of being truncated or scrolled out of view. Removing a product was browser-tested (3 to 2).
+
+Product gallery: the attribution caption (photographer, licence link, source link) was missing from the component. It is now rendered under the main image when a credit or licence is recorded. It is tested with a fixture (tests/product-gallery-attribution.test.ts). No image is published as part of this test.
+
+Catalogue additions (published catalogue: 31 to 33 products):
+- Galaxy S24 (existing record, updated). Source: Wikipedia, checked 2026-12-28. Announced 17 Jan 2024, released 31 Jan 2024. Display 6.2 in, 120 Hz. Chip depends on region (Snapdragon 8 Gen 3 or Exynos 2400). Variants: 8 GB / 128 GB and 8 GB / 256 GB. Conflict: the article gives 512 GB for the S24 in its memory table but not in its infobox, so 512 GB is not listed. Weight 168 g conflicts with 162 g in the lineup table; 168 g is used. Battery 4000 mAh, 25 W.
+- Google Pixel 8a (new). Source: Wikipedia, checked 2026-12-28. Announced 7 May 2024, released 14 May 2024. Tensor G3, 6.1 in OLED, 8 GB, 128 or 256 GB, 18 W, IP67. The battery is not stored: the only figure found (4492 mAh) is unsourced in the article, and another search result gave 4404 mAh. Google's official spec page (store.google.com) is script-only, so it could not be read.
+- Nothing Phone (2a) (new). Source: Wikipedia, checked 2026-12-28. Announced 5 Mar 2024, released 12 Mar 2024. Dimensity 7200 Pro, 6.7 in AMOLED, 120 Hz, 5000 mAh, 45 W. Variants: 8 GB / 128 GB, 8 GB / 256 GB, 12 GB / 256 GB. The Phone (2a) Plus is a different product and is not included.
+- All three have null prices (status unavailable) and link to the four existing retailers as search links only.
+
+Tests updated for the new count (33 published, 36 total including three archived): launch-eligibility, public-reader, rls-storage.
+
+Build note: the production build reads the published catalogue from Supabase when CATALOG_SOURCE is not set. The live Supabase project still has 31 products, so these three products appear on the public site only after an import into the production database. That import has not been run and needs approval. Local verification was done with CATALOG_SOURCE=json.
+
+Browser checks (local production build with the JSON catalogue, desktop):
+- The three new product pages return 200 and show "Price not verified" with variants and search links.
+- Dark mode toggles.
+- Comparison removal: 3 to 2 products.
+- Brand filter on /smartphones: 16 to 4 Samsung products.
+- Not done in this batch: related-product behaviour beyond the heading check, retailer destinations (not opened), mobile tray visual check after the wrap change.
+
+Not done in this batch:
+- Laptops, tablets, smartwatches, headphones/earbuds, and gaming/peripherals: not researched. No new products in those categories.
+- Product images: no suitable CC0, public-domain or CC BY image was searched for or verified. Image count is 0.
+
 ## Verification run on this phase
 
 - `npx tsc --noEmit`: passes.

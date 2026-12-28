@@ -34,6 +34,28 @@ export function ProductGallery({
         />
       </div>
 
+      {current && (current.credit || current.license || current.sourceUrl) && (
+        <p className="mt-2 text-xs text-muted">
+          {current.credit && <>Photo: {current.credit}</>}
+          {current.license && (
+            <>
+              {" · "}
+              {current.licenseUrl ? (
+                <a href={current.licenseUrl} rel="license noopener noreferrer" target="_blank" className="underline">{current.license}</a>
+              ) : (
+                current.license
+              )}
+            </>
+          )}
+          {current.sourceUrl && (
+            <>
+              {" · "}
+              <a href={current.sourceUrl} rel="noopener noreferrer" target="_blank" className="underline">Source</a>
+            </>
+          )}
+        </p>
+      )}
+
       <div className="mt-3 grid grid-cols-3 gap-3">
         {images.map((image, index) => (
           <button

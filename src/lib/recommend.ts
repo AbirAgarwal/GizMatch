@@ -45,6 +45,38 @@ function missing(label: string): Eval {
   return { score: 0, weakness: `${label} is not listed in our dataset, so it cannot be confirmed` };
 }
 
+/** Whether a display size (inches) is in the range the visitor asked for. */
+export function screenMatches(screen: string, size: number): boolean {
+  return screen === "compact" ? size < 6.2 : screen === "medium" ? size >= 6.2 && size <= 6.5 : size > 6.5;
+}
+
+/**
+ * Explicit visitor constraints. Each is an eligibility rule, not a weighted preference: a product that fails it,
+ * or whose data cannot confirm it, is not shown. A product is never ranked up for a constraint it does not meet.
+ */
+export interface ExplicitCheck {
+  label: string;
+  check: (p: Product) => "pass" | "fail" | "unknown";
+}
+
+export function explicitChecks(categoryId: CategoryId, a: Answers): ExplicitCheck[] {
+  const out: ExplicitCheck[] = [];
+  if (categoryId === "smartphones") {
+    const screen = get(a, "screen");
+    if (screen) {
+      out.push({
+        label: "screen size",
+        check: (p) => {
+          const size = num(p, "display_in");
+          if (size === undefined) return "unknown";
+          return screenMatches(screen, size) ? "pass" : "fail";
+        },
+      });
+    }
+  }
+  return out;
+}
+
 // ---- Criteria by category -------------------------------------------------
 
 function smartphoneCriteria(a: Answers): Criterion[] {
@@ -106,7 +138,7 @@ function smartphoneCriteria(a: Answers): Criterion[] {
     out.push({ weight: 1.5, test: (p) => {
       const size = num(p, "display_in");
       if (size === undefined) return missing("Screen size");
-      const ok = screen === "compact" ? size < 6.2 : screen === "medium" ? size >= 6.2 && size <= 6.5 : size > 6.5;
+      const ok = screenMatches(screen, size);
       return {
         score: ok ? 1 : 0.3,
         why: ok ? `${size}-inch screen in the size range you prefer` : undefined,
@@ -683,18 +715,29 @@ export function recommend(categoryId: CategoryId, answers: Answers, products: Pr
   const pricedCount = inCategory.filter((p) => hasVerifiedPrice(p)).length;
   const budgetChecked = Number.isFinite(budgetMax) && pricedCount > 0;
   const budgetNotApplied = Number.isFinite(budgetMax) && pricedCount === 0;
-  const candidates = inCategory.filter(
+  const afterBudget = inCategory.filter(
     (p) =>
       !budgetChecked ||
       (p.startingPriceINR !== null && p.startingPriceINR <= budgetMax)
   );
-  if (candidates.length === 0) {
+  if (afterBudget.length === 0) {
     return {
       ok: false,
       message: `No ${categoryId} in our catalogue start at or below your budget. Try a higher budget or browse the category directly.`,
       results: [],
     };
   }
+  // Explicit constraints are eligibility rules. Unknown data fails them too, because the visitor asked for it.
+  const checks = explicitChecks(categoryId, answers);
+  const candidates = afterBudget.filter((p) => checks.every((c) => c.check(p) === "pass"));
+  if (candidates.length === 0) {
+    return {
+      ok: false,
+      message: `No ${categoryId} in our catalogue match your ${checks.map((c) => c.label).join(" and ")} preference. Try a different preference or browse the category directly.`,
+      results: [],
+    };
+  }
+  const excludedByConstraint = afterBudget.length - candidates.length;
   const criteria = buildCriteria(categoryId, answers);
   if (budgetChecked && budgetMax > 0) {
     // Value within the stated budget: products well under the ceiling score higher. Only a
@@ -719,6 +762,9 @@ export function recommend(categoryId: CategoryId, answers: Answers, products: Pr
     .sort((a, b) => b.matchPercent - a.matchPercent || popularity(products, a.productId) - popularity(products, b.productId));
   const top = scored.slice(0, 3);
   const notes: string[] = [];
+  if (excludedByConstraint > 0) {
+    notes.push(`${excludedByConstraint} ${excludedByConstraint === 1 ? "product was" : "products were"} left out because ${excludedByConstraint === 1 ? "it does" : "they do"} not match your ${checks.map((c) => c.label).join(" and ")} preference or the data cannot confirm it.`);
+  }
   if (budgetNotApplied) {
     notes.push(`Your budget was not applied: verified prices are not published for ${categoryId} yet. These matches are ranked on specifications only.`);
   }

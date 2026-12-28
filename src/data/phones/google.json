@@ -52,5 +52,88 @@
         "checkedOn": "2026-12-21"
       }
     ]
+  },
+  {
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "keywords": [
+      "pixel 8a",
+      "google pixel 8a",
+      "tensor g3"
+    ],
+    "keyFeatures": [
+      "Google Tensor G3",
+      "6.1-inch OLED, up to 120 Hz",
+      "IP67 water and dust resistance",
+      "Qi wireless charging"
+    ],
+    "pros": [
+      "Compact size",
+      "IP67 rating"
+    ],
+    "cons": [
+      "Battery capacity not confirmed in our sources",
+      "Wired charging up to 18 W"
+    ],
+    "startingPriceINR": null,
+    "priceStatus": "unavailable",
+    "announcedOn": "2024-05-07",
+    "releaseRegion": null,
+    "popularityRank": null,
+    "verifiedRating": null,
+    "categoryId": "smartphones",
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "id": "google-pixel-8a",
+    "slug": "google-pixel-8a",
+    "name": "Google Pixel 8a",
+    "brandId": "google",
+    "model": "Pixel 8a",
+    "launchedOn": "2024-05-14",
+    "status": "discontinued",
+    "overview": "Google Pixel 8a Android phone, announced 7 May 2024 and released 14 May 2024. It has the Google Tensor G3 chip, a 6.1-inch OLED display and IP67 water and dust resistance.",
+    "specs": {
+      "display_in": 6.1,
+      "display_type": "OLED",
+      "refresh_hz": 120,
+      "processor": "Google Tensor G3",
+      "processor_family": "Tensor",
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "main_camera_mp": 64,
+      "battery_mah": null,
+      "charging_w": 18,
+      "wireless_charging": true,
+      "has_5g": true,
+      "os": "Android",
+      "weight_g": 188,
+      "dimensions_mm": "152.1 x 72.7 x 8.9",
+      "ip_rating": "IP67"
+    },
+    "source": {
+      "name": "Wikipedia (Pixel 8a)",
+      "url": "https://en.wikipedia.org/wiki/Pixel_8a"
+    },
+    "sources": [
+      {
+        "covers": "announcement and release dates, chipset, memory, display, charging, dimensions, weight",
+        "title": "Wikipedia: Pixel 8a",
+        "url": "https://en.wikipedia.org/wiki/Pixel_8a",
+        "checkedOn": "2026-12-28"
+      }
+    ]
   }
 ]

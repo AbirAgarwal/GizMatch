@@ -52,5 +52,93 @@
         "checkedOn": "2026-12-21"
       }
     ]
+  },
+  {
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      },
+      {
+        "label": "12 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "keywords": [
+      "nothing phone 2a",
+      "phone 2a",
+      "dimensity 7200 pro",
+      "glyph"
+    ],
+    "keyFeatures": [
+      "MediaTek Dimensity 7200 Pro",
+      "6.7-inch AMOLED, 120 Hz",
+      "5000 mAh battery with 45 W charging",
+      "Glyph interface"
+    ],
+    "pros": [
+      "Large 120 Hz AMOLED display",
+      "Fast wired charging"
+    ],
+    "cons": [
+      "No wireless charging",
+      "Heavier at 190 g"
+    ],
+    "startingPriceINR": null,
+    "priceStatus": "unavailable",
+    "announcedOn": "2024-03-05",
+    "releaseRegion": null,
+    "popularityRank": null,
+    "verifiedRating": null,
+    "categoryId": "smartphones",
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "id": "nothing-phone-2a",
+    "slug": "nothing-phone-2a",
+    "name": "Nothing Phone (2a)",
+    "brandId": "nothing",
+    "model": "Phone (2a)",
+    "launchedOn": "2024-03-12",
+    "status": "unknown",
+    "overview": "Nothing Phone (2a), announced 5 March 2024 and released 12 March 2024. It has the MediaTek Dimensity 7200 Pro, a 6.7-inch AMOLED display at 120 Hz, a 5000 mAh battery and 45 W wired charging.",
+    "specs": {
+      "display_in": 6.7,
+      "display_type": "AMOLED",
+      "refresh_hz": 120,
+      "processor": "MediaTek Dimensity 7200 Pro",
+      "processor_family": "MediaTek",
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "main_camera_mp": null,
+      "battery_mah": 5000,
+      "charging_w": 45,
+      "wireless_charging": false,
+      "has_5g": true,
+      "os": "Android",
+      "weight_g": 190,
+      "dimensions_mm": null,
+      "ip_rating": null
+    },
+    "source": {
+      "name": "Wikipedia (Nothing Phone (2a))",
+      "url": "https://en.wikipedia.org/wiki/Nothing_Phone_2a"
+    },
+    "sources": [
+      {
+        "covers": "announcement and release dates, chipset, memory configurations, display, battery, charging, weight",
+        "title": "Wikipedia: Nothing Phone 2a",
+        "url": "https://en.wikipedia.org/wiki/Nothing_Phone_2a",
+        "checkedOn": "2026-12-28"
+      }
+    ]
   }
 ]
