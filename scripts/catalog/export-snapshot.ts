@@ -17,19 +17,13 @@ import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import type { Brand, Category, Product, Retailer } from "../../src/types";
 import { publicLeaks, publicProduct } from "../../src/lib/public-catalogue";
+import { assertSnapshot, type CatalogSnapshot } from "../../src/lib/catalog-snapshot";
+export { assertSnapshot, type CatalogSnapshot };
 import { loadLocalEnv, supabaseOrigin } from "./db";
 import { loadValidatedCatalog } from "./model";
 
 export const SNAPSHOT_PATH = path.join(process.cwd(), "src", "generated", "catalog.snapshot.json");
 
-export interface CatalogSnapshot {
-  source: "supabase" | "json";
-  generatedAt: string;
-  brands: Brand[];
-  categories: Category[];
-  retailers: Retailer[];
-  products: Product[];
-}
 
 interface DbCategory {
   id: string;
@@ -103,34 +97,6 @@ export function snapshotFromJson(): CatalogSnapshot {
 }
 
 /** Structural checks on the snapshot. A failure stops the build. */
-export function assertSnapshot(snapshot: CatalogSnapshot): void {
-  if (snapshot.products.length === 0) throw new Error("Catalogue snapshot has no products");
-  if (snapshot.brands.length === 0 || snapshot.categories.length === 0 || snapshot.retailers.length === 0) {
-    throw new Error("Catalogue snapshot is missing brands, categories or retailers");
-  }
-  const brands = new Set(snapshot.brands.map((b) => b.id));
-  const categories = new Set(snapshot.categories.map((c) => c.id));
-  const retailers = new Set(snapshot.retailers.map((r) => r.id));
-  const ids = new Set<string>();
-  const slugs = new Set<string>();
-  for (const p of snapshot.products) {
-    const leaks = publicLeaks(p);
-    if (leaks.length) throw new Error(`Snapshot is not public-safe: ${leaks.join("; ")}`);
-    if (ids.has(p.id) || slugs.has(p.slug)) throw new Error(`Duplicate product in snapshot: ${p.id}`);
-    ids.add(p.id);
-    slugs.add(p.slug);
-    if (!brands.has(p.brandId)) throw new Error(`Product ${p.id} references unknown brand ${p.brandId}`);
-    if (!categories.has(p.categoryId)) throw new Error(`Product ${p.id} references unknown category ${p.categoryId}`);
-    for (const r of p.retailerIds) {
-      if (!retailers.has(r)) throw new Error(`Product ${p.id} references unknown retailer ${r}`);
-    }
-    for (const image of p.images) {
-      if (image.reviewStatus === "approved" && !image.src) {
-        throw new Error(`Approved image for ${p.id} has no address`);
-      }
-    }
-  }
-}
 
 async function main() {
   loadLocalEnv(".env.supabase.local");

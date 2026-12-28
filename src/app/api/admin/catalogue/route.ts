@@ -5,6 +5,7 @@ import { recordAudit } from "@/server/admin-auth";
 import { CatalogueError, createProduct, listCatalogueProducts, upsertRetailer } from "@/server/catalogue-admin";
 import { validateProduct } from "@/lib/catalogue-validation";
 import { istDateString } from "@/lib/date-range";
+import { publishCatalogueChange } from "@/server/catalogue-revalidate";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -44,6 +45,7 @@ export async function POST(request: Request) {
       if (typeof body.name !== "string" || body.name.trim().length < 2 || body.name.length > 120) return fail("Retailer name must be 2 to 120 characters.");
       await upsertRetailer(admin.db, { id: body.id, name: body.name.trim(), homepage: String(body.homepage ?? "") });
       await recordAudit(admin.db, admin.admin.id, "catalogue.retailer.upsert", body.id, {});
+      publishCatalogueChange();
       return NextResponse.json({ ok: true });
     }
 
@@ -69,6 +71,7 @@ export async function POST(request: Request) {
         istDateString(new Date(admin.nowMs))
       );
       await recordAudit(admin.db, admin.admin.id, "catalogue.product.create", id, { status: input.value.publicationStatus });
+      publishCatalogueChange();
       return NextResponse.json({ ok: true, id }, { status: 201 });
     }
 

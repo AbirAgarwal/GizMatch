@@ -5,6 +5,7 @@ import { recordAudit } from "@/server/admin-auth";
 import { getCatalogueProduct, updateProductCore } from "@/server/catalogue-admin";
 import { validateProduct } from "@/lib/catalogue-validation";
 import { badRequest, catalogueFailure, guardCatalogueWrite, UUID } from "@/server/catalogue-api";
+import { publishCatalogueChange } from "@/server/catalogue-revalidate";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -45,6 +46,7 @@ export async function PATCH(request: Request, { params }: Ctx) {
     await recordAudit(guard.admin.db, guard.admin.admin.id, "catalogue.product.update", id, {
       publicationStatus: input.value.publicationStatus,
     });
+    publishCatalogueChange();
     return NextResponse.json({ ok: true });
   } catch (error) {
     return catalogueFailure(error);

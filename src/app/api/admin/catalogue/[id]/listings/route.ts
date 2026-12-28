@@ -4,6 +4,7 @@ import { recordAudit } from "@/server/admin-auth";
 import { addListing, updateListing, deleteListing } from "@/server/catalogue-admin";
 import { validateListing, validateProductUrl } from "@/lib/catalogue-validation";
 import { badRequest, catalogueFailure, guardCatalogueWrite, UUID } from "@/server/catalogue-api";
+import { publishCatalogueChange } from "@/server/catalogue-revalidate";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -32,6 +33,7 @@ export async function POST(request: Request, { params }: Ctx) {
   try {
     const listingId = await addListing(guard.admin.db, id, body.variantId, input.value);
     await recordAudit(guard.admin.db, guard.admin.admin.id, "catalogue.listing.create", listingId, { productId: id, variantId: body.variantId });
+    publishCatalogueChange();
     return NextResponse.json({ ok: true, id: listingId }, { status: 201 });
   } catch (error) {
     return catalogueFailure(error);
@@ -64,6 +66,7 @@ export async function PATCH(request: Request, { params }: Ctx) {
     });
     if (!updated) return badRequest("Not found.", 404);
     await recordAudit(guard.admin.db, guard.admin.admin.id, "catalogue.listing.update", body.listingId, { productId: id, linkStatus: String(status) });
+    publishCatalogueChange();
     return NextResponse.json({ ok: true });
   } catch (error) {
     return catalogueFailure(error);
@@ -84,6 +87,7 @@ export async function DELETE(request: Request, { params }: Ctx) {
     const removed = await deleteListing(guard.admin.db, id, listingId);
     if (!removed) return badRequest("Not found.", 404);
     await recordAudit(guard.admin.db, guard.admin.admin.id, "catalogue.listing.delete", listingId, { productId: id });
+    publishCatalogueChange();
     return NextResponse.json({ ok: true });
   } catch (error) {
     return catalogueFailure(error);

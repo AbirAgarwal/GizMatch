@@ -5,6 +5,7 @@ import { addPrice } from "@/server/catalogue-admin";
 import { validatePrice } from "@/lib/catalogue-validation";
 import { istDateString } from "@/lib/date-range";
 import { badRequest, catalogueFailure, guardCatalogueWrite, UUID } from "@/server/catalogue-api";
+import { publishCatalogueChange } from "@/server/catalogue-revalidate";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -31,6 +32,7 @@ export async function POST(request: Request, { params }: Ctx) {
   try {
     const priceId = await addPrice(guard.admin.db, id, body.variantId, input.value);
     await recordAudit(guard.admin.db, guard.admin.admin.id, "catalogue.price.create", priceId, { productId: id, variantId: body.variantId });
+    publishCatalogueChange();
     return NextResponse.json({ ok: true, id: priceId }, { status: 201 });
   } catch (error) {
     return catalogueFailure(error);

@@ -4,6 +4,7 @@ import { recordAudit } from "@/server/admin-auth";
 import { categoryOfProduct, retireVariant, updateVariant } from "@/server/catalogue-admin";
 import { validateVariant } from "@/lib/catalogue-validation";
 import { badRequest, catalogueFailure, guardCatalogueWrite, UUID } from "@/server/catalogue-api";
+import { publishCatalogueChange } from "@/server/catalogue-revalidate";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -30,6 +31,7 @@ export async function PATCH(request: Request, { params }: Ctx) {
       const retired = await retireVariant(guard.admin.db, id, variantId);
       if (!retired) return badRequest("Not found, or already retired.", 404);
       await recordAudit(guard.admin.db, guard.admin.admin.id, "catalogue.variant.retire", variantId, { productId: id });
+      publishCatalogueChange();
       return NextResponse.json({ ok: true });
     }
     const category = await categoryOfProduct(guard.admin.db, id);
@@ -39,6 +41,7 @@ export async function PATCH(request: Request, { params }: Ctx) {
     const updated = await updateVariant(guard.admin.db, id, variantId, input.value);
     if (!updated) return badRequest("Not found.", 404);
     await recordAudit(guard.admin.db, guard.admin.admin.id, "catalogue.variant.update", variantId, { productId: id });
+    publishCatalogueChange();
     return NextResponse.json({ ok: true });
   } catch (error) {
     return catalogueFailure(error);

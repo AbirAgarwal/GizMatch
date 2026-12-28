@@ -4,6 +4,7 @@ import { recordAudit } from "@/server/admin-auth";
 import { categoryOfProduct, createVariant } from "@/server/catalogue-admin";
 import { validateVariant } from "@/lib/catalogue-validation";
 import { badRequest, catalogueFailure, guardCatalogueWrite, UUID } from "@/server/catalogue-api";
+import { publishCatalogueChange } from "@/server/catalogue-revalidate";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,6 +28,7 @@ export async function POST(request: Request, { params }: Ctx) {
     if (!input.ok) return badRequest(input.error);
     const variantId = await createVariant(guard.admin.db, id, input.value);
     await recordAudit(guard.admin.db, guard.admin.admin.id, "catalogue.variant.create", variantId, { productId: id });
+    publishCatalogueChange();
     return NextResponse.json({ ok: true, id: variantId }, { status: 201 });
   } catch (error) {
     return catalogueFailure(error);

@@ -46,3 +46,37 @@ export function getDatabase(env: NodeJS.ProcessEnv = process.env): Queryable {
     },
   };
 }
+
+/**
+ * Runs a group of queries as the public reader role (gizmatch_reader), then returns to the login's own role.
+ * Public catalogue reads use this, so row-level security and column grants apply to the public surface
+ * even though the connection itself has broader rights. The client is released afterwards in all cases.
+ */
+export async function withReaderRole<T>(fn: (q: Queryable) => Promise<T>, env: NodeJS.ProcessEnv = process.env): Promise<T> {
+  const url = env.DATABASE_URL?.trim();
+  if (!url) throw new DatabaseNotConfiguredError();
+  const ca = env.DATABASE_CA_CERT?.trim() || undefined;
+  if (!pool) pool = new Pool(connectionConfig(url, ca));
+  const client = await pool.connect();
+  let broken = false;
+  try {
+    await client.query("set role gizmatch_reader");
+    try {
+      return await fn({
+        async query<R>(text: string, params?: unknown[]) {
+          const result = await client.query(text, params as unknown[]);
+          return { rows: result.rows as R[] };
+        },
+      });
+    } finally {
+      await client.query("reset role").catch(() => {
+        broken = true;
+      });
+    }
+  } catch (error) {
+    broken = true;
+    throw error;
+  } finally {
+    client.release(broken);
+  }
+}
