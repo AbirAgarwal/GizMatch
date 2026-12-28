@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { scanStaticOutput, type OutputFile } from "../scripts/catalog/static-output";
+import { repoImageRecords } from "../src/lib/repo-images";
 
 /** Text that is clean on its own. Each test adds one forbidden thing, so a failure names its cause. */
 const CLEAN: OutputFile = { path: "index.html", text: "<html><body>GizMatch</body></html>" };
@@ -147,6 +148,18 @@ describe("the build output contains none of the forbidden material", () => {
       if (p.priceStatus === "verified" && p.startingPriceINR !== null) verified.push(p.startingPriceINR);
       for (const v of p.variants) if (p.priceStatus === "verified" && v.priceINR !== null) verified.push(v.priceINR);
     }
-    expect(scanStaticOutput(roots.flatMap((r) => readOut(r)), verified)).toEqual([]);
+    const allowed = repoImageRecords().map((r) => `catalogue-images/${r.file}`);
+    expect(scanStaticOutput(roots.flatMap((r) => readOut(r)), verified, allowed)).toEqual([]);
+  });
+});
+
+describe("repository images in the build output", () => {
+  it("refuses an image outside branding/ that the registry does not list", () => {
+    const violations = scanStaticOutput([{ path: "catalogue-images/unlisted.webp", text: null }], [], []);
+    expect(violations.join(" ")).toMatch(/image outside branding/);
+  });
+  it("allows an image the registry lists", () => {
+    const violations = scanStaticOutput([{ path: "catalogue-images/listed.webp", text: null }], [], ["catalogue-images/listed.webp"]);
+    expect(violations).toEqual([]);
   });
 });

@@ -4,7 +4,8 @@
  *
  * What it refuses:
  *   - any file under a products/ folder (the legacy, unlicensed images that were in public/)
- *   - any image file outside branding/ (GizMatch's own brand assets are the only images allowed)
+ *   - any image file outside branding/, unless it is a repository image listed in product-images.json
+ *     (the caller passes those paths; each was licence-checked when it was imported)
  *   - any reference to the legacy /products/ image paths
  *   - privileged or connection credentials (service role, secret keys, database URLs)
  *   - internal verification fields (reviewer, approval, verification status, licence working fields)
@@ -47,14 +48,15 @@ function unescapeJson(text: string): string {
   return text.replace(/\\"/g, '"');
 }
 
-export function scanStaticOutput(files: OutputFile[], verifiedPrices: number[]): string[] {
+export function scanStaticOutput(files: OutputFile[], verifiedPrices: number[], allowedImagePaths: string[] = []): string[] {
   const violations: string[] = [];
+  const allowedImages = new Set(allowedImagePaths);
   const allowed = new Set(verifiedPrices.map((n) => String(n)));
 
   for (const file of files) {
     const segments = file.path.split("/");
     if (segments.includes("products")) violations.push(`legacy image folder is published: ${file.path}`);
-    if (IMAGE.test(file.path) && !file.path.startsWith(ALLOWED_IMAGE_PREFIX)) {
+    if (IMAGE.test(file.path) && !file.path.startsWith(ALLOWED_IMAGE_PREFIX) && !allowedImages.has(file.path)) {
       violations.push(`image outside branding/ is published: ${file.path}`);
     }
     if (file.text === null) continue;

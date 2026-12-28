@@ -3,6 +3,7 @@ import bundled from "@/generated/catalog.snapshot.json";
 import type { CatalogSnapshot } from "@/lib/catalog-snapshot";
 import { withReaderRole } from "./db";
 import { loadPublicCatalogue } from "./public-catalogue";
+import { withRepositoryImages } from "@/lib/repo-images";
 
 /**
  * The public catalogue, read from the database on the server and cached in Next's data cache.
@@ -26,12 +27,20 @@ export interface PublicCatalogueResult {
   source: "database" | "bundled";
 }
 
+/**
+ * Applies the image precedence rule to whichever catalogue was loaded: approved database images first,
+ * repository images for products that have none.
+ */
+function withImages(snapshot: CatalogSnapshot): CatalogSnapshot {
+  return { ...snapshot, products: withRepositoryImages(snapshot.products) };
+}
+
 export async function getPublicCatalogue(): Promise<PublicCatalogueResult> {
   try {
-    return { snapshot: await readFromDatabase(), source: "database" };
+    return { snapshot: withImages(await readFromDatabase()), source: "database" };
   } catch (error) {
     // Report the reason without the connection string or any row data.
     console.error("Public catalogue read failed; using the bundled snapshot.", error instanceof Error ? error.name : "unknown");
-    return { snapshot: bundled as unknown as CatalogSnapshot, source: "bundled" };
+    return { snapshot: withImages(bundled as unknown as CatalogSnapshot), source: "bundled" };
   }
 }

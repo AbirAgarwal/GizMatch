@@ -56,6 +56,27 @@ Existing data to review: the source line of the existing audio records says the 
 
 Next step: obtain pages that can be read (a pasted page text, a different manufacturer URL, or the Google Store or Sony product pages opened in a browser), then import one verified product per category with its images.
 
+## Repository image registry and existing-record audit (this batch)
+
+What changed:
+- Repository images: WebP files in public/catalogue-images/, described in src/data/product-images.json (product, file, alt, source URL, creator, licence, licence URL, attribution, retrieval and verification dates). The licence is read from Wikimedia Commons metadata for each file by scripts/catalog/images/import-commons.ts, which accepts only CC BY, CC BY-SA, CC0 and public domain, and refuses anything else before downloading.
+- Precedence (src/lib/repo-images.ts, applied in src/server/public-catalogue-cache.ts): approved database images win; repository images are used for a product with none; otherwise the text fallback shows. Unapproved database images are removed before this step.
+- The output guard (scripts/catalog/static-output.ts) now refuses an image unless it is in the registry. The build check also validates every registry record against the catalogue and the files on disk.
+- Tests: tests/repo-images.test.ts (16 tests: validator refusals, precedence, real files are WebP) and two allowlist tests in tests/static-output.test.ts.
+
+Current coverage: 1 WebP image (apple-iphone-16-ultramarine.webp, CC BY-SA 4.0, creator recorded). 30 of 31 products use the text fallback. The image is a photo of the iPhone 16 in the Ultramarine finish; no variant is tied to it.
+
+Existing-record audit (31 products):
+- Starting prices: all 23 records in the seven product files carry a starting price whose price status is not verified. The public site does not show them ("Price not verified"); the public filter removes any price that is not verified.
+- Retailer scores: 12 records carry a retailer score and a last-verified date that could not be confirmed. Scores and review counts are removed from public output; the guard refuses them.
+- Retailer product links: present in the records, not individually checked against the retailer pages.
+- Not yet done: removing the unverified price and rating fields from the data itself. This needs a source for each value, so it is left as a data task.
+
+Not done in this batch:
+- No new products were added. Official manufacturer pages were blocked, and the secondary sources researched (encyclopedia articles and search snippets) were not enough for an exact-variant record. The three phones (Pixel 8a, Galaxy S24, Nothing Phone (2a)) are still unimported.
+- Images for the other 30 products: no suitable accepted-licence photo has been imported yet.
+- Browser checks of search, filters, comparison, wishlist, questionnaire and mobile layout beyond the product page and homepage.
+
 ## Verification run on this phase
 
 - `npx tsc --noEmit`: passes.

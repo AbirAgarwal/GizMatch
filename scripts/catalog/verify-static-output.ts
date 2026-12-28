@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { scanStaticOutput, type OutputFile } from "./static-output";
+import { repoImageRecords, validateRepoImageRecords } from "../../src/lib/repo-images";
 
 // Since the move to a full-stack deployment there is no out/ folder. These are the folders that ship.
 const OUTPUT_ROOTS = [
@@ -51,7 +52,14 @@ function main(): void {
   const missing = OUTPUT_ROOTS.filter((dir) => !fs.existsSync(dir));
   if (missing.length > 0) throw new Error("Build output not found; run the build first: " + missing.join(", "));
   const files = OUTPUT_ROOTS.flatMap((dir) => walk(dir));
-  const violations = scanStaticOutput(files, verifiedPricesFromSnapshot());
+  const registry = repoImageRecords();
+  const productIds = new Set<string>((JSON.parse(fs.readFileSync(SNAPSHOT, "utf8")) as { products: { id: string }[] }).products.map((p) => p.id));
+  const registryProblems = validateRepoImageRecords(registry, productIds, (f) => fs.existsSync(path.join(process.cwd(), "public", "catalogue-images", f)));
+  const allowedImages = registry.map((r) => `catalogue-images/${r.file}`);
+  const violations = [
+    ...registryProblems.map((p) => `image registry: record ${p.index} ${p.message}`),
+    ...scanStaticOutput(files, verifiedPricesFromSnapshot(), allowedImages),
+  ];
   if (violations.length) {
     console.error(`Static output refused (${violations.length} problem(s)):`);
     for (const v of violations.slice(0, 50)) console.error(`  - ${v}`);
