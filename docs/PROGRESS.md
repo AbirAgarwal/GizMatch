@@ -13,6 +13,16 @@ Nothing here has been deployed. No production migration has been applied, no PR 
 - **Browser-side data minimisation**: the admin forms receive a server-computed `isVerified` flag and display text instead of the raw internal status.
 - **Tests**: `tests/db/catalogue-admin.test.ts` (25 tests against the real 31-product catalogue, as the catalogue role, including refusals) and `tests/api/catalogue-routes.test.ts` (401 without a session on every write route, 403 for cross-origin writes, 404 for malformed identifiers).
 
+## Public catalogue reader (commit 724151d)
+
+- Migration `20261228100`: role `gizmatch_reader` (NOLOGIN) inherits only the anonymous role. Public reads switch to it with SET ROLE.
+- `src/server/public-catalogue.ts`: loads products from `catalog_products` and brands, categories and retailers, maps them to the existing shapes, and runs the snapshot safety checks (moved to `src/lib/catalog-snapshot.ts`).
+- `src/server/public-catalogue-cache.ts`: cached read (5 minutes, tag `catalogue`), falls back to the bundled snapshot when the database is unavailable. Failed reads are not cached.
+- `src/server/catalogue-revalidate.ts`: called by every catalogue write handler to clear the cache.
+- Tests: `tests/db/public-reader.test.ts` (11 tests). The reader sees all 31 products matching the snapshot; it is refused admin, feedback, analytics and internal columns and all writes; drafts, unverified prices, retired variants and unapproved images stay hidden.
+
+NOT yet done: the public pages and components still read the bundled snapshot through `src/lib/data.ts`. Wiring them to the database is the next step. Operator step: the application login must be a member of `gizmatch_reader` before runtime reads work in production; until then the site uses the bundled snapshot.
+
 ## Verification run on this phase
 
 - `npx tsc --noEmit`: passes.
@@ -28,7 +38,7 @@ NOT yet tested: the admin pages in a browser against a running database; any wri
 
 ## Remaining work (not finished)
 
-1. **Public catalogue still reads the JSON snapshot.** The public site is built from `src/generated/catalog.snapshot.json`, exported from Supabase at build time. Administrator changes reach the public site only after a new export and rebuild. Switching pages to read the database at runtime is an architecture decision (hosting cost, caching, and re-proving the verified-data rules on live reads). It is not implemented.
+1. **Public catalogue wiring (reader exists, pages not yet switched).** The public site is built from `src/generated/catalog.snapshot.json`, exported from Supabase at build time. Administrator changes reach the public site only after a new export and rebuild. Switching pages to read the database at runtime is an architecture decision (hosting cost, caching, and re-proving the verified-data rules on live reads). It is not implemented.
 2. **Customer features not started in this phase**: search suggestions, sorting, exact-variant selection on product pages, comparison, wishlist changes, category questionnaire and recommendation engine changes.
 3. **Analytics trend reporting** beyond the earlier date comparison.
 4. **Catalogue expansion**: no products added. Any addition needs a verified source and verification date, and needs web research that has not been done.
