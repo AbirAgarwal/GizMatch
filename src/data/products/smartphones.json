@@ -2245,13 +2245,13 @@
     ],
     "source": {
       "name": "Business Standard: Motorola launches Moto G64 5G at Rs 14,999 onwards",
-      "url": "https://business-standard.com/amp/technology/gadgets/motorola-launches-moto-g64-5g-smartphone-at-rs-14-999-onwards-details-here-124041600419_1.html"
+      "url": "https://www.business-standard.com/amp/technology/gadgets/motorola-launches-moto-g64-5g-smartphone-at-rs-14-999-onwards-details-here-124041600419_1.html"
     },
     "sources": [
       {
         "covers": "Launch at 12 PM IST on 16 April 2024; Dimensity 7025; 6.5-inch 120 Hz; 6000 mAh",
         "title": "Business Standard: Motorola launches Moto G64 5G at Rs 14,999 onwards",
-        "url": "https://business-standard.com/amp/technology/gadgets/motorola-launches-moto-g64-5g-smartphone-at-rs-14-999-onwards-details-here-124041600419_1.html",
+        "url": "https://www.business-standard.com/amp/technology/gadgets/motorola-launches-moto-g64-5g-smartphone-at-rs-14-999-onwards-details-here-124041600419_1.html",
         "checkedOn": "2026-12-28"
       },
       {
@@ -2819,6 +2819,561 @@
         "covers": "Samsung India product pages for the 4 GB, 6 GB and 8 GB memory variants with 128 GB storage",
         "title": "Samsung India: Galaxy F15 5G (6 GB Memory)",
         "url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f15-5g-black-128gb-sm-e156bzkgins/",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "google-pixel-6a",
+    "slug": "google-pixel-6a",
+    "name": "Google Pixel 6a",
+    "brandId": "google",
+    "categoryId": "smartphones",
+    "model": "Pixel 6a",
+    "keywords": [
+      "google pixel 6a",
+      "pixel 6a"
+    ],
+    "overview": "A Google phone with its own Tensor chip, a 6.1-inch OLED display and IP67 water resistance, launched in India on 21 July 2022.",
+    "keyFeatures": [
+      "Google Tensor",
+      "6.1-inch OLED",
+      "12.2 MP main camera with OIS",
+      "4410 mAh battery"
+    ],
+    "pros": [
+      "IP67 rating",
+      "Five years of software support promised"
+    ],
+    "cons": [
+      "Launched at a high price, later reduced",
+      "Refresh rate, charging speed and model number not confirmed"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "6 GB / 128 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2022-07-21",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Google Tensor",
+      "processor_family": "Tensor",
+      "display_in": 6.1,
+      "display_type": "OLED",
+      "ram_gb": 6,
+      "storage_gb": 128,
+      "main_camera_mp": 12.2,
+      "battery_mah": 4410,
+      "os": "Android",
+      "ip_rating": "IP67"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "Gizmochina: Google Pixel 6a launched in India, price, specifications",
+      "url": "https://www.gizmochina.com/2022/07/21/google-pixel-6a-launched-in-india-price-specifications/"
+    },
+    "sources": [
+      {
+        "covers": "Launch in India on 21 July 2022; Tensor chip; 6.1-inch OLED; 12.2 MP with OIS; 4410 mAh; IP67; one 6 GB/128 GB configuration",
+        "title": "Gizmochina: Google Pixel 6a launched in India, price, specifications",
+        "url": "https://www.gizmochina.com/2022/07/21/google-pixel-6a-launched-in-india-price-specifications/",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch on 21 July 2022 with the Chalk variant first; Android 12; 6 GB/128 GB",
+        "title": "Business Today: Google launches Pixel 6a in India",
+        "url": "https://www.businesstoday.in/amp/technology/launch/story/google-launches-pixel-6a-in-india-check-price-features-342175-2022-07-21",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "oneplus-11r-5g",
+    "slug": "oneplus-11r-5g",
+    "name": "OnePlus 11R 5G",
+    "brandId": "oneplus",
+    "categoryId": "smartphones",
+    "model": "OnePlus 11R 5G",
+    "keywords": [
+      "oneplus 11r 5g",
+      "oneplus 11r 5g"
+    ],
+    "overview": "A flagship-class OnePlus phone with a Snapdragon 8+ Gen 1, a 6.7-inch 120 Hz AMOLED display and 100 W wired charging, launched in India on 7 February 2023.",
+    "keyFeatures": [
+      "Snapdragon 8+ Gen 1",
+      "6.7-inch AMOLED, 120 Hz",
+      "5000 mAh, 100 W wired",
+      "50 MP main camera"
+    ],
+    "pros": [
+      "100 W charging",
+      "Snapdragon 8+ Gen 1"
+    ],
+    "cons": [
+      "No wireless charging",
+      "Model number not confirmed from a manufacturer page"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "16 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-02-07",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Snapdragon 8+ Gen 1",
+      "processor_family": "Snapdragon",
+      "display_in": 6.7,
+      "display_type": "AMOLED",
+      "refresh_hz": 120,
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "main_camera_mp": 50,
+      "battery_mah": 5000,
+      "charging_w": 100,
+      "wireless_charging": false,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "Business Today: OnePlus 11R launched at price of Rs 39,999",
+      "url": "https://www.businesstoday.in/amp/technology/news/story/oneplus-11r-launched-at-price-of-rs-39999-check-all-specifications-other-details-369413-2023-02-08"
+    },
+    "sources": [
+      {
+        "covers": "Launched at the Cloud 11 event on 7 February 2023; Snapdragon 8+ Gen 1; 6.7-inch 120 Hz; 5000 mAh; 100 W; 8 GB/128 GB and 16 GB/256 GB",
+        "title": "Business Today: OnePlus 11R launched at price of Rs 39,999",
+        "url": "https://www.businesstoday.in/amp/technology/news/story/oneplus-11r-launched-at-price-of-rs-39999-check-all-specifications-other-details-369413-2023-02-08",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch in India with Snapdragon 8+ Gen 1 and 100 W fast charging",
+        "title": "GSMArena: OnePlus 11R launches in India with Snapdragon 8+ Gen 1, 100W fast charging",
+        "url": "https://m.gsmarena.com/oneplus_11r_launches_in_india_with_snapdragon_8_gen_1_100w_fast_charging-news-57468.php",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "nothing-phone-2",
+    "slug": "nothing-phone-2",
+    "name": "Nothing Phone (2)",
+    "brandId": "nothing",
+    "categoryId": "smartphones",
+    "model": "Phone (2)",
+    "keywords": [
+      "nothing phone (2)",
+      "phone (2)"
+    ],
+    "overview": "A Nothing phone with a Snapdragon 8+ Gen 1, a 6.7-inch 120 Hz LTPO AMOLED display and the Glyph interface, launched in India on 11 July 2023.",
+    "keyFeatures": [
+      "Snapdragon 8+ Gen 1",
+      "6.7-inch LTPO AMOLED, 120 Hz",
+      "4700 mAh, 45 W wired, 15 W wireless",
+      "Glyph interface"
+    ],
+    "pros": [
+      "Glyph interface",
+      "45 W wired and 15 W wireless charging"
+    ],
+    "cons": [
+      "Higher configurations disputed between sources, so only the base is recorded",
+      "Model number not confirmed from a manufacturer page"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-07-11",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Snapdragon 8+ Gen 1",
+      "processor_family": "Snapdragon",
+      "display_in": 6.7,
+      "display_type": "LTPO AMOLED",
+      "refresh_hz": 120,
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "battery_mah": 4700,
+      "charging_w": 45,
+      "wireless_charging": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "Business Today: Nothing Phone (2) with Snapdragon 8+ Gen 1 launched in India",
+      "url": "https://www.businesstoday.in/amp/technology/news/story/nothing-phone-2-with-snapdragon-8-gen-1-soc-launched-in-india-check-price-specs-and-more-389270-2023-07-11"
+    },
+    "sources": [
+      {
+        "covers": "Launched in India on 11 July 2023; Snapdragon 8+ Gen 1; 6.7-inch display; 4700 mAh; 45 W wired; 15 W wireless; base price Rs 44,999 for 8 GB/128 GB",
+        "title": "Business Today: Nothing Phone (2) with Snapdragon 8+ Gen 1 launched in India",
+        "url": "https://www.businesstoday.in/amp/technology/news/story/nothing-phone-2-with-snapdragon-8-gen-1-soc-launched-in-india-check-price-specs-and-more-389270-2023-07-11",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "6.7-inch 1-120Hz LTPO AMOLED with Snapdragon 8+ Gen 1, launched at Rs 44,999",
+        "title": "FoneArena: Nothing Phone (2) launched in India starting at Rs 44,999",
+        "url": "https://www.fonearena.com/blog/398721/nothing-phone-2-price-india-specifications.html",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "oppo-f23-5g",
+    "slug": "oppo-f23-5g",
+    "name": "OPPO F23 5G",
+    "brandId": "oppo",
+    "categoryId": "smartphones",
+    "model": "F23 5G",
+    "keywords": [
+      "oppo f23 5g",
+      "f23 5g"
+    ],
+    "overview": "A budget OPPO 5G phone with a Snapdragon 695, a 6.72-inch 120 Hz LCD and 67 W charging, launched in India on 15 May 2023.",
+    "keyFeatures": [
+      "Snapdragon 695",
+      "6.72-inch LCD, 120 Hz",
+      "5000 mAh, 67 W",
+      "64 MP main camera"
+    ],
+    "pros": [
+      "67 W charging",
+      "120 Hz display"
+    ],
+    "cons": [
+      "LCD, not AMOLED",
+      "Model number not confirmed from a manufacturer page"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-05-15",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Snapdragon 695",
+      "processor_family": "Snapdragon",
+      "display_in": 6.72,
+      "display_type": "LCD",
+      "refresh_hz": 120,
+      "ram_gb": 8,
+      "storage_gb": 256,
+      "main_camera_mp": 64,
+      "battery_mah": 5000,
+      "charging_w": 67,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "FoneArena: OPPO F23 5G launched in India for Rs 24,999",
+      "url": "https://www.fonearena.com/blog/393359/oppo-f23-5g-price-india-specifications.html"
+    },
+    "sources": [
+      {
+        "covers": "Launch in India on 15 May 2023; Snapdragon 695; 6.72-inch 120 Hz; 5000 mAh; 67 W; single 8 GB/256 GB configuration at Rs 24,999",
+        "title": "FoneArena: OPPO F23 5G launched in India for Rs 24,999",
+        "url": "https://www.fonearena.com/blog/393359/oppo-f23-5g-price-india-specifications.html",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launched in India with Snapdragon 695, 120 Hz display and 67 W charging",
+        "title": "91mobiles: OPPO F23 5G launched in India: price, specs and availability",
+        "url": "https://www.91mobiles.com/hub/oppo-f23-5g-launched-india-price-specs-availability/",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "xiaomi-redmi-13c-5g",
+    "slug": "xiaomi-redmi-13c-5g",
+    "name": "Redmi 13C 5G",
+    "brandId": "xiaomi",
+    "categoryId": "smartphones",
+    "model": "Redmi 13C 5G",
+    "keywords": [
+      "redmi 13c 5g",
+      "redmi 13c 5g"
+    ],
+    "overview": "A budget Redmi 5G phone with a MediaTek Dimensity 6100+, a 6.74-inch 90 Hz IPS display and a 5000 mAh battery, launched in India on 6 December 2023.",
+    "keyFeatures": [
+      "Dimensity 6100+",
+      "6.74-inch IPS, 90 Hz",
+      "5000 mAh battery",
+      "50 MP dual camera"
+    ],
+    "pros": [
+      "5G at this price",
+      "5000 mAh battery"
+    ],
+    "cons": [
+      "18 W charging, with a 10 W charger in the box",
+      "Model number not confirmed from a manufacturer page"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "4 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "6 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-12-06",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Dimensity 6100+",
+      "processor_family": "MediaTek",
+      "display_in": 6.74,
+      "display_type": "IPS LCD",
+      "refresh_hz": 90,
+      "ram_gb": 4,
+      "storage_gb": 128,
+      "main_camera_mp": 50,
+      "battery_mah": 5000,
+      "charging_w": 18,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "Editorji: Redmi 13C 4G and Redmi 13C 5G officially launched in India",
+      "url": "https://www.editorji.com/tech-news/mobiles/redmi-13c-4g-and-redmi-13c-5g-officially-launched-in-india-check-specs-price-availability-and-more-1701850880526"
+    },
+    "sources": [
+      {
+        "covers": "India launch of the Redmi 13C 5G on 6 December 2023; 4 GB/128 GB, 6 GB/128 GB and 8 GB/256 GB",
+        "title": "Editorji: Redmi 13C 4G and Redmi 13C 5G officially launched in India",
+        "url": "https://www.editorji.com/tech-news/mobiles/redmi-13c-4g-and-redmi-13c-5g-officially-launched-in-india-check-specs-price-availability-and-more-1701850880526",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "50 MP dual camera; launch in India as a 5G model",
+        "title": "GSMArena: Xiaomi announces Redmi 13C 5G with new chip, 50 MP dual camera",
+        "url": "https://m.gsmarena.com/xiaomi_announces_redmi_13c_5g_with_fancy_design_50_mp_dual_camera-amp-60830.php",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "motorola-moto-g34-5g",
+    "slug": "motorola-moto-g34-5g",
+    "name": "Motorola Moto G34 5G",
+    "brandId": "motorola",
+    "categoryId": "smartphones",
+    "model": "Moto G34 5G",
+    "keywords": [
+      "motorola moto g34 5g",
+      "moto g34 5g"
+    ],
+    "overview": "A budget Motorola 5G phone with a Snapdragon 695, a 6.5-inch display and a 5000 mAh battery, launched in India on 9 January 2024.",
+    "keyFeatures": [
+      "Snapdragon 695",
+      "6.5-inch display, reported at 120 Hz",
+      "5000 mAh, 18 W",
+      "50 MP rear camera"
+    ],
+    "pros": [
+      "Snapdragon 695 with 5G",
+      "Large battery"
+    ],
+    "cons": [
+      "Refresh rate reported differently by sources",
+      "Model number not confirmed from a manufacturer page"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "4 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2024-01-09",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Snapdragon 695",
+      "processor_family": "Snapdragon",
+      "display_in": 6.5,
+      "display_type": "IPS LCD",
+      "ram_gb": 4,
+      "storage_gb": 128,
+      "main_camera_mp": 50,
+      "battery_mah": 5000,
+      "charging_w": 18,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "Business Standard: Motorola launches Moto G34 budget 5G smartphone in India",
+      "url": "https://www.business-standard.com/technology/gadgets/motorola-launches-moto-g34-budget-5g-smartphone-in-india-know-price-specs-124010900626_1.html"
+    },
+    "sources": [
+      {
+        "covers": "India launch on 9 January 2024; Snapdragon 695; 4 GB and 8 GB options with 128 GB storage; 5000 mAh; 18 W; 50 MP rear camera",
+        "title": "Business Standard: Motorola launches Moto G34 budget 5G smartphone in India",
+        "url": "https://www.business-standard.com/technology/gadgets/motorola-launches-moto-g34-budget-5g-smartphone-in-india-know-price-specs-124010900626_1.html",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch in India on 9 January 2024 with sales from 17 January",
+        "title": "Gizmochina: Motorola Moto G34 5G India launch",
+        "url": "https://www.gizmochina.com/2024/01/09/motorola-moto-g34-5g-india-launch/",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "lava-blaze-2-5g",
+    "slug": "lava-blaze-2-5g",
+    "name": "Lava Blaze 2 5G",
+    "brandId": "lava",
+    "categoryId": "smartphones",
+    "model": "Blaze 2 5G",
+    "keywords": [
+      "lava blaze 2 5g",
+      "blaze 2 5g"
+    ],
+    "overview": "A budget Indian 5G phone from Lava with a MediaTek Dimensity 6020, a 6.56-inch 90 Hz display and an 18 W charger, launched in India on 2 November 2023.",
+    "keyFeatures": [
+      "Dimensity 6020",
+      "6.56-inch IPS LCD, 90 Hz",
+      "5000 mAh, 18 W",
+      "Ring light camera"
+    ],
+    "pros": [
+      "Indian brand",
+      "5G under Rs 10,000 at launch"
+    ],
+    "cons": [
+      "Camera sensor size not confirmed",
+      "Model number not confirmed from a manufacturer page"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "4 GB / 64 GB",
+        "priceINR": null
+      },
+      {
+        "label": "6 GB / 128 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-11-02",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Dimensity 6020",
+      "processor_family": "MediaTek",
+      "display_in": 6.56,
+      "display_type": "IPS LCD",
+      "refresh_hz": 90,
+      "ram_gb": 4,
+      "storage_gb": 64,
+      "battery_mah": 5000,
+      "charging_w": 18,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "Editorji: Lava Blaze 2 5G launched in India, price, specs",
+      "url": "https://www.editorji.com/tech-news/mobiles/lava-blaze-2-5g-launched-check-price-in-india-specs-design-should-you-buy-1698922964723"
+    },
+    "sources": [
+      {
+        "covers": "Launch in India on 2 November 2023 at Rs 9,999 (4 GB/64 GB) and Rs 10,999 (6 GB/128 GB); Dimensity 6020; 6.56-inch HD+ 90 Hz IPS; 5000 mAh; 18 W",
+        "title": "Editorji: Lava Blaze 2 5G launched in India, price, specs",
+        "url": "https://www.editorji.com/tech-news/mobiles/lava-blaze-2-5g-launched-check-price-in-india-specs-design-should-you-buy-1698922964723",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Dimensity 6020 with a 90 Hz display and Android 13; launch in India",
+        "title": "GSMArena: Lava Blaze 2 5G unveiled: Dimensity 6020 SoC, Ring Light, bloatware-free Android",
+        "url": "https://m.gsmarena.com/lava_blaze_2_5g_features_india_price_sale_date-news-60446.php",
         "checkedOn": "2026-12-28"
       }
     ],
