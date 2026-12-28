@@ -1,4 +1,4 @@
-[
+﻿[
   {
     "id": "apple",
     "name": "Apple",
@@ -112,5 +112,53 @@
     "name": "Vivo",
     "origin": "International",
     "website": "https://www.vivo.com/in/"
+  },
+  {
+    "id": "xiaomi",
+    "name": "Xiaomi",
+    "origin": "International",
+    "website": "https://www.mi.com/in/"
+  },
+  {
+    "id": "poco",
+    "name": "POCO",
+    "origin": "International",
+    "website": "https://www.poco.in/"
+  },
+  {
+    "id": "motorola",
+    "name": "Motorola",
+    "origin": "International",
+    "website": "https://www.motorola.in/"
+  },
+  {
+    "id": "oppo",
+    "name": "OPPO",
+    "origin": "International",
+    "website": "https://www.oppo.com/in/"
+  },
+  {
+    "id": "iqoo",
+    "name": "iQOO",
+    "origin": "International",
+    "website": "https://www.iqoo.com/in/"
+  },
+  {
+    "id": "amazfit",
+    "name": "Amazfit",
+    "origin": "International",
+    "website": "https://www.amazfit.com/"
+  },
+  {
+    "id": "oura",
+    "name": "Oura",
+    "origin": "International",
+    "website": "https://ouraring.com/"
+  },
+  {
+    "id": "valve",
+    "name": "Valve",
+    "origin": "International",
+    "website": "https://store.steampowered.com/"
   }
 ]

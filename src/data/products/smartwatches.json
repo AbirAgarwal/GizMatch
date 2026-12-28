@@ -205,5 +205,211 @@
     },
     "dataCompiledOn": "2026-12-20",
     "priceStatus": "unavailable"
+  },
+  {
+    "id": "apple-watch-se-2nd-gen",
+    "slug": "apple-watch-se-2nd-gen",
+    "name": "Apple Watch SE (2nd generation)",
+    "brandId": "apple",
+    "categoryId": "smartwatches",
+    "model": "Apple Watch SE 2022",
+    "keywords": [
+      "apple watch se (2nd generation)",
+      "apple watch se 2022"
+    ],
+    "overview": "An Apple Watch SE with an always-on OLED display, GPS and 50 m water resistance, released in September 2022 for iPhone.",
+    "keyFeatures": [
+      "Always-on Retina display",
+      "GPS",
+      "Up to 18 hours of normal use (Apple)",
+      "50 m water resistance"
+    ],
+    "pros": [
+      "Water resistance to 50 m (ISO 22810)",
+      "18-hour battery life (manufacturer)"
+    ],
+    "cons": [
+      "Compatibility differs between Apple's page (iOS 27 or later) and Gadgets and Wearables (iOS 16 at launch)",
+      "Launch date comes from one source (Gadgets and Wearables)",
+      "Cellular variant reported differently (5G RedCap vs LTE/UMTS)"
+    ],
+    "startingPriceINR": null,
+    "variants": [],
+    "launchedOn": "2022-09-16",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "battery_life_hours": 18,
+      "gps": true,
+      "always_on_display": true,
+      "water_resistance_atm": 5,
+      "compatibility": "iPhone"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "Apple: Apple Watch SE specifications",
+      "url": "https://www.apple.com/apple-watch-se/specs/"
+    },
+    "sources": [
+      {
+        "covers": "Always-on Retina display (40 mm 324 x 394, 44 mm 368 x 448), second-generation optical heart sensor, 18 hours, 50 m water resistance, Bluetooth 5.3, GPS, iPhone 11 or later",
+        "title": "Apple: Apple Watch SE specifications",
+        "url": "https://www.apple.com/apple-watch-se/specs/",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch 16 Sep 2022; 5 ATM; Bluetooth 5.3; GPS; up to 18 hours; iPhone 8 or later with iOS 16 at launch",
+        "title": "Gadgets and Wearables: Apple Watch SE 2022 specifications",
+        "url": "https://gadgetsandwearables.com/technical-specs/apple-watch-se-2022/",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "oura-ring-4",
+    "slug": "oura-ring-4",
+    "name": "Oura Ring 4",
+    "brandId": "oura",
+    "categoryId": "smartwatches",
+    "model": "Oura Ring 4",
+    "keywords": [
+      "oura ring 4",
+      "oura ring 4"
+    ],
+    "overview": "A titanium smart ring with heart rate, temperature and sleep sensors, launched in India in March 2026 with a 100 m water rating.",
+    "keyFeatures": [
+      "Titanium smart ring",
+      "Heart rate, SpO2, temperature and sleep sensors",
+      "Water resistant to 100 m",
+      "No GPS or cellular"
+    ],
+    "pros": [
+      "Water resistance to 100 m",
+      "Battery quoted as 5 to 8 days by the manufacturer"
+    ],
+    "cons": [
+      "Battery life is not recorded as a numeric value because the sources give a range",
+      "Compatibility (Android and iOS) comes from one source only"
+    ],
+    "startingPriceINR": null,
+    "variants": [],
+    "launchedOn": "2026-03-17",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "gps": false,
+      "compatibility": "Both",
+      "always_on_display": false
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "Oura support: Oura Ring 4 specifications",
+      "url": "https://support.ouraring.com/hc/en-us/articles/33045011508115-Oura-Ring-4-specifications"
+    },
+    "sources": [
+      {
+        "covers": "Battery 5 to 8 days, 100 m water resistance, sensors, Bluetooth LE, weight 3.3 to 5.2 g, sizes 4 to 15, titanium",
+        "title": "Oura support: Oura Ring 4 specifications",
+        "url": "https://support.ouraring.com/hc/en-us/articles/33045011508115-Oura-Ring-4-specifications",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "India launch and availability from 18 Mar 2026; Rs 28,900 starting price; battery up to 8 days; 100 m",
+        "title": "Digit: Oura Ring 4 debuts in India",
+        "url": "https://www.digit.in/news/wearable-devices/oura-ring-4-debuts-in-india-with-50-health-metrics-starts-at-rs-28900.html",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Official India launch (dated 17 Mar 2026); Android and iOS compatibility; 5 to 8 days battery; 100 m",
+        "title": "FoneArena: Oura Ring 4 price and features in India",
+        "url": "https://www.fonearena.com/blog/477709/oura-ring-4-price-india-features.html",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "amazfit-bip-5",
+    "slug": "amazfit-bip-5",
+    "name": "Amazfit Bip 5",
+    "brandId": "amazfit",
+    "categoryId": "smartwatches",
+    "model": "Bip 5",
+    "keywords": [
+      "amazfit bip 5",
+      "bip 5"
+    ],
+    "overview": "A low-cost smartwatch with a 1.91-inch display, GPS and up to 10 days of typical battery life, launched in India in August 2023.",
+    "keyFeatures": [
+      "1.91-inch display",
+      "GPS, GLONASS, Galileo and QZSS",
+      "Up to 10 days of typical use",
+      "Bluetooth calling"
+    ],
+    "pros": [
+      "Launch and price confirmed by two sources (Rs 7,499)",
+      "10-day typical battery life confirmed by two sources"
+    ],
+    "cons": [
+      "Display type conflicts in one retailer listing (AMOLED), so the record uses TFT LCD from the two articles",
+      "Weight differs between articles and is not recorded"
+    ],
+    "startingPriceINR": null,
+    "variants": [],
+    "launchedOn": "2023-08-28",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "display_in": 1.91,
+      "display_type": "TFT LCD",
+      "battery_life_hours": 240,
+      "gps": true,
+      "compatibility": "Both"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "FoneArena: Amazfit Bip 5 price and features in India",
+      "url": "https://www.fonearena.com/blog/403474/amazfit-bip-5-price-india-features.html"
+    },
+    "sources": [
+      {
+        "covers": "Announced 28 Aug 2023, sales from 31 Aug 2023; 1.91 in TFT LCD 320 x 380; 10 days typical; GPS, GLONASS, Galileo, QZSS; Rs 7,499",
+        "title": "FoneArena: Amazfit Bip 5 price and features in India",
+        "url": "https://www.fonearena.com/blog/403474/amazfit-bip-5-price-india-features.html",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "India launch at Rs 7,499; 1.91 in square HD display; up to 10 days; four satellite systems",
+        "title": "Beebom: Amazfit Bip 5 launched in India",
+        "url": "https://beebom.com/amazfit-bip-5-launched-india",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
   }
 ]

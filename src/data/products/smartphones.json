@@ -590,5 +590,1274 @@
         "checkedOn": "2026-12-28"
       }
     ]
+  },
+  {
+    "id": "apple-iphone-15",
+    "slug": "apple-iphone-15",
+    "name": "Apple iPhone 15",
+    "brandId": "apple",
+    "categoryId": "smartphones",
+    "model": "iPhone 15 (A16)",
+    "keywords": [
+      "apple iphone 15",
+      "iphone 15 (a16)"
+    ],
+    "overview": "A 6.1-inch iPhone with the Apple A16 Bionic chip, announced in September 2023.",
+    "keyFeatures": [
+      "Apple A16 Bionic chip",
+      "6.1-inch OLED display",
+      "3,349 mAh battery",
+      "128 GB, 256 GB or 512 GB storage"
+    ],
+    "pros": [
+      "171 g weight",
+      "6 GB RAM across all storage tiers (two sources)"
+    ],
+    "cons": [
+      "Wired charging wattage conflicts between sources (15 W vs 20 W), so it is not recorded",
+      "Refresh rate comes from one source only, so it is not recorded"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "6 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "6 GB / 256 GB",
+        "priceINR": null
+      },
+      {
+        "label": "6 GB / 512 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-09-22",
+    "announcedOn": "2023-09-12",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Apple A16 Bionic",
+      "processor_family": "Apple",
+      "ram_gb": 6,
+      "storage_gb": 128,
+      "display_in": 6.1,
+      "display_type": "OLED (XDR)",
+      "battery_mah": 3349,
+      "weight_g": 171,
+      "os": "iOS"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "Wikipedia: iPhone 15",
+      "url": "https://en.wikipedia.org/wiki/IPhone_15"
+    },
+    "sources": [
+      {
+        "covers": "Announcement (12 Sep 2023) and sale (22 Sep 2023) dates, storage tiers, A16 chip, 6 GB RAM, weight, dimensions, iOS 17",
+        "title": "Wikipedia: iPhone 15",
+        "url": "https://en.wikipedia.org/wiki/IPhone_15",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "A16 Bionic, 6.1 in XDR OLED, 1179 x 2556, 3349 mAh, 171 g, 147.6 x 71.6 x 7.8 mm, storage tiers",
+        "title": "Vodafone UK: iPhone 15 specifications",
+        "url": "https://deviceguides.vodafone.co.uk/apple/iphone-15-ios-17/specifications",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "samsung-galaxy-a35-5g",
+    "slug": "samsung-galaxy-a35-5g",
+    "name": "Samsung Galaxy A35 5G",
+    "brandId": "samsung",
+    "categoryId": "smartphones",
+    "model": "Galaxy A35 5G",
+    "keywords": [
+      "samsung galaxy a35 5g",
+      "galaxy a35 5g"
+    ],
+    "overview": "A mid-range 5G Samsung phone with an Exynos 1380 chip and a 6.6-inch 120 Hz Super AMOLED display, launched in March 2024.",
+    "keyFeatures": [
+      "Exynos 1380 chip",
+      "6.6-inch Super AMOLED, 120 Hz",
+      "5000 mAh battery with 25 W charging",
+      "5G"
+    ],
+    "pros": [
+      "120 Hz display",
+      "5000 mAh battery"
+    ],
+    "cons": [
+      "RAM and memory pairings conflict between sources, so no variants are listed",
+      "Weight and dimensions come from one source"
+    ],
+    "startingPriceINR": null,
+    "variants": [],
+    "launchedOn": "2024-03-15",
+    "announcedOn": "2024-03-11",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Exynos 1380",
+      "processor_family": "Exynos",
+      "storage_gb": 128,
+      "display_in": 6.6,
+      "display_type": "Super AMOLED",
+      "refresh_hz": 120,
+      "battery_mah": 5000,
+      "charging_w": 25,
+      "has_5g": true,
+      "os": "Android",
+      "weight_g": 209
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "O2 UK: Galaxy A35 5G specifications",
+      "url": "https://www.o2.co.uk/help/phones-sims-and-devices/samsung/galaxy-a35-5g-android-14/specifications"
+    },
+    "sources": [
+      {
+        "covers": "Exynos 1380, 6.6 in 1080 x 2340 at 120 Hz, 5000 mAh, 128/256 GB storage, 209 g, 161.7 x 78 x 8.2 mm, Android 14 with One UI 6.1",
+        "title": "O2 UK: Galaxy A35 5G specifications",
+        "url": "https://www.o2.co.uk/help/phones-sims-and-devices/samsung/galaxy-a35-5g-android-14/specifications",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Announcement (11 Mar 2024) and release (15 Mar 2024) dates, 25 W charging, Exynos 1380",
+        "title": "Wikipedia: Samsung Galaxy A35",
+        "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A35",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "samsung-galaxy-s23-fe",
+    "slug": "samsung-galaxy-s23-fe",
+    "name": "Samsung Galaxy S23 FE",
+    "brandId": "samsung",
+    "categoryId": "smartphones",
+    "model": "Galaxy S23 FE",
+    "keywords": [
+      "samsung galaxy s23 fe",
+      "galaxy s23 fe"
+    ],
+    "overview": "A compact flagship-style Samsung phone with an Exynos 2200 chip (India model), 120 Hz Dynamic AMOLED 2X display and wireless charging, launched in October 2023.",
+    "keyFeatures": [
+      "Exynos 2200 chip (India model)",
+      "6.4-inch Dynamic AMOLED 2X, 120 Hz",
+      "4500 mAh battery, 25 W wired",
+      "15 W wireless charging"
+    ],
+    "pros": [
+      "Wireless charging",
+      "120 Hz display"
+    ],
+    "cons": [
+      "Launch dates differ between Wikipedia and GSMArena; the record uses Wikipedia's dates",
+      "The chip differs by region (Snapdragon in the US); this record covers the India model"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-10-26",
+    "announcedOn": "2023-10-03",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Exynos 2200",
+      "processor_family": "Exynos",
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "display_in": 6.4,
+      "display_type": "Dynamic AMOLED 2X",
+      "refresh_hz": 120,
+      "battery_mah": 4500,
+      "charging_w": 25,
+      "wireless_charging": true,
+      "os": "Android",
+      "weight_g": 209
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "Samsung India: Galaxy S23 FE specifications",
+      "url": "https://www.samsung.com/in/support/mobile-devices/specifications-for-the-new-galaxy-s23-fe"
+    },
+    "sources": [
+      {
+        "covers": "Exynos 2200, 8 GB RAM, 128/256 GB, 6.4 in Dynamic AMOLED 2X at 120 Hz, 4500 mAh, 209 g, 158.0 x 76.5 x 8.2 mm, Android 13 with One UI 5.1",
+        "title": "Samsung India: Galaxy S23 FE specifications",
+        "url": "https://www.samsung.com/in/support/mobile-devices/specifications-for-the-new-galaxy-s23-fe",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Announcement and availability dates, 25 W wired and 15 W wireless charging, Snapdragon 8 Gen 1 in the US variant",
+        "title": "Wikipedia: Samsung Galaxy S23 FE",
+        "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23_FE",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "google-pixel-7a",
+    "slug": "google-pixel-7a",
+    "name": "Google Pixel 7a",
+    "brandId": "google",
+    "categoryId": "smartphones",
+    "model": "Pixel 7a",
+    "keywords": [
+      "google pixel 7a",
+      "pixel 7a"
+    ],
+    "overview": "A mid-range Pixel with the Google Tensor G2 chip and a 6.1-inch OLED display, announced at Google I/O in May 2023.",
+    "keyFeatures": [
+      "Google Tensor G2 chip",
+      "6.1-inch OLED, 90 Hz",
+      "4385 mAh battery",
+      "8 GB RAM and 128 GB storage"
+    ],
+    "pros": [
+      "8 GB RAM and 128 GB storage confirmed by the source",
+      "193.5 g weight"
+    ],
+    "cons": [
+      "Charging wattage and wireless charging conflict between sources, so they are not recorded",
+      "Only one source was readable; independent cross-check did not complete"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-05-10",
+    "announcedOn": "2023-05-10",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Google Tensor G2",
+      "processor_family": "Tensor",
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "display_in": 6.1,
+      "display_type": "OLED",
+      "refresh_hz": 90,
+      "battery_mah": 4385,
+      "has_5g": true,
+      "os": "Android",
+      "weight_g": 193.5
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "Wikipedia: Pixel 7a",
+      "url": "https://en.wikipedia.org/wiki/Pixel_7a"
+    },
+    "sources": [
+      {
+        "covers": "Announcement and release dates (May 2023), Tensor G2, 8 GB RAM, 128 GB UFS 3.1, 6.1 in OLED 2400 x 1080 at 90 Hz, 4385 mAh, 193.5 g, 152 x 72.9 x 9 mm, Android 13",
+        "title": "Wikipedia: Pixel 7a",
+        "url": "https://en.wikipedia.org/wiki/Pixel_7a",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "google-pixel-8-pro",
+    "slug": "google-pixel-8-pro",
+    "name": "Google Pixel 8 Pro",
+    "brandId": "google",
+    "categoryId": "smartphones",
+    "model": "Pixel 8 Pro",
+    "keywords": [
+      "google pixel 8 pro",
+      "pixel 8 pro"
+    ],
+    "overview": "A 6.7-inch Pixel with the Google Tensor G3 chip, 120 Hz LTPO OLED display and 30 W wired charging, released in October 2023.",
+    "keyFeatures": [
+      "Google Tensor G3 chip",
+      "6.7-inch LTPO OLED, 120 Hz",
+      "5050 mAh battery",
+      "30 W wired and 23 W wireless charging"
+    ],
+    "pros": [
+      "12 GB RAM across all storage tiers",
+      "Wireless charging up to 23 W"
+    ],
+    "cons": [
+      "Colours are not recorded"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "12 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "12 GB / 256 GB",
+        "priceINR": null
+      },
+      {
+        "label": "12 GB / 512 GB",
+        "priceINR": null
+      },
+      {
+        "label": "12 GB / 1 TB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-10-12",
+    "announcedOn": "2023-10-04",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Google Tensor G3",
+      "processor_family": "Tensor",
+      "ram_gb": 12,
+      "storage_gb": 128,
+      "display_in": 6.7,
+      "display_type": "LTPO OLED",
+      "refresh_hz": 120,
+      "battery_mah": 5050,
+      "charging_w": 30,
+      "wireless_charging": true,
+      "os": "Android",
+      "weight_g": 213
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "Wikipedia: Pixel 8 Pro",
+      "url": "https://en.wikipedia.org/wiki/Pixel_8_Pro"
+    },
+    "sources": [
+      {
+        "covers": "Announcement (4 Oct 2023) and release (12 Oct 2023) dates, Tensor G3, 12 GB RAM, storage tiers, 30 W wired, 23 W wireless, 5050 mAh, 213 g, Android 14",
+        "title": "Wikipedia: Pixel 8 Pro",
+        "url": "https://en.wikipedia.org/wiki/Pixel_8_Pro",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Tensor G3 (4 nm), 12 GB RAM, 6.7 in LTPO OLED at 120 Hz, 5050 mAh, 213 g, 162.6 x 76.5 x 8.8 mm, Android 14",
+        "title": "O2 UK: Pixel 8 Pro specifications",
+        "url": "https://www.o2.co.uk/help/phones-sims-and-devices/google/pixel-8-pro-android-14/specifications",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "oneplus-12",
+    "slug": "oneplus-12",
+    "name": "OnePlus 12",
+    "brandId": "oneplus",
+    "categoryId": "smartphones",
+    "model": "CPH2573 (India)",
+    "keywords": [
+      "oneplus 12",
+      "cph2573 (india)"
+    ],
+    "overview": "A 6.82-inch OnePlus flagship with the Snapdragon 8 Gen 3 chip, 120 Hz LTPO display and 100 W wired charging, released in December 2023.",
+    "keyFeatures": [
+      "Snapdragon 8 Gen 3",
+      "6.82-inch LTPO display, 120 Hz",
+      "5400 mAh battery, 100 W wired",
+      "Up to 16 GB RAM"
+    ],
+    "pros": [
+      "Confirmed on the manufacturer's India and global spec pages",
+      "220 g weight"
+    ],
+    "cons": [
+      "The US model is listed with 80 W wired charging in Wikipedia; this record uses the 100 W figure from OnePlus",
+      "India launch date not separately verified"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "12 GB / 256 GB",
+        "priceINR": null
+      },
+      {
+        "label": "16 GB / 512 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-12-11",
+    "announcedOn": "2023-12-05",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Snapdragon 8 Gen 3",
+      "processor_family": "Snapdragon",
+      "ram_gb": 12,
+      "storage_gb": 256,
+      "display_in": 6.82,
+      "display_type": "LTPO AMOLED",
+      "refresh_hz": 120,
+      "battery_mah": 5400,
+      "charging_w": 100,
+      "os": "Android",
+      "weight_g": 220
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "OnePlus India: 12 specifications",
+      "url": "https://www.oneplus.in/12/specs"
+    },
+    "sources": [
+      {
+        "covers": "Snapdragon 8 Gen 3, LPDDR5X and UFS 4.0, 12 GB + 256 GB and 16 GB + 512 GB, 6.82 in 120 Hz, 5400 mAh, 100 W SUPERVOOC, 220 g, OxygenOS 14",
+        "title": "OnePlus India: 12 specifications",
+        "url": "https://www.oneplus.in/12/specs",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Same chip, memory, display, battery, charging and weight figures as the India page",
+        "title": "OnePlus Global: 12 specifications",
+        "url": "https://www.oneplus.com/global/12/specs",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Announcement (5 Dec 2023) and release (11 Dec 2023) dates, model numbers PJD110, CPH2573, CPH2581, CPH2583",
+        "title": "Wikipedia: OnePlus 12",
+        "url": "https://en.wikipedia.org/wiki/OnePlus_12",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "oneplus-nord-ce-4-5g",
+    "slug": "oneplus-nord-ce-4-5g",
+    "name": "OnePlus Nord CE 4 5G",
+    "brandId": "oneplus",
+    "categoryId": "smartphones",
+    "model": "CPH2613",
+    "keywords": [
+      "oneplus nord ce 4 5g",
+      "cph2613"
+    ],
+    "overview": "A mid-range OnePlus phone with the Snapdragon 7 Gen 3 chip, 6.7-inch AMOLED display and 100 W wired charging.",
+    "keyFeatures": [
+      "Snapdragon 7 Gen 3",
+      "6.7-inch AMOLED, up to 120 Hz",
+      "5500 mAh battery, 100 W wired",
+      "8 GB RAM"
+    ],
+    "pros": [
+      "100 W wired charging",
+      "Confirmed on the manufacturer spec page"
+    ],
+    "cons": [
+      "Launch date comes from Wikipedia only",
+      "No wireless charging"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2024-04-01",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Snapdragon 7 Gen 3",
+      "processor_family": "Snapdragon",
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "display_in": 6.7,
+      "display_type": "AMOLED",
+      "refresh_hz": 120,
+      "battery_mah": 5500,
+      "charging_w": 100,
+      "has_5g": true,
+      "os": "Android",
+      "weight_g": 186
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "OnePlus India: Nord CE4 5G specifications",
+      "url": "https://www.oneplus.in/nord-ce4-5g/specs"
+    },
+    "sources": [
+      {
+        "covers": "Snapdragon 7 Gen 3, 8 GB LPDDR4x, 128/256 GB UFS 3.1, 6.7 in AMOLED 2412 x 1080, 5500 mAh, 100 W SUPERVOOC, approx. 186 g, OxygenOS 14",
+        "title": "OnePlus India: Nord CE4 5G specifications",
+        "url": "https://www.oneplus.in/nord-ce4-5g/specs",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Release date (1 Apr 2024), model number CPH2613, Android 14",
+        "title": "Wikipedia: OnePlus Nord CE4",
+        "url": "https://en.wikipedia.org/wiki/OnePlus_Nord_CE4",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "redmi-note-13-pro-plus-5g",
+    "slug": "redmi-note-13-pro-plus-5g",
+    "name": "Redmi Note 13 Pro+ 5G",
+    "brandId": "xiaomi",
+    "categoryId": "smartphones",
+    "model": "Redmi Note 13 Pro Plus 5G",
+    "keywords": [
+      "redmi note 13 pro+ 5g",
+      "redmi note 13 pro plus 5g"
+    ],
+    "overview": "A Redmi mid-range 5G phone with the MediaTek Dimensity 7200 Ultra chip, a 120 Hz curved AMOLED display and 120 W wired charging, launched in India in January 2024.",
+    "keyFeatures": [
+      "Dimensity 7200 Ultra",
+      "6.67-inch curved AMOLED, 120 Hz",
+      "5000 mAh battery, 120 W wired",
+      "Up to 12 GB RAM and 512 GB storage"
+    ],
+    "pros": [
+      "120 W wired charging",
+      "Three memory configurations confirmed by three sources"
+    ],
+    "cons": [
+      "Wireless charging is stated by one source only, so it is not recorded",
+      "The software version is described differently by two sources"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      },
+      {
+        "label": "12 GB / 256 GB",
+        "priceINR": null
+      },
+      {
+        "label": "12 GB / 512 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2024-01-04",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "MediaTek Dimensity 7200 Ultra",
+      "processor_family": "MediaTek",
+      "ram_gb": 8,
+      "storage_gb": 256,
+      "display_in": 6.67,
+      "display_type": "Curved AMOLED",
+      "refresh_hz": 120,
+      "battery_mah": 5000,
+      "charging_w": 120,
+      "has_5g": true,
+      "os": "Android",
+      "weight_g": 204.5
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "FoneArena: Redmi Note 13 Pro+ price and specifications",
+      "url": "https://www.fonearena.com/blog/413333/redmi-note-13-pro-price-india-specifications.html"
+    },
+    "sources": [
+      {
+        "covers": "Dimensity 7200-Ultra (4 nm), 6.67 in curved AMOLED 1220 x 2712 at 120 Hz, 5000 mAh, 120 W, 204.5 g glass, 8/256, 12/256 and 12/512 GB",
+        "title": "FoneArena: Redmi Note 13 Pro+ price and specifications",
+        "url": "https://www.fonearena.com/blog/413333/redmi-note-13-pro-price-india-specifications.html",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch date 4 Jan 2024, 8 GB + 256 GB, 5000 mAh, 120 W, 161.4 x 74.2 x 8.9 mm, no wireless charging",
+        "title": "Beebom: Redmi Note 13 Pro Plus 5G specifications",
+        "url": "https://gadgets.beebom.com/mobile/redmi-note-13-pro-plus-5g",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch on 4 Jan 2024; Dimensity 7200-Ultra; 8/256 GB, 12/256 GB and 12/512 GB",
+        "title": "Business Today: Redmi Note 13 Pro+ launch in India",
+        "url": "https://www.businesstoday.in/amp/technology/news/story/redmi-note-13-pro-plus-launched-in-india-at-rs-31999-check-offers-specs-features-other-details-411835-2024-01-04",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "xiaomi-14-civi",
+    "slug": "xiaomi-14-civi",
+    "name": "Xiaomi 14 CIVI",
+    "brandId": "xiaomi",
+    "categoryId": "smartphones",
+    "model": "Xiaomi 14 CIVI",
+    "keywords": [
+      "xiaomi 14 civi",
+      "xiaomi 14 civi"
+    ],
+    "overview": "A Xiaomi phone with the Snapdragon 8s Gen 3 chip, 120 Hz AMOLED display and 67 W wired charging, launched in India in June 2024.",
+    "keyFeatures": [
+      "Snapdragon 8s Gen 3",
+      "6.55-inch AMOLED, 120 Hz",
+      "4700 mAh battery, 67 W wired",
+      "8 GB or 12 GB RAM"
+    ],
+    "pros": [
+      "Launch date confirmed by three sources",
+      "Two memory configurations confirmed"
+    ],
+    "cons": [
+      "Weight and dimensions come from one source, so they are not recorded",
+      "Wireless charging is reported by one source only"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      },
+      {
+        "label": "12 GB / 512 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2024-06-12",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Snapdragon 8s Gen 3",
+      "processor_family": "Snapdragon",
+      "ram_gb": 8,
+      "storage_gb": 256,
+      "display_in": 6.55,
+      "display_type": "AMOLED",
+      "refresh_hz": 120,
+      "battery_mah": 4700,
+      "charging_w": 67,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "FoneArena: Xiaomi 14 CIVI price and specifications",
+      "url": "https://www.fonearena.com/blog/426151/xiaomi-14-civi-price-india-specifications.html"
+    },
+    "sources": [
+      {
+        "covers": "Snapdragon 8s Gen 3 (4 nm), 6.55 in 120 Hz, 4700 mAh, 67 W, 8/256 and 12/512 GB, HyperOS on Android 14",
+        "title": "FoneArena: Xiaomi 14 CIVI price and specifications",
+        "url": "https://www.fonearena.com/blog/426151/xiaomi-14-civi-price-india-specifications.html",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch on 12 Jun 2024; Snapdragon 8s Gen 3; 8 GB + 256 GB and 12 GB + 512 GB",
+        "title": "Beebom: Xiaomi 14 CIVI launch in India",
+        "url": "https://beebom.com/xiaomi-14-civi-launches-india-price-specs-availability",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch on 12 Jun 2024; Snapdragon 8s Gen 3; 4700 mAh; 67 W",
+        "title": "Digit: Xiaomi 14 CIVI launch in India",
+        "url": "https://www.digit.in/news/mobile-phones/xiaomi-14-civi-launched-in-india-with-leica-optics-snapdragon-8s-gen3-and-more.html",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "poco-x6-pro",
+    "slug": "poco-x6-pro",
+    "name": "POCO X6 Pro",
+    "brandId": "poco",
+    "categoryId": "smartphones",
+    "model": "POCO X6 Pro",
+    "keywords": [
+      "poco x6 pro",
+      "poco x6 pro"
+    ],
+    "overview": "A POCO phone with the MediaTek Dimensity 8300 Ultra chip, a 120 Hz AMOLED display and 67 W wired charging, launched in India in January 2024.",
+    "keyFeatures": [
+      "Dimensity 8300 Ultra",
+      "6.67-inch AMOLED, 120 Hz",
+      "5000 mAh battery, 67 W wired",
+      "8 GB or 12 GB RAM"
+    ],
+    "pros": [
+      "Launch date confirmed by two sources",
+      "Two memory configurations confirmed"
+    ],
+    "cons": [
+      "Weight and thickness conflict between sources, so they are not recorded",
+      "Wireless charging is reported by one source only"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      },
+      {
+        "label": "12 GB / 512 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2024-01-11",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "MediaTek Dimensity 8300 Ultra",
+      "processor_family": "MediaTek",
+      "ram_gb": 8,
+      "storage_gb": 256,
+      "display_in": 6.67,
+      "display_type": "AMOLED",
+      "refresh_hz": 120,
+      "battery_mah": 5000,
+      "charging_w": 67,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "FoneArena: POCO X6 Pro price and specifications",
+      "url": "https://www.fonearena.com/blog/414048/poco-x6-pro-price-india-specifications.html"
+    },
+    "sources": [
+      {
+        "covers": "Dimensity 8300-Ultra, 6.67 in 1220 x 2712 at 120 Hz, 5000 mAh typical, 67 W, Android 14 with HyperOS, 8/256 and 12/512 GB",
+        "title": "FoneArena: POCO X6 Pro price and specifications",
+        "url": "https://www.fonearena.com/blog/414048/poco-x6-pro-price-india-specifications.html",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch date 11 Jan 2024; 8 GB + 256 GB; 6.67 in AMOLED 120 Hz; 67 W",
+        "title": "Beebom: POCO X6 Pro specifications",
+        "url": "https://gadgets.beebom.com/mobile/poco-x6-pro?view=specs",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Dimensity 8300-Ultra; 8 GB + 256 GB and 12 GB + 512 GB",
+        "title": "The Quint: POCO X6 and X6 Pro launch",
+        "url": "https://www.thequint.com/tech-and-auto/gadgets/poco-x6-and-poco-x6-pro-launched-in-india-know-the-specifications-price-design-availability-and-details",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "motorola-edge-50-fusion",
+    "slug": "motorola-edge-50-fusion",
+    "name": "Motorola Edge 50 Fusion",
+    "brandId": "motorola",
+    "categoryId": "smartphones",
+    "model": "Edge 50 Fusion",
+    "keywords": [
+      "motorola edge 50 fusion",
+      "edge 50 fusion"
+    ],
+    "overview": "A Motorola mid-range phone with the Snapdragon 7s Gen 2 chip, a 144 Hz curved pOLED display and 68 W wired charging, launched in India in May 2024.",
+    "keyFeatures": [
+      "Snapdragon 7s Gen 2",
+      "6.7-inch curved pOLED, 144 Hz",
+      "5000 mAh battery, 68 W wired",
+      "8 GB or 12 GB RAM"
+    ],
+    "pros": [
+      "144 Hz display",
+      "Launch date confirmed by three sources"
+    ],
+    "cons": [
+      "Weight and dimensions come from one source, so they are not recorded",
+      "Wireless charging is reported by one source only"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "12 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2024-05-16",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Snapdragon 7s Gen 2",
+      "processor_family": "Snapdragon",
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "display_in": 6.7,
+      "display_type": "Curved pOLED",
+      "refresh_hz": 144,
+      "battery_mah": 5000,
+      "charging_w": 68,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "GSMArena: Motorola brings Edge 50 Fusion to India",
+      "url": "https://www.gsmarena.com/motorola_brings_edge_50_fusion_to_india-news-62894.php"
+    },
+    "sources": [
+      {
+        "covers": "Launch on 16 May 2024; Snapdragon 7s Gen 2; 144 Hz; 8/128 GB at INR 22,999 and 12/256 GB at INR 24,999",
+        "title": "GSMArena: Motorola brings Edge 50 Fusion to India",
+        "url": "https://www.gsmarena.com/motorola_brings_edge_50_fusion_to_india-news-62894.php",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch on 16 May 2024; 6.7 in p-OLED 1080 x 2400 at 144 Hz; 5000 mAh; 68 W; Android 14",
+        "title": "Beebom: Motorola Edge 50 Fusion",
+        "url": "https://gadgets.beebom.com/mobile/motorola-edge-50-fusion",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "8 GB/128 GB and 12 GB/256 GB; Snapdragon 7s Gen 2; 5000 mAh",
+        "title": "Beebom: Moto Edge 50 Fusion India price and specs",
+        "url": "https://beebom.com/moto-edge-50-fusion-india-price-specs/amp/",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "motorola-moto-g85-5g",
+    "slug": "motorola-moto-g85-5g",
+    "name": "Motorola Moto G85 5G",
+    "brandId": "motorola",
+    "categoryId": "smartphones",
+    "model": "moto g85 5G",
+    "keywords": [
+      "motorola moto g85 5g",
+      "moto g85 5g"
+    ],
+    "overview": "A Motorola mid-range 5G phone with the Snapdragon 6s Gen 3 chip and a 120 Hz curved pOLED display, launched in India in July 2024.",
+    "keyFeatures": [
+      "Snapdragon 6s Gen 3",
+      "6.67-inch curved pOLED, 120 Hz",
+      "5000 mAh battery",
+      "8 GB RAM and 128 GB storage"
+    ],
+    "pros": [
+      "Launch date confirmed by two sources",
+      "172 g weight"
+    ],
+    "cons": [
+      "Wired charging is stated as 33 W and 30 W, so it is not recorded",
+      "Only the 8 GB / 128 GB configuration is confirmed by two sources"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2024-07-10",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Snapdragon 6s Gen 3",
+      "processor_family": "Snapdragon",
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "display_in": 6.67,
+      "display_type": "Curved pOLED",
+      "refresh_hz": 120,
+      "battery_mah": 5000,
+      "has_5g": true,
+      "os": "Android",
+      "weight_g": 172
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "FoneArena: moto g85 5G price and specifications",
+      "url": "https://www.fonearena.com/blog/428518/moto-g85-5g-price-india-specifications.html"
+    },
+    "sources": [
+      {
+        "covers": "Launch 10 Jul 2024; Snapdragon 6s Gen 3; 8 GB + 128 GB; 6.67 in curved pOLED 120 Hz; 5000 mAh",
+        "title": "FoneArena: moto g85 5G price and specifications",
+        "url": "https://www.fonearena.com/blog/428518/moto-g85-5g-price-india-specifications.html",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch 10 Jul 2024; 8 GB + 128 GB; 6.67 in p-OLED 120 Hz; 5000 mAh; 172 g; Android 14 with MyUX",
+        "title": "Beebom: Motorola G85 5G specifications",
+        "url": "https://gadgets.beebom.com/mobile/motorola-g85-5g",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "oppo-reno11-5g",
+    "slug": "oppo-reno11-5g",
+    "name": "OPPO Reno11 5G",
+    "brandId": "oppo",
+    "categoryId": "smartphones",
+    "model": "Reno11 5G",
+    "keywords": [
+      "oppo reno11 5g",
+      "reno11 5g"
+    ],
+    "overview": "An OPPO mid-range 5G phone with the MediaTek Dimensity 7050 chip, a 120 Hz AMOLED display and 67 W SUPERVOOC charging, launched in India in January 2024.",
+    "keyFeatures": [
+      "MediaTek Dimensity 7050",
+      "6.7-inch AMOLED, 120 Hz",
+      "5000 mAh battery, 67 W",
+      "8 GB RAM and 256 GB storage"
+    ],
+    "pros": [
+      "Launch date confirmed by two sources",
+      "182 g weight"
+    ],
+    "cons": [
+      "The 8 GB / 128 GB configuration is reported by one source only and is not listed",
+      "Wireless charging is reported by one source only"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2024-01-12",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "MediaTek Dimensity 7050",
+      "processor_family": "MediaTek",
+      "ram_gb": 8,
+      "storage_gb": 256,
+      "display_in": 6.7,
+      "display_type": "AMOLED",
+      "refresh_hz": 120,
+      "battery_mah": 5000,
+      "charging_w": 67,
+      "has_5g": true,
+      "os": "Android",
+      "weight_g": 182
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "FoneArena: OPPO Reno11 price and specifications",
+      "url": "https://www.fonearena.com/blog/?p=414142"
+    },
+    "sources": [
+      {
+        "covers": "Launch 12 Jan 2024; Dimensity 7050; 6.7 in 2412 x 1080 at 120 Hz; 5000 mAh; 67 W SuperVOOC; ColorOS 14",
+        "title": "FoneArena: OPPO Reno11 price and specifications",
+        "url": "https://www.fonearena.com/blog/?p=414142",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch 12 Jan 2024; 8 GB + 256 GB; 6.7 in AMOLED 120 Hz; 5000 mAh; 67 W; 182 g",
+        "title": "Beebom: OPPO Reno11 5G 8GB 256GB specifications",
+        "url": "https://gadgets.beebom.com/mobile/oppo-reno11-5g-8gb-256gb?view=specs",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "oppo-f25-pro-5g",
+    "slug": "oppo-f25-pro-5g",
+    "name": "OPPO F25 Pro 5G",
+    "brandId": "oppo",
+    "categoryId": "smartphones",
+    "model": "F25 Pro 5G",
+    "keywords": [
+      "oppo f25 pro 5g",
+      "f25 pro 5g"
+    ],
+    "overview": "An OPPO mid-range 5G phone with the MediaTek Dimensity 7050 chip, a 120 Hz AMOLED display and 67 W SUPERVOOC charging, launched in India in February 2024.",
+    "keyFeatures": [
+      "MediaTek Dimensity 7050",
+      "6.7-inch AMOLED, 120 Hz",
+      "5000 mAh battery, 67 W",
+      "8 GB RAM, 128 GB or 256 GB storage"
+    ],
+    "pros": [
+      "Launch date confirmed by four sources",
+      "177 g weight"
+    ],
+    "cons": [
+      "Sale date differs between sources (4 or 5 March 2024)",
+      "Wireless charging is reported by one source only"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2024-02-29",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "MediaTek Dimensity 7050",
+      "processor_family": "MediaTek",
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "display_in": 6.7,
+      "display_type": "AMOLED",
+      "refresh_hz": 120,
+      "battery_mah": 5000,
+      "charging_w": 67,
+      "has_5g": true,
+      "os": "Android",
+      "weight_g": 177
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "FoneArena: OPPO F25 Pro price and specifications",
+      "url": "https://www.fonearena.com/blog/418035/oppo-f25-pro-price-india-specifications.html"
+    },
+    "sources": [
+      {
+        "covers": "Launch 29 Feb 2024; Dimensity 7050, 6 nm; 8 GB LPDDR4x with 128/256 GB UFS 3.1; 6.7 in 120 Hz; 5000 mAh; 67 W; 177 g; ColorOS 14",
+        "title": "FoneArena: OPPO F25 Pro price and specifications",
+        "url": "https://www.fonearena.com/blog/418035/oppo-f25-pro-price-india-specifications.html",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch 29 Feb 2024; 8 GB + 128 GB and 8 GB + 256 GB; 6.7 in 2412 x 1080 at 120 Hz; 67 W; 177 g",
+        "title": "Beebom: OPPO F25 Pro 5G specifications",
+        "url": "https://gadgets.beebom.com/mobile/oppo-f25-pro-5g",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch 29 Feb 2024; 64 MP triple camera; 5000 mAh battery",
+        "title": "Business Today: OPPO F25 Pro 5G launch in India",
+        "url": "https://www.businesstoday.in/amp/technology/news/story/oppo-f25-pro-5g-with-64mp-triple-rear-camera-setup-5000-mah-battery-launched-in-india-price-specs-and-more-419544-2024-02-29",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "iqoo-neo-9-pro",
+    "slug": "iqoo-neo-9-pro",
+    "name": "iQOO Neo 9 Pro",
+    "brandId": "iqoo",
+    "categoryId": "smartphones",
+    "model": "Neo 9 Pro",
+    "keywords": [
+      "iqoo neo 9 pro",
+      "neo 9 pro"
+    ],
+    "overview": "An iQOO phone with the Snapdragon 8 Gen 2 chip, a 6.78-inch AMOLED display and 120 W wired charging, launched in India in February 2024.",
+    "keyFeatures": [
+      "Snapdragon 8 Gen 2",
+      "6.78-inch AMOLED",
+      "5160 mAh battery, 120 W wired",
+      "8 GB or 12 GB RAM"
+    ],
+    "pros": [
+      "Launch date confirmed by three sources",
+      "Three memory configurations confirmed"
+    ],
+    "cons": [
+      "Display resolution and refresh rate conflict between sources, so they are not recorded",
+      "Weight and dimensions were not found in any readable source"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      },
+      {
+        "label": "12 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2024-02-22",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Snapdragon 8 Gen 2",
+      "processor_family": "Snapdragon",
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "display_in": 6.78,
+      "display_type": "AMOLED",
+      "battery_mah": 5160,
+      "charging_w": 120,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "The Quint: iQOO Neo 9 Pro launch in India",
+      "url": "https://www.thequint.com/tech-and-auto/tech-news/iqoo-neo-9-pro-launched-in-india-sale-date-price-discounts-features-and-specs"
+    },
+    "sources": [
+      {
+        "covers": "Launch on 22 Feb 2024; Snapdragon 8 Gen 2 with Q1 chip; 8/256 and 12/256 GB; 5160 mAh; 120 W SuperVOOC; Funtouch OS 14",
+        "title": "The Quint: iQOO Neo 9 Pro launch in India",
+        "url": "https://www.thequint.com/tech-and-auto/tech-news/iqoo-neo-9-pro-launched-in-india-sale-date-price-discounts-features-and-specs",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch on 22 Feb 2024; Snapdragon 8 Gen 2; 8 GB + 256 GB; 12 GB + 256 GB; 120 W",
+        "title": "Business Today: iQOO Neo 9 Pro launch in India",
+        "url": "https://www.businesstoday.in/amp/technology/news/story/iqoo-neo-9-pro-launched-with-snapdragon-8-gen-2-check-price-features-offers-specifications-418556-2024-02-22",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Snapdragon 8 Gen 2; 8/128 GB, 8/256 GB; 5160 mAh; 120 W",
+        "title": "Beebom: iQOO Neo9 Pro launch in India",
+        "url": "https://beebom.com/iqoo-neo9-pro-launched-india",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
   }
 ]

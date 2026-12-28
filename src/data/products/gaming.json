@@ -200,5 +200,84 @@
     "dataCompiledOn": "2026-12-20",
     "retailerRatings": [],
     "priceStatus": "unavailable"
+  },
+  {
+    "id": "valve-steam-deck-oled",
+    "slug": "valve-steam-deck-oled",
+    "name": "Valve Steam Deck OLED",
+    "brandId": "valve",
+    "categoryId": "gaming",
+    "model": "Steam Deck OLED",
+    "keywords": [
+      "valve steam deck oled",
+      "steam deck oled"
+    ],
+    "overview": "A handheld gaming PC with a 7.4-inch 90 Hz OLED display, 16 GB RAM and 512 GB or 1 TB storage, released on 16 November 2023.",
+    "keyFeatures": [
+      "7.4-inch HDR OLED, 90 Hz",
+      "16 GB LPDDR5 RAM",
+      "512 GB or 1 TB storage",
+      "50 Wh battery"
+    ],
+    "pros": [
+      "Release date confirmed by two secondary sources",
+      "Two storage options with the same RAM"
+    ],
+    "cons": [
+      "Valve's own store page was not read, so specifications rest on secondary sources",
+      "Current US prices changed in 2026 and are not recorded"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "16 GB / 512 GB",
+        "priceINR": null
+      },
+      {
+        "label": "16 GB / 1 TB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-11-16",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "console_type": "Hybrid / handheld",
+      "processor": "AMD Zen 2 (4 cores) with RDNA 2 GPU (8 CU)",
+      "ram_gb": 16,
+      "storage_gb": 512,
+      "display_in": 7.4,
+      "display_type": "OLED",
+      "refresh_hz": 90,
+      "optical_drive": false
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "TotalTech: Steam Deck OLED release date and price",
+      "url": "https://totaltech.blog/steam-deck-oled-release-date-price-information"
+    },
+    "sources": [
+      {
+        "covers": "Released 16 Nov 2023; 7.4 in HDR OLED up to 90 Hz; 6nm AMD APU; 50 Wh; 16 GB LPDDR5; 512 GB or 1 TB",
+        "title": "TotalTech: Steam Deck OLED release date and price",
+        "url": "https://totaltech.blog/steam-deck-oled-release-date-price-information",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Storage options and 16 GB LPDDR5 memory; secondary source",
+        "title": "Console Alley: Steam Deck OLED specs and price",
+        "url": "https://consolealley.com/steam-deck-oled/",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
   }
 ]

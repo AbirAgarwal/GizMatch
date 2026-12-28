@@ -297,5 +297,231 @@
     },
     "dataCompiledOn": "2026-12-20",
     "priceStatus": "unavailable"
+  },
+  {
+    "id": "apple-macbook-air-13-m3",
+    "slug": "apple-macbook-air-13-m3",
+    "name": "Apple MacBook Air 13-inch (M3)",
+    "brandId": "apple",
+    "categoryId": "laptops",
+    "model": "MacBook Air 13 M3 (2024)",
+    "keywords": [
+      "apple macbook air 13-inch (m3)",
+      "macbook air 13 m3 (2024)"
+    ],
+    "overview": "A 13.6-inch MacBook Air with the Apple M3 chip, announced in March 2024 and available from 8 March 2024.",
+    "keyFeatures": [
+      "Apple M3 chip",
+      "13.6-inch Liquid Retina display, 2560 x 1664",
+      "Weighs 1.237 kg",
+      "macOS Sonoma"
+    ],
+    "pros": [
+      "Confirmed by two sources on processor, display and weight",
+      "Available with 8 GB RAM and 256 GB storage"
+    ],
+    "cons": [
+      "Maximum storage differs between sources (1 TB vs 2 TB), so it is not recorded",
+      "Battery capacity comes from one source only, so it is not recorded"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2024-03-08",
+    "announcedOn": "2024-03-04",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Apple M3",
+      "processor_brand": "Apple",
+      "graphics": "Apple M3 integrated GPU (8 or 10 core)",
+      "dedicated_gpu": false,
+      "ram_gb": 8,
+      "storage_gb": 256,
+      "display_in": 13.6,
+      "display_type": "IPS LCD",
+      "refresh_hz": 60,
+      "touchscreen": false,
+      "weight_kg": 1.237,
+      "os": "macOS",
+      "laptop_type": "Ultraportable"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "FoneArena: MacBook Air M3 price and features in India",
+      "url": "https://www.fonearena.com/blog/418334/apple-macbook-air-m3-price-india-features.html"
+    },
+    "sources": [
+      {
+        "covers": "Announced 4 Mar 2024, availability from 8 Mar 2024; M3 with 8-core CPU and up to 10-core GPU; up to 24 GB RAM; launch price INR 1,14,900 for 8/256 GB",
+        "title": "FoneArena: MacBook Air M3 price and features in India",
+        "url": "https://www.fonearena.com/blog/418334/apple-macbook-air-m3-price-india-features.html",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "M3 with 8 or 10 GPU cores; 8, 16 or 24 GB RAM; 13.6 in 2560 x 1664 IPS at 60 Hz; 1.237 kg; macOS 14 Sonoma; 52.6 Wh (one source)",
+        "title": "Notebookcheck: MacBook Air 13 M3 review",
+        "url": "https://www.notebookcheck.net/Apple-MacBook-Air-13-M3-review-A-lot-faster-and-with-Wi-Fi-6E.811129.0.html",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "apple-macbook-air-13-m2",
+    "slug": "apple-macbook-air-13-m2",
+    "name": "Apple MacBook Air 13-inch (M2)",
+    "brandId": "apple",
+    "categoryId": "laptops",
+    "model": "MacBook Air 13 M2 (2022)",
+    "keywords": [
+      "apple macbook air 13-inch (m2)",
+      "macbook air 13 m2 (2022)"
+    ],
+    "overview": "A 13.6-inch MacBook Air with the Apple M2 chip, announced in July 2022 and shipped from 15 July 2022.",
+    "keyFeatures": [
+      "Apple M2 chip (8-core CPU)",
+      "Up to 10-core GPU",
+      "13.6-inch Liquid Retina display",
+      "Up to 24 GB unified memory"
+    ],
+    "pros": [
+      "Launch date and core specs confirmed by Apple's newsroom",
+      "Weighs about 1.24 kg"
+    ],
+    "cons": [
+      "Memory and storage configurations are not listed, because only one source was readable",
+      "Refresh rate and battery capacity were not confirmed by the source"
+    ],
+    "startingPriceINR": null,
+    "variants": [],
+    "launchedOn": "2022-07-15",
+    "announcedOn": "2022-07-06",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Apple M2",
+      "processor_brand": "Apple",
+      "graphics": "Up to 10-core GPU",
+      "dedicated_gpu": false,
+      "display_in": 13.6,
+      "display_type": "IPS LCD (Liquid Retina)",
+      "weight_kg": 1.24,
+      "os": "macOS",
+      "laptop_type": "Ultraportable"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "Apple Newsroom: all-new MacBook Air with M2",
+      "url": "https://www.apple.com/newsroom/2022/07/all-new-macbook-air-with-m2-available-to-order-starting-friday-july-8/"
+    },
+    "sources": [
+      {
+        "covers": "Orders from 8 Jul 2022, shipping from 15 Jul 2022; M2 with 8-core CPU and up to 10-core GPU; up to 24 GB unified memory; 13.6 in Liquid Retina; 2.7 lb; 18 hours video playback",
+        "title": "Apple Newsroom: all-new MacBook Air with M2",
+        "url": "https://www.apple.com/newsroom/2022/07/all-new-macbook-air-with-m2-available-to-order-starting-friday-july-8/",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "lenovo-ideapad-slim-5-14-ryzen-ai-7-350",
+    "slug": "lenovo-ideapad-slim-5-14-ryzen-ai-7-350",
+    "name": "Lenovo IdeaPad Slim 5 14 (Ryzen AI 7 350)",
+    "brandId": "lenovo",
+    "categoryId": "laptops",
+    "model": "IdeaPad Slim 5 14AKP10",
+    "keywords": [
+      "lenovo ideapad slim 5 14 (ryzen ai 7 350)",
+      "ideapad slim 5 14akp10"
+    ],
+    "overview": "A 14-inch Lenovo laptop with the AMD Ryzen AI 7 350 processor and a 60 Wh battery, launched in India in February 2025.",
+    "keyFeatures": [
+      "AMD Ryzen AI 7 350",
+      "Radeon 860M graphics",
+      "14-inch WUXGA (1920 x 1200), 60 Hz",
+      "60 Wh battery"
+    ],
+    "pros": [
+      "Processor family, display resolution, refresh rate and battery confirmed by two sources",
+      "Launch in February 2025 confirmed by two sources"
+    ],
+    "cons": [
+      "RAM type conflicts (DDR5 vs LPDDR5X), so RAM is not recorded",
+      "Press reports of 120 Hz are not supported by the Lenovo spec sheet, so refresh is recorded as 60 Hz",
+      "Weight differs by panel (1.19 kg vs 1.39 kg), so it is not recorded"
+    ],
+    "startingPriceINR": null,
+    "variants": [],
+    "launchedOn": "2025-02-24",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "AMD Ryzen AI 7 350",
+      "processor_brand": "AMD",
+      "graphics": "AMD Radeon 860M",
+      "dedicated_gpu": false,
+      "display_in": 14,
+      "display_type": "WUXGA IPS or OLED",
+      "refresh_hz": 60,
+      "battery_wh": 60,
+      "os": "Windows 11",
+      "laptop_type": "Everyday"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "Lenovo PSREF: IdeaPad Slim 5 14AKP10 specification",
+      "url": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_5_14AKP10/IdeaPad_Slim_5_14AKP10_Spec.html"
+    },
+    "sources": [
+      {
+        "covers": "Ryzen AI 7 350 and Ryzen AI 5 340; Radeon 860M; 14 in WUXGA 1920 x 1200 at 60 Hz; 60 Wh; Windows 11 Home or Pro; HDMI 2.1; Wi-Fi 7",
+        "title": "Lenovo PSREF: IdeaPad Slim 5 14AKP10 specification",
+        "url": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_5_14AKP10/IdeaPad_Slim_5_14AKP10_Spec.html",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch in India, 24 Feb 2025; 60 Wh battery; WUXGA OLED",
+        "title": "Business Today: Lenovo launches IdeaPad Slim 5 in India",
+        "url": "https://www.businesstoday.in/technology/news/story/lenovo-launches-ideapad-slim-5-in-india-check-features-processor-price-465721-2025-02-24",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launched in India 25 Feb 2025; 60 Wh; 16/32 GB DDR5 line-wide; line-wide launch price INR 91,990",
+        "title": "FoneArena: Lenovo IdeaPad Slim 5 2025 price and features",
+        "url": "https://www.fonearena.com/blog/446947/lenovo-ideapad-slim-5-2025-price-india-features.html",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
   }
 ]

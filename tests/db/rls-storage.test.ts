@@ -3,7 +3,7 @@ import type { SqlClient } from "../../scripts/catalog/db";
 import { asRole, expectDenied, loadedDatabase } from "./harness";
 
 let db: SqlClient;
-const PUBLISHED_COUNT = 36;
+const PUBLISHED_COUNT = 64;
 
 beforeAll(async () => {
   ({ db } = await loadedDatabase());

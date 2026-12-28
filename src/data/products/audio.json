@@ -207,5 +207,127 @@
     "dataCompiledOn": "2026-12-20",
     "retailerRatings": [],
     "priceStatus": "unavailable"
+  },
+  {
+    "id": "nothing-ear-2",
+    "slug": "nothing-ear-2",
+    "name": "Nothing Ear (2)",
+    "brandId": "nothing",
+    "categoryId": "audio",
+    "model": "Ear (2)",
+    "keywords": [
+      "nothing ear (2)",
+      "ear (2)"
+    ],
+    "overview": "Wireless earbuds with active noise cancellation, an 11.6 mm driver and LHDC support, announced in March 2023.",
+    "keyFeatures": [
+      "Active noise cancellation",
+      "11.6 mm driver",
+      "Bluetooth 5.3",
+      "LHDC 5.0, AAC and SBC codecs"
+    ],
+    "pros": [
+      "IP54 earbuds and IP55 case",
+      "Bluetooth 5.3 confirmed by two sources"
+    ],
+    "cons": [
+      "Battery life conflicts between sources, so it is not recorded",
+      "India price (INR 9,999) comes from one source only; it is not recorded as a verified price"
+    ],
+    "startingPriceINR": null,
+    "variants": [],
+    "launchedOn": "2023-03-22",
+    "announcedOn": "2023-03-22",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "type": "In-ear",
+      "anc": true,
+      "bluetooth": "5.3",
+      "water_resistance": "IP54 earbuds, IP55 case"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "GSMArena: Nothing Ear (2) announced",
+      "url": "https://m.gsmarena.com/nothing_ear_2_announced_with_improved_anc_lhdc_support_and_personalized_sound_profiles-news-57981.php"
+    },
+    "sources": [
+      {
+        "covers": "Announced 22 Mar 2023; 11.6 mm driver; ANC; LHDC 5.0, AAC, SBC; Bluetooth 5.3; IP54 buds and IP55 case; USD 149 / EUR 149 / GBP 129",
+        "title": "GSMArena: Nothing Ear (2) announced",
+        "url": "https://m.gsmarena.com/nothing_ear_2_announced_with_improved_anc_lhdc_support_and_personalized_sound_profiles-news-57981.php",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "samsung-galaxy-buds2-pro",
+    "slug": "samsung-galaxy-buds2-pro",
+    "name": "Samsung Galaxy Buds2 Pro",
+    "brandId": "samsung",
+    "categoryId": "audio",
+    "model": "Galaxy Buds2 Pro",
+    "keywords": [
+      "samsung galaxy buds2 pro",
+      "galaxy buds2 pro"
+    ],
+    "overview": "In-ear wireless earbuds with active noise cancellation and IPX7 water resistance, launched at Galaxy Unpacked in August 2022.",
+    "keyFeatures": [
+      "Active noise cancellation",
+      "IPX7 water resistance",
+      "Bluetooth 5.3",
+      "In-ear design"
+    ],
+    "pros": [
+      "IPX7 water resistance confirmed by two sources",
+      "Bluetooth 5.3 confirmed by two sources"
+    ],
+    "cons": [
+      "Total battery with case conflicts between sources (29 h vs 18 h), so it is not recorded",
+      "Driver size and launch date come from one source"
+    ],
+    "startingPriceINR": null,
+    "variants": [],
+    "launchedOn": "2022-08-10",
+    "announcedOn": "2022-08-10",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "type": "In-ear",
+      "anc": true,
+      "bluetooth": "5.3",
+      "water_resistance": "IPX7"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart",
+      "croma",
+      "reliance-digital"
+    ],
+    "source": {
+      "name": "GSMArena: Samsung Galaxy Buds2 Pro specs, price and sale date",
+      "url": "https://gsmarena.com/samsung_galaxy_buds2_pro_specs_price_sale_date-news-55367.php"
+    },
+    "sources": [
+      {
+        "covers": "Launch at Galaxy Unpacked (10 Aug 2022); 10 mm driver; ANC; 5 h with ANC on and 8 h off per bud; Bluetooth 5.3; IPX7; EUR 230",
+        "title": "GSMArena: Samsung Galaxy Buds2 Pro specs, price and sale date",
+        "url": "https://gsmarena.com/samsung_galaxy_buds2_pro_specs_price_sale_date-news-55367.php",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
   }
 ]
