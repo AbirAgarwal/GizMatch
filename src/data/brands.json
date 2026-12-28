@@ -100,5 +100,17 @@
     "name": "Fairphone",
     "origin": "International",
     "website": "https://www.fairphone.com/"
+  },
+  {
+    "id": "realme",
+    "name": "Realme",
+    "origin": "International",
+    "website": "https://www.realme.com/in/"
+  },
+  {
+    "id": "vivo",
+    "name": "Vivo",
+    "origin": "International",
+    "website": "https://www.vivo.com/in/"
   }
 ]

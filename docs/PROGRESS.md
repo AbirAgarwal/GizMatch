@@ -172,6 +172,23 @@ Production import plan (NOT executed; needs approval):
 4. Only after approval: run the non-dry-run import against production, then confirm the public view lists 33 products and the archived count is unchanged.
 No migration is required; the new records use existing columns.
 
+## Catalogue batch 3: OnePlus, Realme, Vivo (this batch)
+
+Catalogue: 36 products in JSON (33 before). Added: OnePlus 12R, Realme 12 Pro 5G, Vivo V30 5G. Brands added: Realme, Vivo (origin "International", the only non-Indian value the database allows).
+
+Sources: Beebom spec database only (gadgets.beebom.com, checked 2026-12-28). Each record names that single source. No independent cross-check was completed for these three, so they are not fully verified. Exact variants: only the 8 GB / 128 GB configuration listed by Beebom. Realme's 12 GB variant is mentioned in a Beebom timeline, but no storage pairing is given, so it is not added. Prices are null.
+
+Blocked sources this batch (recorded so they are not retried):
+- Beebom tablet pages (iPad 10th gen, OnePlus Pad, Xiaomi Pad 6, Redmi Pad SE): 404.
+- Beebom Redmi Note 13 Pro 5G: 404.
+- Notebookcheck laptop pages (MacBook Air 15 M3, IdeaPad Slim 5 Ryzen AI 7 350, Vivobook S 16 OLED): 404 or "page not found".
+
+Not done in this batch: laptops, tablets, wearables, audio, gaming, other electronics (no products added); images (none found; registry empty); customer re-test of the expanded catalogue; production import dry-run.
+
+Test results: typecheck passes; full suite 35 files, 580 passed, 1 skipped; clean build with CATALOG_SOURCE=json passes its output check (384 files).
+
+Production: the live Supabase catalogue still has 31 products. The 3 new products and 2 brands exist only in JSON. No production import has been run.
+
 ## Verification run on this phase
 
 - `npx tsc --noEmit`: passes.
