@@ -385,18 +385,21 @@
     "sources": [
       {
         "covers": "manufacturer spec page (India): chipset, display, battery, 100 W charging, weight, dimensions, 8 GB / 128 GB and 16 GB / 256 GB configurations, LPDDR5X and UFS 3.1 memory",
+        "sourceType": "manufacturer",
         "title": "OnePlus India: 12R specifications",
         "url": "https://www.oneplus.in/12r/specs",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "manufacturer spec page (global): chipset, display, battery, charging, weight, dimensions, colours Cool Blue and Iron Gray, 16 GB / 256 GB listed",
+        "sourceType": "manufacturer",
         "title": "OnePlus Global: 12R specifications",
         "url": "https://www.oneplus.com/global/12r/specs",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "spec database: launch date 23 Jan 2024 and availability; the only source for the launch date",
+        "sourceType": "independent_publication",
         "title": "Beebom: OnePlus 12R full specifications",
         "url": "https://gadgets.beebom.com/mobile/oneplus-12r?view=specs",
         "checkedOn": "2026-12-28"
@@ -479,18 +482,21 @@
     "sources": [
       {
         "covers": "manufacturer spec page (India): chipset, display, battery, 67 W charging, weight, dimensions, RAM 8 GB and ROM 128/256 GB",
+        "sourceType": "manufacturer",
         "title": "Realme India: 12 Pro specifications",
         "url": "https://www.realme.com/in/realme-12-pro/specs",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "manufacturer spec page (global): chipset, battery, charging, weight, dimensions, colours Submarine Blue and Navigator Beige",
+        "sourceType": "manufacturer",
         "title": "Realme Global: 12 Pro specifications",
         "url": "https://www.realme.com/global/realme-12-pro/specs",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "spec database: launch date 29 Jan 2024 and availability; the only source for the launch date",
+        "sourceType": "independent_publication",
         "title": "Beebom: Realme 12 Pro 5G full specifications",
         "url": "https://gadgets.beebom.com/mobile/realme-12-pro-5g?view=specs",
         "checkedOn": "2026-12-28"
@@ -573,18 +579,21 @@
     "sources": [
       {
         "covers": "manufacturer spec page (India): chipset, 6.78-inch 120 Hz display, 5000 mAh, 80 W wired, weight, RAM and storage; the page gives no launch date",
+        "sourceType": "manufacturer",
         "title": "Vivo India: V30 specifications",
         "url": "https://www.vivo.com/in/products/v30",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "independent review: chipset, display, battery, 80 W charging, no wireless charging, weight; states 8 GB / 128 GB priced in India",
+        "sourceType": "independent_publication",
         "title": "Notebookcheck: Vivo V30 series review",
         "url": "https://www.notebookcheck.net/Vivo-V30-Series.821349.0.html",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "spec database: launch date 07 Mar 2024, dimensions 164.36 x 75.1 x 7.45 mm, colours; the only source for the dimensions and the launch date",
+        "sourceType": "independent_publication",
         "title": "Beebom: Vivo V30 5G full specifications",
         "url": "https://gadgets.beebom.com/mobile/vivo-v30-5g?view=specs",
         "checkedOn": "2026-12-28"
@@ -661,12 +670,14 @@
     "sources": [
       {
         "covers": "Announcement (12 Sep 2023) and sale (22 Sep 2023) dates, storage tiers, A16 chip, 6 GB RAM, weight, dimensions, iOS 17",
+        "sourceType": null,
         "title": "Wikipedia: iPhone 15",
         "url": "https://en.wikipedia.org/wiki/IPhone_15",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "A16 Bionic, 6.1 in XDR OLED, 1179 x 2556, 3349 mAh, 171 g, 147.6 x 71.6 x 7.8 mm, storage tiers",
+        "sourceType": null,
         "title": "Vodafone UK: iPhone 15 specifications",
         "url": "https://deviceguides.vodafone.co.uk/apple/iphone-15-ios-17/specifications",
         "checkedOn": "2026-12-28"
@@ -735,12 +746,14 @@
     "sources": [
       {
         "covers": "Exynos 1380, 6.6 in 1080 x 2340 at 120 Hz, 5000 mAh, 128/256 GB storage, 209 g, 161.7 x 78 x 8.2 mm, Android 14 with One UI 6.1",
+        "sourceType": null,
         "title": "O2 UK: Galaxy A35 5G specifications",
         "url": "https://www.o2.co.uk/help/phones-sims-and-devices/samsung/galaxy-a35-5g-android-14/specifications",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Announcement (11 Mar 2024) and release (15 Mar 2024) dates, 25 W charging, Exynos 1380",
+        "sourceType": null,
         "title": "Wikipedia: Samsung Galaxy A35",
         "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A35",
         "checkedOn": "2026-12-28"
@@ -819,12 +832,14 @@
     "sources": [
       {
         "covers": "Exynos 2200, 8 GB RAM, 128/256 GB, 6.4 in Dynamic AMOLED 2X at 120 Hz, 4500 mAh, 209 g, 158.0 x 76.5 x 8.2 mm, Android 13 with One UI 5.1",
+        "sourceType": "manufacturer",
         "title": "Samsung India: Galaxy S23 FE specifications",
         "url": "https://www.samsung.com/in/support/mobile-devices/specifications-for-the-new-galaxy-s23-fe",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Announcement and availability dates, 25 W wired and 15 W wireless charging, Snapdragon 8 Gen 1 in the US variant",
+        "sourceType": null,
         "title": "Wikipedia: Samsung Galaxy S23 FE",
         "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23_FE",
         "checkedOn": "2026-12-28"
@@ -898,6 +913,7 @@
     "sources": [
       {
         "covers": "Announcement and release dates (May 2023), Tensor G2, 8 GB RAM, 128 GB UFS 3.1, 6.1 in OLED 2400 x 1080 at 90 Hz, 4385 mAh, 193.5 g, 152 x 72.9 x 9 mm, Android 13",
+        "sourceType": null,
         "title": "Wikipedia: Pixel 7a",
         "url": "https://en.wikipedia.org/wiki/Pixel_7a",
         "checkedOn": "2026-12-28"
@@ -983,12 +999,14 @@
     "sources": [
       {
         "covers": "Announcement (4 Oct 2023) and release (12 Oct 2023) dates, Tensor G3, 12 GB RAM, storage tiers, 30 W wired, 23 W wireless, 5050 mAh, 213 g, Android 14",
+        "sourceType": null,
         "title": "Wikipedia: Pixel 8 Pro",
         "url": "https://en.wikipedia.org/wiki/Pixel_8_Pro",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Tensor G3 (4 nm), 12 GB RAM, 6.7 in LTPO OLED at 120 Hz, 5050 mAh, 213 g, 162.6 x 76.5 x 8.8 mm, Android 14",
+        "sourceType": null,
         "title": "O2 UK: Pixel 8 Pro specifications",
         "url": "https://www.o2.co.uk/help/phones-sims-and-devices/google/pixel-8-pro-android-14/specifications",
         "checkedOn": "2026-12-28"
@@ -1066,18 +1084,21 @@
     "sources": [
       {
         "covers": "Snapdragon 8 Gen 3, LPDDR5X and UFS 4.0, 12 GB + 256 GB and 16 GB + 512 GB, 6.82 in 120 Hz, 5400 mAh, 100 W SUPERVOOC, 220 g, OxygenOS 14",
+        "sourceType": "manufacturer",
         "title": "OnePlus India: 12 specifications",
         "url": "https://www.oneplus.in/12/specs",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Same chip, memory, display, battery, charging and weight figures as the India page",
+        "sourceType": "manufacturer",
         "title": "OnePlus Global: 12 specifications",
         "url": "https://www.oneplus.com/global/12/specs",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Announcement (5 Dec 2023) and release (11 Dec 2023) dates, model numbers PJD110, CPH2573, CPH2581, CPH2583",
+        "sourceType": null,
         "title": "Wikipedia: OnePlus 12",
         "url": "https://en.wikipedia.org/wiki/OnePlus_12",
         "checkedOn": "2026-12-28"
@@ -1155,12 +1176,14 @@
     "sources": [
       {
         "covers": "Snapdragon 7 Gen 3, 8 GB LPDDR4x, 128/256 GB UFS 3.1, 6.7 in AMOLED 2412 x 1080, 5500 mAh, 100 W SUPERVOOC, approx. 186 g, OxygenOS 14",
+        "sourceType": "manufacturer",
         "title": "OnePlus India: Nord CE4 5G specifications",
         "url": "https://www.oneplus.in/nord-ce4-5g/specs",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Release date (1 Apr 2024), model number CPH2613, Android 14",
+        "sourceType": null,
         "title": "Wikipedia: OnePlus Nord CE4",
         "url": "https://en.wikipedia.org/wiki/OnePlus_Nord_CE4",
         "checkedOn": "2026-12-28"
@@ -1242,18 +1265,21 @@
     "sources": [
       {
         "covers": "Dimensity 7200-Ultra (4 nm), 6.67 in curved AMOLED 1220 x 2712 at 120 Hz, 5000 mAh, 120 W, 204.5 g glass, 8/256, 12/256 and 12/512 GB",
+        "sourceType": "independent_publication",
         "title": "FoneArena: Redmi Note 13 Pro+ price and specifications",
         "url": "https://www.fonearena.com/blog/413333/redmi-note-13-pro-price-india-specifications.html",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch date 4 Jan 2024, 8 GB + 256 GB, 5000 mAh, 120 W, 161.4 x 74.2 x 8.9 mm, no wireless charging",
+        "sourceType": "independent_publication",
         "title": "Beebom: Redmi Note 13 Pro Plus 5G specifications",
         "url": "https://gadgets.beebom.com/mobile/redmi-note-13-pro-plus-5g",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch on 4 Jan 2024; Dimensity 7200-Ultra; 8/256 GB, 12/256 GB and 12/512 GB",
+        "sourceType": "independent_publication",
         "title": "Business Today: Redmi Note 13 Pro+ launch in India",
         "url": "https://www.businesstoday.in/amp/technology/news/story/redmi-note-13-pro-plus-launched-in-india-at-rs-31999-check-offers-specs-features-other-details-411835-2024-01-04",
         "checkedOn": "2026-12-28"
@@ -1329,18 +1355,21 @@
     "sources": [
       {
         "covers": "Snapdragon 8s Gen 3 (4 nm), 6.55 in 120 Hz, 4700 mAh, 67 W, 8/256 and 12/512 GB, HyperOS on Android 14",
+        "sourceType": "independent_publication",
         "title": "FoneArena: Xiaomi 14 CIVI price and specifications",
         "url": "https://www.fonearena.com/blog/426151/xiaomi-14-civi-price-india-specifications.html",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch on 12 Jun 2024; Snapdragon 8s Gen 3; 8 GB + 256 GB and 12 GB + 512 GB",
+        "sourceType": "independent_publication",
         "title": "Beebom: Xiaomi 14 CIVI launch in India",
         "url": "https://beebom.com/xiaomi-14-civi-launches-india-price-specs-availability",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch on 12 Jun 2024; Snapdragon 8s Gen 3; 4700 mAh; 67 W",
+        "sourceType": "independent_publication",
         "title": "Digit: Xiaomi 14 CIVI launch in India",
         "url": "https://www.digit.in/news/mobile-phones/xiaomi-14-civi-launched-in-india-with-leica-optics-snapdragon-8s-gen3-and-more.html",
         "checkedOn": "2026-12-28"
@@ -1416,18 +1445,21 @@
     "sources": [
       {
         "covers": "Dimensity 8300-Ultra, 6.67 in 1220 x 2712 at 120 Hz, 5000 mAh typical, 67 W, Android 14 with HyperOS, 8/256 and 12/512 GB",
+        "sourceType": "independent_publication",
         "title": "FoneArena: POCO X6 Pro price and specifications",
         "url": "https://www.fonearena.com/blog/414048/poco-x6-pro-price-india-specifications.html",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch date 11 Jan 2024; 8 GB + 256 GB; 6.67 in AMOLED 120 Hz; 67 W",
+        "sourceType": "independent_publication",
         "title": "Beebom: POCO X6 Pro specifications",
         "url": "https://gadgets.beebom.com/mobile/poco-x6-pro?view=specs",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Dimensity 8300-Ultra; 8 GB + 256 GB and 12 GB + 512 GB",
+        "sourceType": "independent_publication",
         "title": "The Quint: POCO X6 and X6 Pro launch",
         "url": "https://www.thequint.com/tech-and-auto/gadgets/poco-x6-and-poco-x6-pro-launched-in-india-know-the-specifications-price-design-availability-and-details",
         "checkedOn": "2026-12-28"
@@ -1503,18 +1535,21 @@
     "sources": [
       {
         "covers": "Launch on 16 May 2024; Snapdragon 7s Gen 2; 144 Hz; 8/128 GB at INR 22,999 and 12/256 GB at INR 24,999",
+        "sourceType": "independent_publication",
         "title": "GSMArena: Motorola brings Edge 50 Fusion to India",
         "url": "https://www.gsmarena.com/motorola_brings_edge_50_fusion_to_india-news-62894.php",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch on 16 May 2024; 6.7 in p-OLED 1080 x 2400 at 144 Hz; 5000 mAh; 68 W; Android 14",
+        "sourceType": "independent_publication",
         "title": "Beebom: Motorola Edge 50 Fusion",
         "url": "https://gadgets.beebom.com/mobile/motorola-edge-50-fusion",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "8 GB/128 GB and 12 GB/256 GB; Snapdragon 7s Gen 2; 5000 mAh",
+        "sourceType": "independent_publication",
         "title": "Beebom: Moto Edge 50 Fusion India price and specs",
         "url": "https://beebom.com/moto-edge-50-fusion-india-price-specs/amp/",
         "checkedOn": "2026-12-28"
@@ -1587,12 +1622,14 @@
     "sources": [
       {
         "covers": "Launch 10 Jul 2024; Snapdragon 6s Gen 3; 8 GB + 128 GB; 6.67 in curved pOLED 120 Hz; 5000 mAh",
+        "sourceType": "independent_publication",
         "title": "FoneArena: moto g85 5G price and specifications",
         "url": "https://www.fonearena.com/blog/428518/moto-g85-5g-price-india-specifications.html",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch 10 Jul 2024; 8 GB + 128 GB; 6.67 in p-OLED 120 Hz; 5000 mAh; 172 g; Android 14 with MyUX",
+        "sourceType": "independent_publication",
         "title": "Beebom: Motorola G85 5G specifications",
         "url": "https://gadgets.beebom.com/mobile/motorola-g85-5g",
         "checkedOn": "2026-12-28"
@@ -1666,12 +1703,14 @@
     "sources": [
       {
         "covers": "Launch 12 Jan 2024; Dimensity 7050; 6.7 in 2412 x 1080 at 120 Hz; 5000 mAh; 67 W SuperVOOC; ColorOS 14",
+        "sourceType": "independent_publication",
         "title": "FoneArena: OPPO Reno11 price and specifications",
         "url": "https://www.fonearena.com/blog/?p=414142",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch 12 Jan 2024; 8 GB + 256 GB; 6.7 in AMOLED 120 Hz; 5000 mAh; 67 W; 182 g",
+        "sourceType": "independent_publication",
         "title": "Beebom: OPPO Reno11 5G 8GB 256GB specifications",
         "url": "https://gadgets.beebom.com/mobile/oppo-reno11-5g-8gb-256gb?view=specs",
         "checkedOn": "2026-12-28"
@@ -1749,18 +1788,21 @@
     "sources": [
       {
         "covers": "Launch 29 Feb 2024; Dimensity 7050, 6 nm; 8 GB LPDDR4x with 128/256 GB UFS 3.1; 6.7 in 120 Hz; 5000 mAh; 67 W; 177 g; ColorOS 14",
+        "sourceType": "independent_publication",
         "title": "FoneArena: OPPO F25 Pro price and specifications",
         "url": "https://www.fonearena.com/blog/418035/oppo-f25-pro-price-india-specifications.html",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch 29 Feb 2024; 8 GB + 128 GB and 8 GB + 256 GB; 6.7 in 2412 x 1080 at 120 Hz; 67 W; 177 g",
+        "sourceType": "independent_publication",
         "title": "Beebom: OPPO F25 Pro 5G specifications",
         "url": "https://gadgets.beebom.com/mobile/oppo-f25-pro-5g",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch 29 Feb 2024; 64 MP triple camera; 5000 mAh battery",
+        "sourceType": "independent_publication",
         "title": "Business Today: OPPO F25 Pro 5G launch in India",
         "url": "https://www.businesstoday.in/amp/technology/news/story/oppo-f25-pro-5g-with-64mp-triple-rear-camera-setup-5000-mah-battery-launched-in-india-price-specs-and-more-419544-2024-02-29",
         "checkedOn": "2026-12-28"
@@ -1839,18 +1881,21 @@
     "sources": [
       {
         "covers": "Launch on 22 Feb 2024; Snapdragon 8 Gen 2 with Q1 chip; 8/256 and 12/256 GB; 5160 mAh; 120 W SuperVOOC; Funtouch OS 14",
+        "sourceType": "independent_publication",
         "title": "The Quint: iQOO Neo 9 Pro launch in India",
         "url": "https://www.thequint.com/tech-and-auto/tech-news/iqoo-neo-9-pro-launched-in-india-sale-date-price-discounts-features-and-specs",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch on 22 Feb 2024; Snapdragon 8 Gen 2; 8 GB + 256 GB; 12 GB + 256 GB; 120 W",
+        "sourceType": "independent_publication",
         "title": "Business Today: iQOO Neo 9 Pro launch in India",
         "url": "https://www.businesstoday.in/amp/technology/news/story/iqoo-neo-9-pro-launched-with-snapdragon-8-gen-2-check-price-features-offers-specifications-418556-2024-02-22",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Snapdragon 8 Gen 2; 8/128 GB, 8/256 GB; 5160 mAh; 120 W",
+        "sourceType": "independent_publication",
         "title": "Beebom: iQOO Neo9 Pro launch in India",
         "url": "https://beebom.com/iqoo-neo9-pro-launched-india",
         "checkedOn": "2026-12-28"
@@ -1929,12 +1974,14 @@
     "sources": [
       {
         "covers": "Launch on 17 July 2024; price from Rs 19,999; 6 GB/128 GB, 8 GB/128 GB and 8 GB/256 GB variants; 6000 mAh, 25 W",
+        "sourceType": "independent_publication",
         "title": "Business Today: Samsung launches Galaxy M35 5G in India at Rs 19,999",
         "url": "https://www.businesstoday.in/amp/technology/news/story/samsung-launches-galaxy-m35-5g-in-india-at-rs-19999-check-specs-features-more-437503-2024-07-17",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch date announcement for 17 July 2024",
+        "sourceType": "independent_publication",
         "title": "GSMArena: Samsung Galaxy M35 is launching in India on July 17",
         "url": "https://www.gsmarena.com/samsung_galaxy_m35_is_launching_in_india_on_july_17-news-63579.php",
         "checkedOn": "2026-12-28"
@@ -2014,12 +2061,14 @@
     "sources": [
       {
         "covers": "Launch on 4 January 2024 in India",
+        "sourceType": "independent_publication",
         "title": "Gizmochina: Redmi Note 13 5G India launch",
         "url": "https://www.gizmochina.com/2024/01/04/redmi-note-13-5g-india-launch/",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Display, Dimensity 6080, 5000 mAh battery, 33 W charging, 108 MP camera, variants",
+        "sourceType": "independent_publication",
         "title": "FoneArena: Redmi Note 13 5G price India specifications",
         "url": "https://www.fonearena.com/blog/413335/redmi-note-13-5g-price-india-specifications.html",
         "checkedOn": "2026-12-28"
@@ -2095,12 +2144,14 @@
     "sources": [
       {
         "covers": "Launch on 30 July 2024; Snapdragon 7s Gen 2; 6.7-inch OLED 120 Hz; 5200 mAh; 80 W SuperVOOC; variants",
+        "sourceType": "independent_publication",
         "title": "Smartprix: Realme 13 Pro Series 5G launched in India",
         "url": "https://www.smartprix.com/bytes/realme-13-pro-series-5g-launched-in-india/",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch date of 30 July 2024 for the 13 Pro series",
+        "sourceType": "independent_publication",
         "title": "Gizmochina: Realme 13 Pro series launched in India",
         "url": "https://www.gizmochina.com/2024/07/30/realme-13-pro-series-launched-in-india/",
         "checkedOn": "2026-12-28"
@@ -2175,12 +2226,14 @@
     "sources": [
       {
         "covers": "Launch date of 21 March 2024",
+        "sourceType": "independent_publication",
         "title": "GSMArena: vivo T3 launch date announced",
         "url": "https://m.gsmarena.com/vivo_t3_5g_launch_date-news-62019.php",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Dimensity 7200, 6.67-inch AMOLED 120 Hz, 5000 mAh, 44 W; 8 GB/128 GB and 8 GB/256 GB variants",
+        "sourceType": "independent_publication",
         "title": "Business Insider India: Vivo T3 5G launched starting at Rs 19,999",
         "url": "https://www.businessinsider.in/tech/mobile/news/vivo-t3-5g-with-dimensity-7200-launched-in-india-starting-at-19999/articleshow/108672671.cms",
         "checkedOn": "2026-12-28"
@@ -2250,12 +2303,14 @@
     "sources": [
       {
         "covers": "Launch at 12 PM IST on 16 April 2024; Dimensity 7025; 6.5-inch 120 Hz; 6000 mAh",
+        "sourceType": "independent_publication",
         "title": "Business Standard: Motorola launches Moto G64 5G at Rs 14,999 onwards",
         "url": "https://www.business-standard.com/amp/technology/gadgets/motorola-launches-moto-g64-5g-smartphone-at-rs-14-999-onwards-details-here-124041600419_1.html",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "12 GB + 256 GB variant",
+        "sourceType": "independent_publication",
         "title": "Beebom: Moto G64 5G (12GB + 256GB)",
         "url": "https://gadgets.beebom.com/mobile/moto-g64-5g-12gb-256gb",
         "checkedOn": "2026-12-28"
@@ -2330,12 +2385,14 @@
     "sources": [
       {
         "covers": "India launch on 12 March 2024; Dimensity 7200; Sony IMX882 50 MP; 5000 mAh; 44 W; 8 GB/128 GB and 8 GB/256 GB",
+        "sourceType": "independent_publication",
         "title": "Smartprix: iQOO Z9 5G launched in India with Sony IMX882 OIS camera and Dimensity 7200",
         "url": "https://www.smartprix.com/bytes/iqoo-z9-5g-smartphone-launched-in-india/",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Display 6.67-inch FHD+ AMOLED 120 Hz; prices Rs 19,999 and Rs 21,999",
+        "sourceType": "independent_publication",
         "title": "FoneArena: iQOO Z9 5G launched in India starting at Rs 19,999",
         "url": "https://www.fonearena.com/blog/418975/iqoo-z9-price-india-specifications.html",
         "checkedOn": "2026-12-28"
@@ -2410,12 +2467,14 @@
     "sources": [
       {
         "covers": "Launch in India on 8 July 2024; Dimensity 7300; 5000 mAh with 33 W charging (charger sold separately)",
+        "sourceType": "independent_publication",
         "title": "Gizmochina: CMF Phone 1 launched",
         "url": "https://www.gizmochina.com/2024/07/08/cmf-phone-1-launched/",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "6.67-inch AMOLED 120 Hz; Rs 15,999 (6 GB/128 GB) and Rs 17,999 (8 GB/128 GB)",
+        "sourceType": "independent_publication",
         "title": "FoneArena: CMF Phone 1 launched in India starting at Rs 15,999",
         "url": "https://www.fonearena.com/blog/428132/cmf-phone-1-price-india-specifications.html",
         "checkedOn": "2026-12-28"
@@ -2487,12 +2546,14 @@
     "sources": [
       {
         "covers": "Launch in India on 21 June 2024 at Rs 19,999 for 8 GB/256 GB; 6.78-inch AMOLED; 33 W wired; 15 W wireless",
+        "sourceType": "independent_publication",
         "title": "GSMArena: Infinix Note 40 5G launches in India with 120 Hz AMOLED screen, wireless charging",
         "url": "https://m.gsmarena.com/infinix_note_40_5g_launches_in_india_with_120_hz_amoled_screen_wireless_charging-news-63381.php",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Dimensity 7020; 108 MP main camera; 8 GB/256 GB",
+        "sourceType": "independent_publication",
         "title": "Gizmochina: Infinix Note 40 5G launch India",
         "url": "https://www.gizmochina.com/2024/06/21/infinix-note-40-5g-launch-india/",
         "checkedOn": "2026-12-28"
@@ -2565,12 +2626,14 @@
     "sources": [
       {
         "covers": "Launch on 29 March 2024; sale from 4 April; 6.78-inch 120 Hz AMOLED; 6000 mAh; 70 W; 8 GB/256 GB and 12 GB/256 GB",
+        "sourceType": "independent_publication",
         "title": "GSMArena: Tecno Pova 6 Pro launched in India",
         "url": "https://m.gsmarena.com/tecno_pova_6_pro_india_price_sale_date-news-62221.php",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch 29 March 2024 on Amazon; 70 W fast charging",
+        "sourceType": "independent_publication",
         "title": "India TV News: Tecno Pova 6 Pro 5G launched in India",
         "url": "https://www.indiatvnews.com/technology/news/tecno-pova-6-pro-5g-launched-in-india-check-price-specifications-availability-2024-03-29-923698",
         "checkedOn": "2026-12-28"
@@ -2642,12 +2705,14 @@
     "sources": [
       {
         "covers": "Launch in India on 16 May 2023 with 8 GB/256 GB; Dimensity 7050; 6.78-inch AMOLED 120 Hz; 4700 mAh; 66 W; 50 MP",
+        "sourceType": "independent_publication",
         "title": "Smartprix: Lava Agni 2 5G launched in India",
         "url": "https://www.smartprix.com/bytes/lava-agni-2-5g-launched-in-india/",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Announcement with Dimensity 7050 and 50 MP main camera",
+        "sourceType": "independent_publication",
         "title": "GSMArena: Lava Agni 2 announced with Dimensity 7050 and 50MP main cam",
         "url": "https://m.gsmarena.com/lava_agni_2_announced_with_dimensity_7050_and_50mp_main_cam-news-58566.php",
         "checkedOn": "2026-12-28"
@@ -2730,12 +2795,14 @@
     "sources": [
       {
         "covers": "Launch on 5 August 2023; Snapdragon 4 Gen 2; 6.79-inch FHD+ 90 Hz LCD; 5000 mAh; 18 W; 4/64 GB to 6/128 GB at launch",
+        "sourceType": "independent_publication",
         "title": "FoneArena: POCO M6 Pro 5G launched in India starting at Rs 10,999",
         "url": "https://www.fonearena.com/blog/401374/poco-m6-pro-5g-price-india-specifications.html",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch date and first sale on 9 August 2023 on Flipkart",
+        "sourceType": "independent_publication",
         "title": "91mobiles: POCO M6 Pro 5G launched in India: price, specifications, release date",
         "url": "https://www.91mobiles.com/hub/poco-m6-pro-5g-launched-india-price-specifications-release-date/amp/",
         "checkedOn": "2026-12-28"
@@ -2811,12 +2878,14 @@
     "sources": [
       {
         "covers": "Launch on 4 March 2024; 6000 mAh battery; AMOLED display; four generations of Android updates",
+        "sourceType": "official_announcement",
         "title": "Samsung India newsroom: Galaxy F15 5G unveiled",
         "url": "https://news.samsung.com/in/samsung-unveils-galaxy-f15-5g-with-segment-best-samoled-display-4-generations-of-android-upgrades-5-years-of-security-updates-and-6000mah-battery",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Samsung India product pages for the 4 GB, 6 GB and 8 GB memory variants with 128 GB storage",
+        "sourceType": "manufacturer",
         "title": "Samsung India: Galaxy F15 5G (6 GB Memory)",
         "url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f15-5g-black-128gb-sm-e156bzkgins/",
         "checkedOn": "2026-12-28"
@@ -2886,12 +2955,14 @@
     "sources": [
       {
         "covers": "Launch in India on 21 July 2022; Tensor chip; 6.1-inch OLED; 12.2 MP with OIS; 4410 mAh; IP67; one 6 GB/128 GB configuration",
+        "sourceType": "independent_publication",
         "title": "Gizmochina: Google Pixel 6a launched in India, price, specifications",
         "url": "https://www.gizmochina.com/2022/07/21/google-pixel-6a-launched-in-india-price-specifications/",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch on 21 July 2022 with the Chalk variant first; Android 12; 6 GB/128 GB",
+        "sourceType": "independent_publication",
         "title": "Business Today: Google launches Pixel 6a in India",
         "url": "https://www.businesstoday.in/amp/technology/launch/story/google-launches-pixel-6a-in-india-check-price-features-342175-2022-07-21",
         "checkedOn": "2026-12-28"
@@ -2968,12 +3039,14 @@
     "sources": [
       {
         "covers": "Launched at the Cloud 11 event on 7 February 2023; Snapdragon 8+ Gen 1; 6.7-inch 120 Hz; 5000 mAh; 100 W; 8 GB/128 GB and 16 GB/256 GB",
+        "sourceType": "independent_publication",
         "title": "Business Today: OnePlus 11R launched at price of Rs 39,999",
         "url": "https://www.businesstoday.in/amp/technology/news/story/oneplus-11r-launched-at-price-of-rs-39999-check-all-specifications-other-details-369413-2023-02-08",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch in India with Snapdragon 8+ Gen 1 and 100 W fast charging",
+        "sourceType": "independent_publication",
         "title": "GSMArena: OnePlus 11R launches in India with Snapdragon 8+ Gen 1, 100W fast charging",
         "url": "https://m.gsmarena.com/oneplus_11r_launches_in_india_with_snapdragon_8_gen_1_100w_fast_charging-news-57468.php",
         "checkedOn": "2026-12-28"
@@ -3044,12 +3117,14 @@
     "sources": [
       {
         "covers": "Launched in India on 11 July 2023; Snapdragon 8+ Gen 1; 6.7-inch display; 4700 mAh; 45 W wired; 15 W wireless; base price Rs 44,999 for 8 GB/128 GB",
+        "sourceType": "independent_publication",
         "title": "Business Today: Nothing Phone (2) with Snapdragon 8+ Gen 1 launched in India",
         "url": "https://www.businesstoday.in/amp/technology/news/story/nothing-phone-2-with-snapdragon-8-gen-1-soc-launched-in-india-check-price-specs-and-more-389270-2023-07-11",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "6.7-inch 1-120Hz LTPO AMOLED with Snapdragon 8+ Gen 1, launched at Rs 44,999",
+        "sourceType": "independent_publication",
         "title": "FoneArena: Nothing Phone (2) launched in India starting at Rs 44,999",
         "url": "https://www.fonearena.com/blog/398721/nothing-phone-2-price-india-specifications.html",
         "checkedOn": "2026-12-28"
@@ -3121,12 +3196,14 @@
     "sources": [
       {
         "covers": "Launch in India on 15 May 2023; Snapdragon 695; 6.72-inch 120 Hz; 5000 mAh; 67 W; single 8 GB/256 GB configuration at Rs 24,999",
+        "sourceType": "independent_publication",
         "title": "FoneArena: OPPO F23 5G launched in India for Rs 24,999",
         "url": "https://www.fonearena.com/blog/393359/oppo-f23-5g-price-india-specifications.html",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launched in India with Snapdragon 695, 120 Hz display and 67 W charging",
+        "sourceType": "independent_publication",
         "title": "91mobiles: OPPO F23 5G launched in India: price, specs and availability",
         "url": "https://www.91mobiles.com/hub/oppo-f23-5g-launched-india-price-specs-availability/",
         "checkedOn": "2026-12-28"
@@ -3206,12 +3283,14 @@
     "sources": [
       {
         "covers": "India launch of the Redmi 13C 5G on 6 December 2023; 4 GB/128 GB, 6 GB/128 GB and 8 GB/256 GB",
+        "sourceType": "independent_publication",
         "title": "Editorji: Redmi 13C 4G and Redmi 13C 5G officially launched in India",
         "url": "https://www.editorji.com/tech-news/mobiles/redmi-13c-4g-and-redmi-13c-5g-officially-launched-in-india-check-specs-price-availability-and-more-1701850880526",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "50 MP dual camera; launch in India as a 5G model",
+        "sourceType": "independent_publication",
         "title": "GSMArena: Xiaomi announces Redmi 13C 5G with new chip, 50 MP dual camera",
         "url": "https://m.gsmarena.com/xiaomi_announces_redmi_13c_5g_with_fancy_design_50_mp_dual_camera-amp-60830.php",
         "checkedOn": "2026-12-28"
@@ -3286,12 +3365,14 @@
     "sources": [
       {
         "covers": "India launch on 9 January 2024; Snapdragon 695; 4 GB and 8 GB options with 128 GB storage; 5000 mAh; 18 W; 50 MP rear camera",
+        "sourceType": "independent_publication",
         "title": "Business Standard: Motorola launches Moto G34 budget 5G smartphone in India",
         "url": "https://www.business-standard.com/technology/gadgets/motorola-launches-moto-g34-budget-5g-smartphone-in-india-know-price-specs-124010900626_1.html",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch in India on 9 January 2024 with sales from 17 January",
+        "sourceType": "independent_publication",
         "title": "Gizmochina: Motorola Moto G34 5G India launch",
         "url": "https://www.gizmochina.com/2024/01/09/motorola-moto-g34-5g-india-launch/",
         "checkedOn": "2026-12-28"
@@ -3366,14 +3447,591 @@
     "sources": [
       {
         "covers": "Launch in India on 2 November 2023 at Rs 9,999 (4 GB/64 GB) and Rs 10,999 (6 GB/128 GB); Dimensity 6020; 6.56-inch HD+ 90 Hz IPS; 5000 mAh; 18 W",
+        "sourceType": "independent_publication",
         "title": "Editorji: Lava Blaze 2 5G launched in India, price, specs",
         "url": "https://www.editorji.com/tech-news/mobiles/lava-blaze-2-5g-launched-check-price-in-india-specs-design-should-you-buy-1698922964723",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Dimensity 6020 with a 90 Hz display and Android 13; launch in India",
+        "sourceType": "independent_publication",
         "title": "GSMArena: Lava Blaze 2 5G unveiled: Dimensity 6020 SoC, Ring Light, bloatware-free Android",
         "url": "https://m.gsmarena.com/lava_blaze_2_5g_features_india_price_sale_date-news-60446.php",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "vivo-t2-pro-5g",
+    "slug": "vivo-t2-pro-5g",
+    "name": "Vivo T2 Pro 5G",
+    "brandId": "vivo",
+    "categoryId": "smartphones",
+    "model": "T2 Pro 5G",
+    "keywords": [
+      "vivo t2 pro 5g",
+      "t2 pro 5g"
+    ],
+    "overview": "A mid-range Vivo 5G phone with a MediaTek Dimensity 7200, a 6.78-inch 120 Hz AMOLED display and 66 W charging, launched in India in September 2023.",
+    "keyFeatures": [
+      "Dimensity 7200",
+      "6.78-inch AMOLED, 120 Hz",
+      "4600 mAh, 66 W wired",
+      "64 MP main camera with OIS"
+    ],
+    "pros": [
+      "120 Hz AMOLED",
+      "66 W charging"
+    ],
+    "cons": [
+      "Model number not confirmed from a manufacturer page"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-09-22",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Dimensity 7200",
+      "processor_family": "MediaTek",
+      "display_in": 6.78,
+      "display_type": "AMOLED",
+      "refresh_hz": 120,
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "main_camera_mp": 64,
+      "battery_mah": 4600,
+      "charging_w": 66,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "FoneArena: Vivo T2 Pro 5G launched in India starting at Rs. 23,999",
+      "url": "https://www.fonearena.com/blog/406022/vivo-t2-pro-5g-price-india-specifications.html"
+    },
+    "sources": [
+      {
+        "covers": "Dimensity 7200; 6.78-inch FHD+ 120 Hz AMOLED; 64 MP main camera; 4600 mAh; 66 W; 8 GB/128 GB at Rs 23,999 and 8 GB/256 GB at Rs 24,999",
+        "sourceType": "independent_publication",
+        "title": "FoneArena: Vivo T2 Pro 5G launched in India starting at Rs. 23,999",
+        "url": "https://www.fonearena.com/blog/406022/vivo-t2-pro-5g-price-india-specifications.html",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch in India in September 2023",
+        "sourceType": "independent_publication",
+        "title": "India TV: Vivo T2 Pro launches in India, price, features and more",
+        "url": "https://www.indiatvnews.com/technology/news/vivo-t2-pro-launches-in-india-price-features-and-more-2023-09-22-894106",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "xiaomi-redmi-note-12-pro-5g",
+    "slug": "xiaomi-redmi-note-12-pro-5g",
+    "name": "Redmi Note 12 Pro 5G",
+    "brandId": "xiaomi",
+    "categoryId": "smartphones",
+    "model": "Redmi Note 12 Pro 5G",
+    "keywords": [
+      "redmi note 12 pro 5g",
+      "redmi note 12 pro 5g"
+    ],
+    "overview": "A mid-range Redmi 5G phone with a MediaTek Dimensity 1080, a 6.67-inch 120 Hz AMOLED display and 67 W charging, launched in India on 5 January 2023.",
+    "keyFeatures": [
+      "Dimensity 1080",
+      "6.67-inch AMOLED, 120 Hz",
+      "5000 mAh, 67 W",
+      "50 MP main camera with OIS"
+    ],
+    "pros": [
+      "67 W charging",
+      "120 Hz AMOLED"
+    ],
+    "cons": [
+      "Model number not confirmed from a manufacturer page"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "6 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-01-05",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Dimensity 1080",
+      "processor_family": "MediaTek",
+      "display_in": 6.67,
+      "display_type": "AMOLED",
+      "refresh_hz": 120,
+      "ram_gb": 6,
+      "storage_gb": 128,
+      "main_camera_mp": 50,
+      "battery_mah": 5000,
+      "charging_w": 67,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "Gizmochina: Redmi Note 12 Pro series India launch",
+      "url": "https://www.gizmochina.com/2023/01/05/redmi-note-12-pro-series-india-launch/"
+    },
+    "sources": [
+      {
+        "covers": "India launch on 5 January 2023 with 6 GB/128 GB, 8 GB/128 GB and 8 GB/256 GB variants",
+        "sourceType": "independent_publication",
+        "title": "Gizmochina: Redmi Note 12 Pro series India launch",
+        "url": "https://www.gizmochina.com/2023/01/05/redmi-note-12-pro-series-india-launch/",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Dimensity 1080; 6.67-inch 120 Hz Pro AMOLED; 50 MP Sony IMX766 OIS; 5000 mAh; 67 W",
+        "sourceType": "independent_publication",
+        "title": "Mobigyaan: Redmi Note 12 Pro 5G India",
+        "url": "https://www.mobigyaan.com/redmi-note-12-pro-5g-india",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "poco-x5-pro-5g",
+    "slug": "poco-x5-pro-5g",
+    "name": "POCO X5 Pro 5G",
+    "brandId": "poco",
+    "categoryId": "smartphones",
+    "model": "X5 Pro 5G",
+    "keywords": [
+      "poco x5 pro 5g",
+      "x5 pro 5g"
+    ],
+    "overview": "A mid-range POCO 5G phone with a Snapdragon 778G, a 6.67-inch 120 Hz AMOLED display and 108 MP main camera, launched in India on 6 February 2023.",
+    "keyFeatures": [
+      "Snapdragon 778G",
+      "6.67-inch AMOLED, 120 Hz",
+      "108 MP main camera",
+      "5000 mAh, 67 W"
+    ],
+    "pros": [
+      "108 MP camera",
+      "120 Hz AMOLED"
+    ],
+    "cons": [
+      "Model number not confirmed from a manufacturer page",
+      "Launch offers differ from list prices"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "6 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-02-06",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Snapdragon 778G",
+      "processor_family": "Snapdragon",
+      "display_in": 6.67,
+      "display_type": "AMOLED",
+      "refresh_hz": 120,
+      "ram_gb": 6,
+      "storage_gb": 128,
+      "main_camera_mp": 108,
+      "battery_mah": 5000,
+      "charging_w": 67,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "Business Today: POCO X5 Pro launched in India at Rs 22,999",
+      "url": "https://www.businesstoday.in/amp/technology/news/story/poco-x5-pro-launched-in-india-at-rs-22999-with-120hz-amoled-display-check-pricing-availability-369195-2023-02-06"
+    },
+    "sources": [
+      {
+        "covers": "India launch on 6 February 2023 at Rs 22,999 (6 GB/128 GB) with 120 Hz AMOLED",
+        "sourceType": "independent_publication",
+        "title": "Business Today: POCO X5 Pro launched in India at Rs 22,999",
+        "url": "https://www.businesstoday.in/amp/technology/news/story/poco-x5-pro-launched-in-india-at-rs-22999-with-120hz-amoled-display-check-pricing-availability-369195-2023-02-06",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Snapdragon 778G; 120 Hz AMOLED display; 108 MP primary camera",
+        "sourceType": "independent_publication",
+        "title": "GSMArena: Xiaomi unveils POCO X5 Pro with Snapdragon 778G",
+        "url": "https://m.gsmarena.com/xiaomi_unveils_poco_x5_pro_with_snapdragon_778g_vanilla_poco_x5_follows-news-57456.php",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "tecno-spark-10-pro",
+    "slug": "tecno-spark-10-pro",
+    "name": "Tecno Spark 10 Pro",
+    "brandId": "tecno",
+    "categoryId": "smartphones",
+    "model": "Spark 10 Pro",
+    "keywords": [
+      "tecno spark 10 pro",
+      "spark 10 pro"
+    ],
+    "overview": "A budget Tecno phone with a MediaTek Helio G88, a 6.78-inch 90 Hz display and a 5000 mAh battery, launched in India on 23 March 2023.",
+    "keyFeatures": [
+      "Helio G88",
+      "6.78-inch LCD, 90 Hz",
+      "5000 mAh, 18 W",
+      "50 MP rear camera, 32 MP selfie"
+    ],
+    "pros": [
+      "90 Hz display",
+      "32 MP selfie camera"
+    ],
+    "cons": [
+      "Launch price described as special; later prices vary",
+      "RAM options disputed between sources, so only the launch configuration is recorded"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-03-23",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Helio G88",
+      "processor_family": "MediaTek",
+      "display_in": 6.78,
+      "display_type": "LCD",
+      "refresh_hz": 90,
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "main_camera_mp": 50,
+      "battery_mah": 5000,
+      "charging_w": 18,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "Gizmochina: Tecno Spark 10 Pro with 90Hz display, Helio G88 SoC launched in India",
+      "url": "https://www.gizmochina.com/2023/03/23/tecno-spark-10-pro-with-90hz-display-helio-g88-soc-launched-in-india/"
+    },
+    "sources": [
+      {
+        "covers": "India launch on 23 March 2023; Helio G88; 6.78-inch 90 Hz; 50 MP rear; 5000 mAh; 18 W; 8 GB/128 GB at Rs 12,499",
+        "sourceType": "independent_publication",
+        "title": "Gizmochina: Tecno Spark 10 Pro with 90Hz display, Helio G88 SoC launched in India",
+        "url": "https://www.gizmochina.com/2023/03/23/tecno-spark-10-pro-with-90hz-display-helio-g88-soc-launched-in-india/",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "6.78-inch FHD+ 90 Hz; 32 MP front camera; priced at Rs 12,499",
+        "sourceType": "independent_publication",
+        "title": "FoneArena: TECNO Spark 10 Pro launched in India for Rs. 12,499",
+        "url": "https://www.fonearena.com/blog/389007/tecno-spark-10-pro-price-india-specifications.html",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "realme-narzo-60-5g",
+    "slug": "realme-narzo-60-5g",
+    "name": "Realme Narzo 60 5G",
+    "brandId": "realme",
+    "categoryId": "smartphones",
+    "model": "Narzo 60 5G",
+    "keywords": [
+      "realme narzo 60 5g",
+      "narzo 60 5g"
+    ],
+    "overview": "A budget Realme 5G phone with a MediaTek Dimensity 6020, a 6.43-inch 90 Hz AMOLED display and 33 W charging, launched in India on 6 July 2023.",
+    "keyFeatures": [
+      "Dimensity 6020",
+      "6.43-inch AMOLED, 90 Hz",
+      "5000 mAh, 33 W"
+    ],
+    "pros": [
+      "AMOLED display at this price",
+      "33 W charging"
+    ],
+    "cons": [
+      "RAM figure disputed between sources (8 GB physical is the one most sources give)",
+      "Model number not confirmed from a manufacturer page"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-07-06",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Dimensity 6020",
+      "processor_family": "MediaTek",
+      "display_in": 6.43,
+      "display_type": "AMOLED",
+      "refresh_hz": 90,
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "battery_mah": 5000,
+      "charging_w": 33,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "Gizmochina: Realme Narzo 60 Pro launch",
+      "url": "https://www.gizmochina.com/2023/07/06/realme-narzo-60-pro-launch/"
+    },
+    "sources": [
+      {
+        "covers": "India launch on 6 July 2023 as part of the Narzo 60 series; 8 GB/128 GB at Rs 17,999 and 8 GB/256 GB at Rs 19,999",
+        "sourceType": "independent_publication",
+        "title": "Gizmochina: Realme Narzo 60 Pro launch",
+        "url": "https://www.gizmochina.com/2023/07/06/realme-narzo-60-pro-launch/",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Dimensity 6020; up to 8 GB physical RAM; 5000 mAh; 33 W",
+        "sourceType": "independent_publication",
+        "title": "Mobigyaan: Realme Narzo 60 5G India",
+        "url": "https://www.mobigyaan.com/realme-narzo-60-5g-india",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "infinix-note-30-5g",
+    "slug": "infinix-note-30-5g",
+    "name": "Infinix Note 30 5G",
+    "brandId": "infinix",
+    "categoryId": "smartphones",
+    "model": "Note 30 5G",
+    "keywords": [
+      "infinix note 30 5g",
+      "note 30 5g"
+    ],
+    "overview": "A budget Infinix 5G phone with a MediaTek Dimensity 6080, a 6.78-inch 120 Hz LCD and a 108 MP main camera, launched in India on 14 June 2023.",
+    "keyFeatures": [
+      "Dimensity 6080",
+      "6.78-inch LCD, 120 Hz",
+      "108 MP rear camera",
+      "5000 mAh, 45 W"
+    ],
+    "pros": [
+      "120 Hz display",
+      "45 W charging"
+    ],
+    "cons": [
+      "LCD, not AMOLED",
+      "Model number not confirmed from a manufacturer page"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "4 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-06-14",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Dimensity 6080",
+      "processor_family": "MediaTek",
+      "display_in": 6.78,
+      "display_type": "LCD",
+      "refresh_hz": 120,
+      "ram_gb": 4,
+      "storage_gb": 128,
+      "main_camera_mp": 108,
+      "battery_mah": 5000,
+      "charging_w": 45,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "Gizmochina: Infinix Note 30 launch",
+      "url": "https://www.gizmochina.com/2023/06/14/infinix-note-30-launch/"
+    },
+    "sources": [
+      {
+        "covers": "India launch on 14 June 2023; Dimensity 6080; 6.78-inch 120 Hz; 108 MP; 5000 mAh; 45 W; 4 GB/128 GB at Rs 14,999 and 8 GB/256 GB at Rs 15,999",
+        "sourceType": "independent_publication",
+        "title": "Gizmochina: Infinix Note 30 launch",
+        "url": "https://www.gizmochina.com/2023/06/14/infinix-note-30-launch/",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Dimensity 6080 with 6.78-inch 120 Hz display and up to 8 GB RAM, launched at Rs 14,999",
+        "sourceType": "independent_publication",
+        "title": "FoneArena: Infinix Note 30 5G launched in India starting at Rs. 14,999",
+        "url": "https://www.fonearena.com/blog/396114/infinix-note-30-5g-price-india-specifications.html",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "samsung-galaxy-a54-5g",
+    "slug": "samsung-galaxy-a54-5g",
+    "name": "Samsung Galaxy A54 5G",
+    "brandId": "samsung",
+    "categoryId": "smartphones",
+    "model": "Galaxy A54 5G",
+    "keywords": [
+      "samsung galaxy a54 5g",
+      "galaxy a54 5g"
+    ],
+    "overview": "A mid-range Samsung 5G phone with an Exynos 1380, a 6.4-inch 120 Hz Super AMOLED display and a 50 MP main camera, launched in India on 28 March 2023.",
+    "keyFeatures": [
+      "Exynos 1380",
+      "6.4-inch Super AMOLED, 120 Hz",
+      "50 MP main camera",
+      "5000 mAh battery"
+    ],
+    "pros": [
+      "Super AMOLED at 120 Hz",
+      "Samsung software support"
+    ],
+    "cons": [
+      "Some outlets gave conflicting chipset names, so Exynos 1380 is taken from Samsung's India release",
+      "Model number not confirmed from a manufacturer page"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-03-28",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Exynos 1380",
+      "processor_family": "Exynos",
+      "display_in": 6.4,
+      "display_type": "Super AMOLED",
+      "refresh_hz": 120,
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "main_camera_mp": 50,
+      "battery_mah": 5000,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "Samsung India: Samsung launches all-new Galaxy A54 5G and A34 5G",
+      "url": "https://news.samsung.com/in/samsung-launches-all-new-galaxy-a54-5g-and-a34-5g-with-stunning-design-and-trendy-colours/1000"
+    },
+    "sources": [
+      {
+        "covers": "Exynos 1380; 8 GB/128 GB at Rs 38,999 and 8 GB/256 GB at Rs 40,999 in Samsung's India launch",
+        "sourceType": "official_announcement",
+        "title": "Samsung India: Samsung launches all-new Galaxy A54 5G and A34 5G",
+        "url": "https://news.samsung.com/in/samsung-launches-all-new-galaxy-a54-5g-and-a34-5g-with-stunning-design-and-trendy-colours/1000",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "India launch on 28 March 2023; 6.4-inch 120 Hz Super AMOLED; 50 MP main camera; 5000 mAh",
+        "sourceType": "independent_publication",
+        "title": "GSMArena: Samsung Galaxy A54 and Galaxy A34 are now shipping in India",
+        "url": "https://m.gsmarena.com/you_can_now_buy_the_samsung_galaxy_a54_and_galaxy_a34_in_india-news-57992.php",
         "checkedOn": "2026-12-28"
       }
     ],

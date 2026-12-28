@@ -364,12 +364,14 @@
     "sources": [
       {
         "covers": "Announced 4 Mar 2024, availability from 8 Mar 2024; M3 with 8-core CPU and up to 10-core GPU; up to 24 GB RAM; launch price INR 1,14,900 for 8/256 GB",
+        "sourceType": "independent_publication",
         "title": "FoneArena: MacBook Air M3 price and features in India",
         "url": "https://www.fonearena.com/blog/418334/apple-macbook-air-m3-price-india-features.html",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "M3 with 8 or 10 GPU cores; 8, 16 or 24 GB RAM; 13.6 in 2560 x 1664 IPS at 60 Hz; 1.237 kg; macOS 14 Sonoma; 52.6 Wh (one source)",
+        "sourceType": "independent_publication",
         "title": "Notebookcheck: MacBook Air 13 M3 review",
         "url": "https://www.notebookcheck.net/Apple-MacBook-Air-13-M3-review-A-lot-faster-and-with-Wi-Fi-6E.811129.0.html",
         "checkedOn": "2026-12-28"
@@ -436,6 +438,7 @@
     "sources": [
       {
         "covers": "Orders from 8 Jul 2022, shipping from 15 Jul 2022; M2 with 8-core CPU and up to 10-core GPU; up to 24 GB unified memory; 13.6 in Liquid Retina; 2.7 lb; 18 hours video playback",
+        "sourceType": "official_announcement",
         "title": "Apple Newsroom: all-new MacBook Air with M2",
         "url": "https://www.apple.com/newsroom/2022/07/all-new-macbook-air-with-m2-available-to-order-starting-friday-july-8/",
         "checkedOn": "2026-12-28"
@@ -503,18 +506,21 @@
     "sources": [
       {
         "covers": "Ryzen AI 7 350 and Ryzen AI 5 340; Radeon 860M; 14 in WUXGA 1920 x 1200 at 60 Hz; 60 Wh; Windows 11 Home or Pro; HDMI 2.1; Wi-Fi 7",
+        "sourceType": "manufacturer",
         "title": "Lenovo PSREF: IdeaPad Slim 5 14AKP10 specification",
         "url": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_5_14AKP10/IdeaPad_Slim_5_14AKP10_Spec.html",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch in India, 24 Feb 2025; 60 Wh battery; WUXGA OLED",
+        "sourceType": "independent_publication",
         "title": "Business Today: Lenovo launches IdeaPad Slim 5 in India",
         "url": "https://www.businesstoday.in/technology/news/story/lenovo-launches-ideapad-slim-5-in-india-check-features-processor-price-465721-2025-02-24",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launched in India 25 Feb 2025; 60 Wh; 16/32 GB DDR5 line-wide; line-wide launch price INR 91,990",
+        "sourceType": "independent_publication",
         "title": "FoneArena: Lenovo IdeaPad Slim 5 2025 price and features",
         "url": "https://www.fonearena.com/blog/446947/lenovo-ideapad-slim-5-2025-price-india-features.html",
         "checkedOn": "2026-12-28"

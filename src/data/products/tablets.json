@@ -277,12 +277,14 @@
     "sources": [
       {
         "covers": "Launch in India; Snapdragon 870; 11 in 2.8K IPS LCD; 8840 mAh; 33 W; 6 GB + 128 GB at Rs 26,999 and 8 GB + 256 GB at Rs 28,999",
+        "sourceType": "independent_publication",
         "title": "The Quint: Xiaomi Pad 6 launched in India",
         "url": "https://www.thequint.com/tech-and-auto/tech-news/xiaomi-pad-6-launched-in-india-check-price-specifications-design-here",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch in India; 6 GB + 128 GB and 8 GB + 256 GB list prices; Snapdragon 870",
+        "sourceType": "independent_publication",
         "title": "Cashify: Xiaomi Pad 6 launched in India",
         "url": "https://www.cashify.in/news/xiaomi-pad-6-launched-in-india-price-specifications",
         "checkedOn": "2026-12-28"
@@ -354,18 +356,21 @@
     "sources": [
       {
         "covers": "Launch in India (article dated 9 Oct 2023); Snapdragon 695; 11 in 1200 x 1920 at 90 Hz; 7040 mAh; 15 W; Android 13 with One UI 5.1.1; Rs 20,999 for 8/128 GB Wi-Fi",
+        "sourceType": "independent_publication",
         "title": "GSMArena: Samsung Galaxy Tab A9 and Tab A9+ launched in India",
         "url": "https://www.gsmarena.com/samsung_galaxy_tab_a9_and_tab_a9_launched_in_india_-news-60153.php",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "8 GB RAM and 128 GB storage; 7040 mAh battery; listed launch date 23 Oct 2023",
+        "sourceType": "manufacturer",
         "title": "Samsung India: Galaxy Tab A9+ Wi-Fi 128GB specifications",
         "url": "https://www.samsung.com/in/tablets/galaxy-tab-a/galaxy-tab-a9-plus-wifi-graphite-128gb-sm-x210nzaeins/",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "8 GB + 128 GB; Snapdragon 695; 7040 mAh; 11 in IPS LCD",
+        "sourceType": "independent_publication",
         "title": "Mobigyaan: Galaxy Tab A9+ launched in India",
         "url": "https://www.mobigyaan.com/samsung-galaxy-tab-a9-plus-india",
         "checkedOn": "2026-12-28"
@@ -441,12 +446,14 @@
     "sources": [
       {
         "covers": "Exynos 1380 with Mali-G68 MP5; 8000 mAh; 25 W; 6/8 GB RAM; 128/256 GB; Wi-Fi and 5G variants; 524 g",
+        "sourceType": "independent_publication",
         "title": "FoneArena: Samsung Galaxy Tab S10 Lite launched in India",
         "url": "https://www.fonearena.com/blog/464328/samsung-galaxy-tab-s10-lite-price-india-specifications.html",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "India launch; 7 years of OS updates; key specifications and availability",
+        "sourceType": "independent_publication",
         "title": "Beebom: Galaxy Tab S10 Lite launched in India",
         "url": "https://gadgets.beebom.com/news/samsung-galaxy-tab-s10-lite-launched-india-key-specs-price-availability",
         "checkedOn": "2026-12-28"
@@ -517,12 +524,14 @@
     "sources": [
       {
         "covers": "Launch in India on 26 Mar 2024 at Rs 17,999; 11 in WUXGA; Helio G88; 7040 mAh",
+        "sourceType": "independent_publication",
         "title": "Gizmochina: Lenovo Tab M11 launched in India",
         "url": "https://www.gizmochina.com/2024/03/26/lenovo-tab-m11-launch-india-rs17999/",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch in India; MediaTek Helio G88; 7040 mAh battery; 8 GB RAM and 128 GB storage",
+        "sourceType": "independent_publication",
         "title": "Editorji: Lenovo Tab M11 launched in India with 7040mAh battery",
         "url": "https://www.editorji.com/tech-news/lenovo-tab-m11-launched-in-india-with-7040mah-battery-mediatek-helio-g88-check-price-specs-and-more-1711446183872",
         "checkedOn": "2026-12-28"

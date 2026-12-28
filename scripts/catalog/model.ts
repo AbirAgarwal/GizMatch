@@ -12,6 +12,8 @@ import type { Brand, Category, Product, ProductImage, Retailer } from "../../src
 import { PHONE_PRODUCTS } from "../../src/data/phones";
 import { CATEGORY_CONFIG } from "../../src/lib/catalog";
 
+const SOURCE_TYPES = ["manufacturer", "official_announcement", "independent_publication"];
+
 export interface SourceCatalog {
   brands: Brand[];
   categories: Category[];
@@ -112,7 +114,7 @@ export interface ValidatedCatalog {
   source: SourceCatalog;
   canonical: Product[];
   specDefinitions: SpecDefinitionRow[];
-  sourceRecords: { url: string; title: string }[];
+  sourceRecords: { url: string; title: string; sourceType: string | null }[];
 }
 
 function specKindOf(value: unknown): SpecKind | null {
@@ -146,6 +148,7 @@ export function validateCatalog(source: SourceCatalog): ValidatedCatalog {
   const slugs = new Set<string>();
   const brandModels = new Set<string>();
   const sourceTitles = new Map<string, string>();
+  const sourceTypes = new Map<string, string | null>();
   const specKinds = new Map<string, SpecKind>(); // key: category|spec
   const canonical: Product[] = [];
 
@@ -223,6 +226,10 @@ export function validateCatalog(source: SourceCatalog): ValidatedCatalog {
       const known = sourceTitles.get(s.url);
       if (known !== undefined && known !== s.title) fail(`source ${s.url} has two titles`);
       sourceTitles.set(s.url, s.title);
+      const st = (s as { sourceType?: string | null }).sourceType ?? null;
+      if (st !== null && !SOURCE_TYPES.includes(st)) fail(`${where}: source type "${st}" is not one of ${SOURCE_TYPES.join(", ")}`);
+      if (sourceTypes.has(s.url) && sourceTypes.get(s.url) !== st) fail(`source ${s.url} has two source types`);
+      sourceTypes.set(s.url, st);
     }
 
     for (const [key, value] of Object.entries(p.specs ?? {})) {
@@ -269,7 +276,7 @@ export function validateCatalog(source: SourceCatalog): ValidatedCatalog {
     source,
     canonical,
     specDefinitions,
-    sourceRecords: [...sourceTitles].map(([url, title]) => ({ url, title })),
+    sourceRecords: [...sourceTitles].map(([url, title]) => ({ url, title, sourceType: sourceTypes.get(url) ?? null })),
   };
 }
 

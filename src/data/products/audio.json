@@ -260,6 +260,7 @@
     "sources": [
       {
         "covers": "Announced 22 Mar 2023; 11.6 mm driver; ANC; LHDC 5.0, AAC, SBC; Bluetooth 5.3; IP54 buds and IP55 case; USD 149 / EUR 149 / GBP 129",
+        "sourceType": "independent_publication",
         "title": "GSMArena: Nothing Ear (2) announced",
         "url": "https://m.gsmarena.com/nothing_ear_2_announced_with_improved_anc_lhdc_support_and_personalized_sound_profiles-news-57981.php",
         "checkedOn": "2026-12-28"
@@ -321,6 +322,7 @@
     "sources": [
       {
         "covers": "Launch at Galaxy Unpacked (10 Aug 2022); 10 mm driver; ANC; 5 h with ANC on and 8 h off per bud; Bluetooth 5.3; IPX7; EUR 230",
+        "sourceType": "independent_publication",
         "title": "GSMArena: Samsung Galaxy Buds2 Pro specs, price and sale date",
         "url": "https://gsmarena.com/samsung_galaxy_buds2_pro_specs_price_sale_date-news-55367.php",
         "checkedOn": "2026-12-28"

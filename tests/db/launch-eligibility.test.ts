@@ -23,25 +23,25 @@ describe("launch-year eligibility (2022 or later)", () => {
     expect(isLaunchEligible({ launchedOn: "2022-01-01" })).toBe(true);
   });
 
-  it("the validated catalogue keeps 83 products, all launched in 2022 or later", () => {
+  it("the validated catalogue keeps 90 products, all launched in 2022 or later", () => {
     const { canonical } = loadValidatedCatalog();
-    expect(canonical).toHaveLength(83);
+    expect(canonical).toHaveLength(90);
     expect(canonical.every((p) => p.launchedOn >= "2022-01-01")).toBe(true);
     for (const slug of ARCHIVE_SLUGS) expect(canonical.some((p) => p.slug === slug)).toBe(false);
   });
 
-  it("the loaded database publishes 83 products and none launched before 2022", async () => {
+  it("the loaded database publishes 90 products and none launched before 2022", async () => {
     const { db } = await loadedDatabase();
     const rows = await db.query<{ n: number; early: number }>(
       "select count(*)::int n, count(*) filter (where launched_on < date '2022-01-01')::int early from public.products where publication_status = 'published'"
     );
-    expect(rows.rows[0]).toEqual({ n: 83, early: 0 });
+    expect(rows.rows[0]).toEqual({ n: 90, early: 0 });
     await db.close();
   });
 
   it("the archive migration archives exactly the three products, keeps their rows, and changes nothing else", async () => {
     const full = validateCatalog(loadSourceCatalog());
-    expect(full.canonical).toHaveLength(86);
+    expect(full.canonical).toHaveLength(93);
 
     const db = await openMemoryDatabase();
     await prepareSupabaseLikeDatabase(db);
@@ -61,7 +61,7 @@ describe("launch-year eligibility (2022 or later)", () => {
       categories: await count("select count(*)::int n from public.categories"),
       sources: await count("select count(*)::int n from public.sources"),
     };
-    expect(before.products).toBe(86);
+    expect(before.products).toBe(93);
 
     await db.exec(fs.readFileSync(ARCHIVE_MIGRATION, "utf8"));
 
@@ -71,7 +71,7 @@ describe("launch-year eligibility (2022 or later)", () => {
     expect(archived.rows.map((r) => r.slug)).toEqual(ARCHIVE_SLUGS);
 
     const publicSlugs = await asRole<{ slug: string }>(db, "anon", "select product->>'slug' as slug from public.catalog_products");
-    expect(publicSlugs).toHaveLength(83);
+    expect(publicSlugs).toHaveLength(90);
     for (const slug of ARCHIVE_SLUGS) expect(publicSlugs.some((r) => r.slug === slug)).toBe(false);
 
     const after = {

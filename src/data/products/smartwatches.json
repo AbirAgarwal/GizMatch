@@ -259,12 +259,14 @@
     "sources": [
       {
         "covers": "Always-on Retina display (40 mm 324 x 394, 44 mm 368 x 448), second-generation optical heart sensor, 18 hours, 50 m water resistance, Bluetooth 5.3, GPS, iPhone 11 or later",
+        "sourceType": "manufacturer",
         "title": "Apple: Apple Watch SE specifications",
         "url": "https://www.apple.com/apple-watch-se/specs/",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Launch 16 Sep 2022; 5 ATM; Bluetooth 5.3; GPS; up to 18 hours; iPhone 8 or later with iOS 16 at launch",
+        "sourceType": "independent_publication",
         "title": "Gadgets and Wearables: Apple Watch SE 2022 specifications",
         "url": "https://gadgetsandwearables.com/technical-specs/apple-watch-se-2022/",
         "checkedOn": "2026-12-28"
@@ -324,18 +326,21 @@
     "sources": [
       {
         "covers": "Battery 5 to 8 days, 100 m water resistance, sensors, Bluetooth LE, weight 3.3 to 5.2 g, sizes 4 to 15, titanium",
+        "sourceType": "manufacturer",
         "title": "Oura support: Oura Ring 4 specifications",
         "url": "https://support.ouraring.com/hc/en-us/articles/33045011508115-Oura-Ring-4-specifications",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "India launch and availability from 18 Mar 2026; Rs 28,900 starting price; battery up to 8 days; 100 m",
+        "sourceType": "independent_publication",
         "title": "Digit: Oura Ring 4 debuts in India",
         "url": "https://www.digit.in/news/wearable-devices/oura-ring-4-debuts-in-india-with-50-health-metrics-starts-at-rs-28900.html",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Official India launch (dated 17 Mar 2026); Android and iOS compatibility; 5 to 8 days battery; 100 m",
+        "sourceType": "independent_publication",
         "title": "FoneArena: Oura Ring 4 price and features in India",
         "url": "https://www.fonearena.com/blog/477709/oura-ring-4-price-india-features.html",
         "checkedOn": "2026-12-28"
@@ -397,12 +402,14 @@
     "sources": [
       {
         "covers": "Announced 28 Aug 2023, sales from 31 Aug 2023; 1.91 in TFT LCD 320 x 380; 10 days typical; GPS, GLONASS, Galileo, QZSS; Rs 7,499",
+        "sourceType": "independent_publication",
         "title": "FoneArena: Amazfit Bip 5 price and features in India",
         "url": "https://www.fonearena.com/blog/403474/amazfit-bip-5-price-india-features.html",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "India launch at Rs 7,499; 1.91 in square HD display; up to 10 days; four satellite systems",
+        "sourceType": "independent_publication",
         "title": "Beebom: Amazfit Bip 5 launched in India",
         "url": "https://beebom.com/amazfit-bip-5-launched-india",
         "checkedOn": "2026-12-28"

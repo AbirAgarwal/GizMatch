@@ -207,9 +207,10 @@ export async function loadCatalog(db: Queryable, catalog: ValidatedCatalog, opti
       [json(source.retailers.map((r, i) => ({ ...r, position: i })))]
     );
     await db.query(
-      `insert into public.sources (url, title)
-       select url, title from jsonb_to_recordset($1::jsonb) as x(url text, title text)
-       on conflict (url) do update set title = excluded.title`,
+      `insert into public.sources (url, title, source_type)
+       select url, title, "sourceType" from jsonb_to_recordset($1::jsonb) as x(url text, title text, "sourceType" text)
+       on conflict (url) do update set title = excluded.title,
+         source_type = coalesce(excluded.source_type, public.sources.source_type)`,
       [json(sourceRecords)]
     );
     await db.query(

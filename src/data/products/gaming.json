@@ -265,12 +265,14 @@
     "sources": [
       {
         "covers": "Released 16 Nov 2023; 7.4 in HDR OLED up to 90 Hz; 6nm AMD APU; 50 Wh; 16 GB LPDDR5; 512 GB or 1 TB",
+        "sourceType": "independent_publication",
         "title": "TotalTech: Steam Deck OLED release date and price",
         "url": "https://totaltech.blog/steam-deck-oled-release-date-price-information",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "Storage options and 16 GB LPDDR5 memory; secondary source",
+        "sourceType": "independent_publication",
         "title": "Console Alley: Steam Deck OLED specs and price",
         "url": "https://consolealley.com/steam-deck-oled/",
         "checkedOn": "2026-12-28"

@@ -47,6 +47,7 @@
     "sources": [
       {
         "covers": "release date and specifications (infobox)",
+        "sourceType": null,
         "title": "Wikipedia: Nothing Phone (1)",
         "url": "https://en.wikipedia.org/wiki/Nothing_Phone_(1)",
         "checkedOn": "2026-12-21"
@@ -131,18 +132,21 @@
     "sources": [
       {
         "covers": "independent review: display, battery, charging, weight, dimensions, memory configurations, release-date mention (one conflict noted: chipset named Dimensity 7200 in this source)",
+        "sourceType": "independent_publication",
         "title": "Notebookcheck: Nothing Phone (2a) review",
         "url": "https://www.notebookcheck.net/Nothing-Phone-2a-Review-The-first-affordable-Nothing-smartphone.830990.0.html",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "spec database: display, chipset (Dimensity 7200 Pro), RAM/storage, battery, charging, weight, dimensions, wireless charging (No), launch date 05 Mar 2024",
+        "sourceType": "independent_publication",
         "title": "Beebom: Nothing Phone (2a) full specifications",
         "url": "https://gadgets.beebom.com/mobile/nothing-phone-2a?view=specs",
         "checkedOn": "2026-12-28"
       },
       {
         "covers": "secondary only: launch and release dates, chipset name, RAM/storage variant list (Wikipedia, not independently confirmed for 8 GB / 256 GB)",
+        "sourceType": null,
         "title": "Wikipedia: Nothing Phone 2a",
         "url": "https://en.wikipedia.org/wiki/Nothing_Phone_2a",
         "checkedOn": "2026-12-28"
