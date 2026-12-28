@@ -1,16 +1,9 @@
 import Link from "next/link";
+import { loadActiveCatalogue } from "@/server/active-catalogue";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { pageOpenGraph } from "@/lib/seo";
-import {
-  PRODUCTS,
-  buildRetailerListings,
-  getBrandName,
-  getCategory,
-  getProductBySlug,
-  getRetailer,
-  getSimilarProducts,
-} from "@/lib/data";
+import { getProducts, buildRetailerListings, getBrandName, getCategory, getProductBySlug, getRetailer, getSimilarProducts } from "@/lib/data";
 import { formatDate, formatINR, formatPrice, formatValue } from "@/lib/format";
 import { hasVerifiedPrice } from "@/lib/public-catalogue";
 import { CATEGORY_CONFIG } from "@/lib/catalog";
@@ -35,10 +28,11 @@ interface Params {
 }
 
 export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+  return getProducts().map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  await loadActiveCatalogue();
   const { slug } = await params;
   const p = getProductBySlug(slug);
   if (!p) return {};
@@ -111,6 +105,7 @@ function SpecTable({
 }
 
 export default async function ProductPage({ params }: Params) {
+  await loadActiveCatalogue();
   const { slug } = await params;
   const product = getProductBySlug(slug);
 

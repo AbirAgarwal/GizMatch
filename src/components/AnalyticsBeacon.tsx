@@ -2,11 +2,10 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { CATEGORIES } from "@/lib/data";
+import { getCategories } from "@/lib/data";
 import { eventForPath, sendAnalyticsEvent } from "@/lib/analytics-client";
 import { isAdminPath } from "@/components/PublicChrome";
 
-const CATEGORY_IDS = CATEGORIES.map((c) => c.id as string);
 
 /**
  * Sends one anonymous page event per navigation. Renders nothing. Never runs on the administrator area,
@@ -18,7 +17,7 @@ export function AnalyticsBeacon() {
 
   useEffect(() => {
     if (isAdminPath(pathname)) return;
-    sendAnalyticsEvent(window, eventForPath(pathname, CATEGORY_IDS));
+    sendAnalyticsEvent(window, eventForPath(pathname, getCategories().map((c) => c.id as string)));
   }, [pathname]);
 
   return null;

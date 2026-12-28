@@ -1,22 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { BRANDS, PRODUCTS } from "@/lib/data";
+import { getBrands, getProducts } from "@/lib/data";
 import { PHONE_PRODUCTS } from "@/data/phones";
 
 describe("catalogue integrity", () => {
   it("product IDs and slugs are unique across the whole catalogue", () => {
-    const ids = PRODUCTS.map((p) => p.id);
-    const slugs = PRODUCTS.map((p) => p.slug);
+    const ids = getProducts().map((p) => p.id);
+    const slugs = getProducts().map((p) => p.slug);
     expect(new Set(ids).size).toBe(ids.length);
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
   it("every product references a known brand", () => {
-    const brandIds = new Set(BRANDS.map((b) => b.id));
-    for (const p of PRODUCTS) expect(brandIds.has(p.brandId), p.id).toBe(true);
+    const brandIds = new Set(getBrands().map((b) => b.id));
+    for (const p of getProducts()) expect(brandIds.has(p.brandId), p.id).toBe(true);
   });
 
   it("dates are valid YYYY-MM-DD and announced dates precede release dates", () => {
-    for (const p of PRODUCTS) {
+    for (const p of getProducts()) {
       expect(p.launchedOn, p.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       if (p.announcedOn) {
         expect(p.announcedOn, p.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -37,7 +37,7 @@ describe("catalogue integrity", () => {
   });
 
   it("approved images carry source and licence details", () => {
-    for (const p of PRODUCTS) {
+    for (const p of getProducts()) {
       for (const img of p.images) {
         if (img.reviewStatus !== "approved") continue;
         expect(img.src?.startsWith("https://") || img.storageBucket !== null, p.id).toBe(true);
@@ -49,7 +49,7 @@ describe("catalogue integrity", () => {
   });
 
   it("images that are not approved are labelled, never presented as licensed", () => {
-    for (const p of PRODUCTS) {
+    for (const p of getProducts()) {
       for (const img of p.images) {
         if (img.reviewStatus === "approved") continue;
         expect(img.reviewStatus, p.id).toBe("legacy_unverified");

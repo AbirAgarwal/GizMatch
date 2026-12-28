@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { loadActiveCatalogue } from "@/server/active-catalogue";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { pageOpenGraph } from "@/lib/seo";
-import { CATEGORIES, getBrandsForCategory, getCategory, getProductsByCategory } from "@/lib/data";
+import { getCategories, getBrandsForCategory, getCategory, getProductsByCategory } from "@/lib/data";
 import { ProductBrowser } from "@/components/ProductBrowser";
 import { Breadcrumbs, ButtonLink, SampleNotice } from "@/components/common";
 import { CategoryIcon } from "@/components/icons";
@@ -15,10 +16,11 @@ interface Params {
 }
 
 export function generateStaticParams() {
-  return CATEGORIES.map((c) => ({ category: c.id }));
+  return getCategories().map((c) => ({ category: c.id }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  await loadActiveCatalogue();
   const { category } = await params;
   const c = getCategory(category);
   if (!c) return {};
@@ -35,6 +37,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export default async function CategoryPage({ params }: Params) {
+  await loadActiveCatalogue();
   const { category } = await params;
   const c = getCategory(category);
   if (!c) notFound();

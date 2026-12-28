@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { breadcrumbSchema, categorySchema, organizationSchema, productSchema, websiteSchema } from "@/lib/schema";
-import { CATEGORIES, PRODUCTS, getProductsByCategory } from "@/lib/data";
+import { getCategories, getProducts, getProductsByCategory } from "@/lib/data";
 
 describe("site schema", () => {
   it("WebSite includes the search names and a site search action", () => {
@@ -24,13 +24,13 @@ describe("site schema", () => {
 
 describe("category and product schema", () => {
   it("category ItemList lists every product in the category", () => {
-    const c = CATEGORIES.find((x) => x.id === "laptops")!;
+    const c = getCategories().find((x) => x.id === "laptops")!;
     const list = categorySchema(c, getProductsByCategory("laptops"));
     expect(list.mainEntity.numberOfItems).toBe(getProductsByCategory("laptops").length);
   });
 
   it("product schema never invents offers or ratings", () => {
-    for (const p of PRODUCTS) {
+    for (const p of getProducts()) {
       const s = productSchema(p) as Record<string, unknown>;
       expect(s).not.toHaveProperty("offers");
       expect(s).not.toHaveProperty("aggregateRating");

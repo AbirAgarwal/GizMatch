@@ -1,5 +1,5 @@
 import type { CategoryId, Product } from "@/types";
-import { BRANDS, CATEGORIES, getBrandName, PRODUCTS } from "@/lib/data";
+import { getBrands, getCategories, getBrandName, getProducts } from "@/lib/data";
 
 export function normalise(text: string): string {
   return text
@@ -46,14 +46,27 @@ function specText(p: Product): string[] {
     .map(normalise);
 }
 
-const INDEX: IndexedProduct[] = PRODUCTS.map((p) => {
+let indexCache: { source: unknown; products: Product[]; index: IndexedProduct[] } | null = null;
+
+/** The search index for the catalogue currently shown. Rebuilt only when the catalogue changes. */
+function searchIndex(): IndexedProduct[] {
+  const products = getProducts();
+  if (indexCache && indexCache.products === products) return indexCache.index;
+  const index = buildIndex(products);
+  indexCache = { source: products, products, index };
+  return index;
+}
+
+function buildIndex(products: Product[]): IndexedProduct[] {
+  return products.map((p) => {
   const strong = [normalise(p.name), normalise(p.model), ...p.keywords.map(normalise), normalise(getBrandName(p.brandId))];
-  const category = CATEGORIES.find((c) => c.id === p.categoryId);
+  const category = getCategories().find((c) => c.id === p.categoryId);
   const medium = [category ? normalise(category.name) : "", ...specText(p)];
   const weak = [normalise(p.overview)];
   const words = strong.join(" ").split(" ").filter((w) => w.length >= 3);
   return { product: p, strong, medium, weak, words };
-});
+  });
+}
 
 export interface SearchHit {
   product: Product;
@@ -68,7 +81,7 @@ export function searchProducts(query: string, categoryId?: CategoryId): SearchHi
   const tokens = tokenise(query);
   if (!tokens.length) return [];
   const hits: SearchHit[] = [];
-  for (const item of INDEX) {
+  for (const item of searchIndex()) {
     if (categoryId && item.product.categoryId !== categoryId) continue;
     let total = 0;
     let allMatched = true;
@@ -112,15 +125,15 @@ export function getSuggestions(query: string, limit = 8): Suggestion[] {
       type: "product",
       label: hit.product.name,
       href: `/product/${hit.product.slug}`,
-      sublabel: CATEGORIES.find((c) => c.id === hit.product.categoryId)?.name,
+      sublabel: getCategories().find((c) => c.id === hit.product.categoryId)?.name,
     });
   }
-  for (const b of BRANDS) {
+  for (const b of getBrands()) {
     if (normalise(b.name).includes(q) && out.length < limit) {
       out.push({ type: "brand", label: b.name, href: `/search?q=${encodeURIComponent(b.name)}`, sublabel: "Brand" });
     }
   }
-  for (const c of CATEGORIES) {
+  for (const c of getCategories()) {
     if (normalise(c.name).includes(q) && out.length < limit) {
       out.push({ type: "category", label: c.name, href: c.path, sublabel: "Category" });
     }

@@ -9,6 +9,12 @@ import { PublicChrome } from "@/components/PublicChrome";
 import { AnalyticsBeacon } from "@/components/AnalyticsBeacon";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
+import { getPublicCatalogue } from "@/server/public-catalogue-cache";
+import { setActiveCatalogue, type ActiveCatalogue } from "@/lib/catalogue-store";
+import { CatalogueProvider } from "@/components/CatalogueProvider";
+
+/** Public pages are regenerated at most every five minutes, and at once after an administrator publishes a change. */
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -60,11 +66,21 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // One catalogue for the whole page: the database when it is reachable, otherwise the bundled snapshot.
+  const { snapshot, source } = await getPublicCatalogue();
+  const catalogue: ActiveCatalogue = {
+    products: snapshot.products,
+    categories: snapshot.categories,
+    brands: snapshot.brands,
+    retailers: snapshot.retailers,
+    source,
+  };
+  setActiveCatalogue(catalogue);
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <head>
@@ -81,9 +97,11 @@ export default function RootLayout({
           Skip to content
         </a>
 
-        <PublicChrome header={<Header />} footer={<Footer />} bar={<CompareBar />}>
-          {children}
-        </PublicChrome>
+        <CatalogueProvider catalogue={catalogue}>
+          <PublicChrome header={<Header />} footer={<Footer />} bar={<CompareBar />}>
+            {children}
+          </PublicChrome>
+        </CatalogueProvider>
         <AnalyticsBeacon />
       </body>
     </html>

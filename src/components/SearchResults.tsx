@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo } from "react";
-import { CATEGORIES, PRODUCTS } from "@/lib/data";
+import { getCategories, getProducts } from "@/lib/data";
 import { searchProducts } from "@/lib/search";
 import { addSearchHistory, clearSearchHistory, useSearchHistory } from "@/lib/storage";
 import { sendAnalyticsEvent } from "@/lib/analytics-client";
@@ -26,7 +26,7 @@ export function SearchResults() {
   useEffect(() => {
     if (q) sendAnalyticsEvent(window, { eventType: "search", path: "/search", searchQuery: q, resultCount: hits.length });
   }, [q, hits.length]);
-  const popular = useMemo(() => [...PRODUCTS].sort((a, b) => (a.popularityRank ?? 9999) - (b.popularityRank ?? 9999)).slice(0, 3), []);
+  const popular = useMemo(() => [...getProducts()].sort((a, b) => (a.popularityRank ?? 9999) - (b.popularityRank ?? 9999)).slice(0, 3), []);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10">
@@ -75,7 +75,7 @@ export function SearchResults() {
             <p>Check the spelling, try a brand or a shorter model name, or browse a category.</p>
           </EmptyState>
           <ul className="flex flex-wrap gap-2">
-            {CATEGORIES.map((c) => (
+            {getCategories().map((c) => (
               <li key={c.id}>
                 <Link href={c.path} className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm hover:border-electric">{c.name}</Link>
               </li>

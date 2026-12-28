@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PRODUCTS } from "@/lib/data";
+import { getProducts } from "@/lib/data";
 import { recommend } from "@/lib/recommend";
 import type { Product } from "@/types";
 
@@ -8,7 +8,7 @@ import type { Product } from "@/types";
  * verified prices: an unpriced product is never recommended under a budget, and no price is invented.
  */
 
-const phones = PRODUCTS.filter((p) => p.categoryId === "smartphones");
+const phones = getProducts().filter((p) => p.categoryId === "smartphones");
 
 /** The first `prices.length` phones get that verified price; the rest have none. */
 function withVerifiedPrices(list: Product[], prices: number[]): Product[] {

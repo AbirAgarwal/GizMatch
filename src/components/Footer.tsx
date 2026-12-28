@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CATEGORIES } from "@/lib/data";
+import { getCategories } from "@/lib/data";
 import { GIcon } from "@/components/Logo";
 
 export const TANTRAYANTRA_URL = "https://tantrayantra.github.io/tantrayantra-website/";
@@ -22,7 +22,7 @@ export function Footer() {
         <nav aria-label="Categories">
           <h2 className="text-sm font-semibold">Categories</h2>
           <ul className="mt-3 grid gap-2 text-sm text-muted">
-            {CATEGORIES.map((c) => (
+            {getCategories().map((c) => (
               <li key={c.id}>
                 <Link href={c.path} className="hover:text-ink hover:underline">{c.name}</Link>
               </li>

@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { loadActiveCatalogue } from "@/server/active-catalogue";
 import type { Metadata } from "next";
 import { pageOpenGraph } from "@/lib/seo";
-import { BRANDS, CATEGORIES, PRODUCTS, getProductsByCategory } from "@/lib/data";
+import { getBrands, getCategories, getProducts, getProductsByCategory } from "@/lib/data";
+import type { Product } from "@/types";
 import { SearchBox } from "@/components/SearchBox";
 import { CategoryIcon, ScaleIcon, ChevronRight } from "@/components/icons";
 import { ProductCard } from "@/components/ProductCard";
@@ -40,7 +42,7 @@ function Section({ id, title, action, children }: { id: string; title: string; a
   );
 }
 
-function ProductRow({ items }: { items: typeof PRODUCTS }) {
+function ProductRow({ items }: { items: Product[] }) {
   return (
     <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {items.map((p) => (
@@ -52,12 +54,13 @@ function ProductRow({ items }: { items: typeof PRODUCTS }) {
   );
 }
 
-export default function HomePage() {
-  const trending = [...PRODUCTS].sort((a, b) => (a.popularityRank ?? 9999) - (b.popularityRank ?? 9999)).slice(0, 4);
-  const recent = [...PRODUCTS].sort((a, b) => b.launchedOn.localeCompare(a.launchedOn)).slice(0, 4);
+export default async function HomePage() {
+  await loadActiveCatalogue();
+  const trending = [...getProducts()].sort((a, b) => (a.popularityRank ?? 9999) - (b.popularityRank ?? 9999)).slice(0, 4);
+  const recent = [...getProducts()].sort((a, b) => b.launchedOn.localeCompare(a.launchedOn)).slice(0, 4);
   const phones = getProductsByCategory("smartphones").slice(0, 4);
   const laptops = getProductsByCategory("laptops").slice(0, 4);
-  const brandCounts = BRANDS.map((b) => ({ brand: b, count: PRODUCTS.filter((p) => p.brandId === b.id).length }))
+  const brandCounts = getBrands().map((b) => ({ brand: b, count: getProducts().filter((p) => p.brandId === b.id).length }))
     .filter((x) => x.count > 0)
     .sort((a, b) => b.count - a.count);
 
@@ -77,7 +80,7 @@ export default function HomePage() {
 
           <nav aria-label="Product categories" className="mt-8">
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-              {CATEGORIES.map((c) => (
+              {getCategories().map((c) => (
                 <li key={c.id}>
                   <Link
                     href={c.path}
@@ -106,7 +109,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            {CATEGORIES.slice(0, 4).map((c) => (
+            {getCategories().slice(0, 4).map((c) => (
               <Link
                 key={c.id}
                 href={`/find/${c.id}`}
@@ -179,7 +182,7 @@ export default function HomePage() {
 
       <div className="mx-auto max-w-7xl px-4 pb-6">
         <SampleNotice />
-        <p className="mt-2 text-xs text-muted">{PRODUCTS.length} products across {CATEGORIES.length} categories in this catalogue version.</p>
+        <p className="mt-2 text-xs text-muted">{getProducts().length} products across {getCategories().length} categories in this catalogue version.</p>
       </div>
     </>
   );

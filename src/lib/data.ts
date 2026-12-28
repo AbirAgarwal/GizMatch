@@ -1,34 +1,30 @@
 /**
- * Catalogue data comes from src/generated/catalog.snapshot.json, which is written at build
- * time from the Supabase database (scripts/catalog/export-snapshot.ts). The page code is
- * unchanged: these exports keep the same names and types as before.
+ * Catalogue accessors for pages, components and helpers. The data comes from the active catalogue store
+ * (src/lib/catalogue-store.ts), which the root layout fills from the database, with the bundled snapshot as fallback.
  */
-import snapshot from "@/generated/catalog.snapshot.json";
 import locationsJson from "@/data/locations.json";
-import type {
-  Brand,
-  Category,
-  CategoryId,
-  Location,
-  Product,
-  Retailer,
-  RetailerListing,
-} from "@/types";
+import type { Brand, Category, CategoryId, Location, Product, Retailer, RetailerListing } from "@/types";
+import { activeCatalogue, catalogueIndex } from "./catalogue-store";
 
-export const CATEGORIES = snapshot.categories as Category[];
-export const BRANDS = snapshot.brands as Brand[];
-export const RETAILERS = snapshot.retailers as Retailer[];
 export const LOCATIONS = locationsJson as Location[];
 
-const RAW_PRODUCTS = snapshot.products as unknown as Product[];
+export function getProducts(): Product[] {
+  return activeCatalogue().products;
+}
+export function getCategories(): Category[] {
+  return activeCatalogue().categories;
+}
+export function getBrands(): Brand[] {
+  return activeCatalogue().brands;
+}
+export function getRetailers(): Retailer[] {
+  return activeCatalogue().retailers;
+}
 
-/** Build retailer links using verified product URLs where available,
- * otherwise open a search for this specific product model.
- * Prices and availability are not invented.
- */
+/** Retailer links for a product: the verified listing URL where one exists, otherwise a search for the model. Prices are never invented. */
 export function buildRetailerListings(product: Product): RetailerListing[] {
   return product.retailerIds
-    .map((id) => RETAILERS.find((r) => r.id === id))
+    .map((id) => catalogueIndex().retailerById.get(id))
     .filter((r): r is Retailer => Boolean(r))
     .map((r) => {
       const query = encodeURIComponent(`${product.name} ${product.model}`);
@@ -38,10 +34,7 @@ export function buildRetailerListings(product: Product): RetailerListing[] {
         croma: `https://www.croma.com/searchB?q=${query}`,
         "reliance-digital": `https://www.reliancedigital.in/search?q=${query}`,
       };
-      const verifiedUrl = product.retailerRatings?.find(
-        (rating) => rating.retailerId === r.id
-      )?.productUrl;
-
+      const verifiedUrl = product.retailerRatings?.find((rating) => rating.retailerId === r.id)?.productUrl;
       return {
         retailerId: r.id,
         price: null,
@@ -54,29 +47,24 @@ export function buildRetailerListings(product: Product): RetailerListing[] {
     });
 }
 
-export const PRODUCTS: Product[] = RAW_PRODUCTS;
-
-const byId = new Map(PRODUCTS.map((p) => [p.id, p]));
-const bySlug = new Map(PRODUCTS.map((p) => [p.slug, p]));
-
 export function getProductBySlug(slug: string): Product | undefined {
-  return bySlug.get(slug);
+  return catalogueIndex().bySlug.get(slug);
 }
 
 export function getProductById(id: string): Product | undefined {
-  return byId.get(id);
+  return catalogueIndex().byId.get(id);
 }
 
 export function getProductsByCategory(categoryId: CategoryId): Product[] {
-  return PRODUCTS.filter((p) => p.categoryId === categoryId);
+  return getProducts().filter((p) => p.categoryId === categoryId);
 }
 
 export function getCategory(id: string): Category | undefined {
-  return CATEGORIES.find((c) => c.id === id);
+  return catalogueIndex().categoryById.get(id);
 }
 
 export function getBrand(id: string): Brand | undefined {
-  return BRANDS.find((b) => b.id === id);
+  return catalogueIndex().brandById.get(id);
 }
 
 export function getBrandName(id: string): string {
@@ -84,7 +72,7 @@ export function getBrandName(id: string): string {
 }
 
 export function getRetailer(id: string): Retailer | undefined {
-  return RETAILERS.find((r) => r.id === id);
+  return catalogueIndex().retailerById.get(id);
 }
 
 /** Price gap used to order similar products. Unpriced products sort after priced ones. */
@@ -94,7 +82,8 @@ function priceDistance(a: Product, target: Product): number {
 }
 
 export function getSimilarProducts(product: Product, limit = 3): Product[] {
-  return PRODUCTS.filter((p) => p.categoryId === product.categoryId && p.id !== product.id)
+  return getProducts()
+    .filter((p) => p.categoryId === product.categoryId && p.id !== product.id)
     .sort((a, b) => {
       const sameBrandA = a.brandId === product.brandId ? 1 : 0;
       const sameBrandB = b.brandId === product.brandId ? 1 : 0;
@@ -106,5 +95,5 @@ export function getSimilarProducts(product: Product, limit = 3): Product[] {
 
 export function getBrandsForCategory(categoryId: CategoryId): Brand[] {
   const ids = new Set(getProductsByCategory(categoryId).map((p) => p.brandId));
-  return BRANDS.filter((b) => ids.has(b.id));
+  return getBrands().filter((b) => ids.has(b.id));
 }

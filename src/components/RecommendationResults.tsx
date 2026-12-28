@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CategoryId, RecommendationResult } from "@/types";
-import { PRODUCTS, getBrandName } from "@/lib/data";
+import { getProducts, getBrandName } from "@/lib/data";
 import { formatINR, formatPrice } from "@/lib/format";
 import { hasVerifiedPrice } from "@/lib/public-catalogue";
 import { SaveButtons } from "@/components/ProductCard";
@@ -24,7 +24,7 @@ export function RecommendationResults({ result, categoryId }: { result: Recommen
       )}
       <ol className="mt-5 grid gap-5">
         {result.results.map((r, i) => {
-          const p = PRODUCTS.find((x) => x.id === r.productId);
+          const p = getProducts().find((x) => x.id === r.productId);
           if (!p) return null;
           return (
             <li key={r.productId} className="grid gap-4 rounded-2xl border border-line bg-page p-4 sm:grid-cols-[13rem_1fr] sm:p-5">

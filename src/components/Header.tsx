@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CATEGORIES } from "@/lib/data";
+import { getCategories } from "@/lib/data";
 import { SearchBox } from "@/components/SearchBox";
 import { LocationSelector } from "@/components/LocationSelector";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -80,7 +80,7 @@ export function Header() {
             <Link href="/find/smartphones" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 font-semibold text-accent hover:bg-surface-2">
               Find your perfect match
             </Link>
-            {CATEGORIES.map((c) => (
+            {getCategories().map((c) => (
               <Link key={c.id} href={c.path} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 hover:bg-surface-2">
                 {c.name}
               </Link>

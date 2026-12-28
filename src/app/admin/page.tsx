@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/server/admin-guard";
 import { analyticsReport } from "@/server/analytics-store";
 import { FEEDBACK_STATUSES } from "@/server/feedback-store";
-import { PRODUCTS, CATEGORIES } from "@/lib/data";
+import { getProducts, getCategories } from "@/lib/data";
 import { resolveRange } from "@/lib/date-range";
 import { Stat } from "@/components/admin/AnalyticsWidgets";
 
@@ -33,8 +33,8 @@ export default async function AdminDashboard() {
       <section aria-labelledby="catalogue-h" className="grid gap-4">
         <h2 id="catalogue-h" className="text-lg font-bold">Catalogue</h2>
         <dl className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-          <Stat label="Products in the published snapshot" value={PRODUCTS.length} />
-          <Stat label="Categories" value={CATEGORIES.length} />
+          <Stat label="Products in the published snapshot" value={getProducts().length} />
+          <Stat label="Categories" value={getCategories().length} />
         </dl>
       </section>
 

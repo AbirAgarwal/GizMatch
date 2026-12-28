@@ -4,7 +4,7 @@ import { diffProducts, publicScope, readCatalogRead } from "../../scripts/catalo
 import type { SqlClient } from "../../scripts/catalog/db";
 import { loadedDatabase } from "./harness";
 import type { Product } from "../../src/types";
-import { PRODUCTS } from "@/lib/data";
+import { getProducts } from "@/lib/data";
 
 let db: SqlClient;
 let counts: Awaited<ReturnType<typeof loadedDatabase>>["counts"];
@@ -62,7 +62,7 @@ describe("database read model is identical to the JSON catalogue", () => {
 
   it("matches the products the website builds at runtime", async () => {
     const actual = await readCatalogRead(db);
-    const runtimeIds = PRODUCTS.map((p) => p.id);
+    const runtimeIds = getProducts().map((p) => p.id);
     expect(actual.map((p) => p.id)).toEqual(runtimeIds);
   });
 

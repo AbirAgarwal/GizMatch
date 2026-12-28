@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { CategoryId, Product, RecommendationResult } from "@/types";
-import { getBrandName, getBrandsForCategory, getCategory, PRODUCTS } from "@/lib/data";
+import { getBrandName, getBrandsForCategory, getCategory, getProducts } from "@/lib/data";
 import { QUESTIONNAIRES, visibleQuestions, type Answers, type Question } from "@/lib/questionnaires";
 import { recommend } from "@/lib/recommend";
 import { sendAnalyticsEvent } from "@/lib/analytics-client";
@@ -31,7 +31,7 @@ export function QuestionnaireWizard({ categoryId }: Props) {
   const config = QUESTIONNAIRES[categoryId];
   const category = getCategory(categoryId);
   const brands = useMemo(() => getBrandsForCategory(categoryId), [categoryId]);
-  const products = PRODUCTS;
+  const products = getProducts();
 
   const [answers, setAnswers] = useState<Answers>({});
   const [step, setStep] = useState(0);

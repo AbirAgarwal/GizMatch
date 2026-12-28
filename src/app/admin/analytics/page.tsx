@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/server/admin-guard";
 import { analyticsReport } from "@/server/analytics-store";
 import { istDateString, resolveRange } from "@/lib/date-range";
-import { CATEGORIES, PRODUCTS } from "@/lib/data";
+import { getCategories, getProducts } from "@/lib/data";
 import { RankTable, Stat } from "@/components/admin/AnalyticsWidgets";
 
 export const dynamic = "force-dynamic";
@@ -16,8 +16,8 @@ const PRESETS = [
   { key: "month", label: "Monthly (30 days)" },
 ] as const;
 
-const productName = (slug: string) => PRODUCTS.find((p) => p.slug === slug)?.name ?? slug;
-const categoryName = (slug: string) => CATEGORIES.find((c) => c.id === slug)?.name ?? slug;
+const productName = (slug: string) => getProducts().find((p) => p.slug === slug)?.name ?? slug;
+const categoryName = (slug: string) => getCategories().find((c) => c.id === slug)?.name ?? slug;
 
 const PILL = "rounded-full border px-3 py-1.5 text-sm font-semibold";
 

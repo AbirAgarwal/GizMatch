@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import type { Product, SpecValue } from "@/types";
 import { CATEGORY_CONFIG } from "@/lib/catalog";
-import { PRODUCTS, getBrandName, getCategory, getProductById } from "@/lib/data";
+import { getProducts, getBrandName, getCategory, getProductById } from "@/lib/data";
 import { formatPrice, formatValue } from "@/lib/format";
 import { hasVerifiedPrice } from "@/lib/public-catalogue";
 import { COMPARE_LIMIT, useCompare } from "@/lib/storage";
@@ -174,7 +174,7 @@ export function CompareView() {
 }
 
 function ReplaceSelect({ current, onReplace, exclude }: { current: Product; onReplace: (id: string) => void; exclude: string[] }) {
-  const options = PRODUCTS.filter((p) => p.categoryId === current.categoryId && p.id !== current.id && !exclude.includes(p.id));
+  const options = getProducts().filter((p) => p.categoryId === current.categoryId && p.id !== current.id && !exclude.includes(p.id));
   if (options.length === 0) return null;
   return (
     <label className="grid gap-1 text-xs text-muted">

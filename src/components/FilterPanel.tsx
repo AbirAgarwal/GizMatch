@@ -2,7 +2,7 @@
 
 import type { FilterDefinition } from "@/types";
 import type { FilterState } from "@/lib/filters";
-import { BRANDS } from "@/lib/data";
+import { getBrands } from "@/lib/data";
 
 const MIN_BUDGETS = [0, 10000, 20000, 30000, 50000, 75000, 100000, 150000, 200000];
 const MAX_BUDGETS = [10000, 20000, 30000, 50000, 75000, 100000, 150000, 200000, 300000];
@@ -17,7 +17,7 @@ interface Props {
 }
 
 export function FilterControls({ state, onChange, definitions, brandIds, budgetAvailable }: Props) {
-  const brands = BRANDS.filter((b) => brandIds.includes(b.id));
+  const brands = getBrands().filter((b) => brandIds.includes(b.id));
   const setValue = (key: string, value: string) => {
     const values = { ...state.values };
     if (value === "") delete values[key];

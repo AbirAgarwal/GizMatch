@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
+import { loadActiveCatalogue } from "@/server/active-catalogue";
 import type { Metadata } from "next";
 import { pageOpenGraph } from "@/lib/seo";
-import { CATEGORIES, getCategory } from "@/lib/data";
+import { getCategories, getCategory } from "@/lib/data";
 import { QUESTIONNAIRES } from "@/lib/questionnaires";
 import { QuestionnaireWizard } from "@/components/QuestionnaireWizard";
 import { Breadcrumbs } from "@/components/common";
@@ -12,10 +13,11 @@ interface Params {
 }
 
 export function generateStaticParams() {
-  return CATEGORIES.map((c) => ({ category: c.id }));
+  return getCategories().map((c) => ({ category: c.id }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  await loadActiveCatalogue();
   const { category } = await params;
   const c = getCategory(category);
   if (!c) return {};
@@ -32,6 +34,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export default async function FindPage({ params }: Params) {
+  await loadActiveCatalogue();
   const { category } = await params;
   const c = getCategory(category);
   if (!c) notFound();

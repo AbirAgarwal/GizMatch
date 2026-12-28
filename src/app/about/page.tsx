@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { loadActiveCatalogue } from "@/server/active-catalogue";
 import { pageOpenGraph } from "@/lib/seo";
 import Link from "next/link";
 import { Breadcrumbs, ButtonLink } from "@/components/common";
 import { TANTRAYANTRA_URL } from "@/components/Footer";
 import { Logo } from "@/components/Logo";
-import { PRODUCTS, CATEGORIES } from "@/lib/data";
+import { getProducts, getCategories } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About GizMatch",
@@ -17,7 +18,8 @@ export const metadata: Metadata = {
   }),
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  await loadActiveCatalogue();
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:py-12">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
@@ -53,7 +55,7 @@ export default function AboutPage() {
         <section aria-labelledby="honesty">
           <h2 id="honesty" className="text-xl font-bold">What we do and do not claim</h2>
           <ul className="mt-3 grid list-disc gap-2 pl-5 text-muted">
-            <li>The catalogue currently holds {PRODUCTS.length} curated products across {CATEGORIES.length} categories. It is not the complete market.</li>
+            <li>The catalogue currently holds {getProducts().length} curated products across {getCategories().length} categories. It is not the complete market.</li>
             <li>A price is shown only after it has been verified against a dated source. Until then, no price is shown. We do not show live stock or offers.</li>
             <li>Specifications are compiled for this version and are not yet verified against live listings. Where a detail is unknown, we say so instead of estimating it.</li>
             <li>Recommendation match percentages measure fit against your answers and listed specifications. They are not reviews or endorsements.</li>
