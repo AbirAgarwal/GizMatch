@@ -23,6 +23,21 @@ Nothing here has been deployed. No production migration has been applied, no PR 
 
 NOT yet done: the public pages and components still read the bundled snapshot through `src/lib/data.ts`. Wiring them to the database is the next step. Operator step: the application login must be a member of `gizmatch_reader` before runtime reads work in production; until then the site uses the bundled snapshot.
 
+## Public site wired to the database-backed catalogue (commit 8553121)
+
+- The root layout loads the public catalogue (database through the reader role, bundled snapshot as fallback) and makes it the active catalogue. A client `CatalogueProvider` passes the same data to client components.
+- Pages and helpers read the active catalogue through `getProducts()`, `getCategories()`, `getBrands()`, `getRetailers()` in `src/lib/data.ts`. The search index is rebuilt when the catalogue changes. Metadata-producing pages and the sitemap load the catalogue themselves.
+- Pages revalidate every five minutes. A published administrator change clears the cache.
+- Verified: typecheck; 545 tests (1 skipped, the PostgreSQL test); production build; running the built server locally, every public route returns 200 (unknown product returns 404), and the homepage lists the 31 existing products with their specifications.
+- Not verified here: the database path itself on the live site (no database is configured in this environment, so the bundled fallback was served). The operator must make the application login a member of `gizmatch_reader` before runtime reads work.
+
+## Not yet done
+
+- Catalogue expansion beyond the existing 31 products. No new products have been researched or added.
+- Product images. The catalogue has none, so every card uses the text fallback. No images have been sourced, licence-checked or converted to WebP.
+- Browser checks of search, filters, comparison, wishlist, questionnaire and variant selection beyond route status codes.
+- Analytics event verification in a running browser session.
+
 ## Verification run on this phase
 
 - `npx tsc --noEmit`: passes.
