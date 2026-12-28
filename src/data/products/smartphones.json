@@ -313,6 +313,10 @@
       {
         "label": "8 GB / 128 GB",
         "priceINR": null
+      },
+      {
+        "label": "16 GB / 256 GB",
+        "priceINR": null
       }
     ],
     "keywords": [
@@ -332,7 +336,7 @@
     "cons": [
       "No wireless charging",
       "Heavy at 207 g",
-      "Only the 8 GB / 128 GB configuration is listed in the spec source"
+      "Launch date supported only by Beebom"
     ],
     "startingPriceINR": null,
     "priceStatus": "unavailable",
@@ -380,7 +384,19 @@
     },
     "sources": [
       {
-        "covers": "spec database: display, chipset, memory, battery, charging, weight, dimensions, OS, launch and availability dates",
+        "covers": "manufacturer spec page (India): chipset, display, battery, 100 W charging, weight, dimensions, 8 GB / 128 GB and 16 GB / 256 GB configurations, LPDDR5X and UFS 3.1 memory",
+        "title": "OnePlus India: 12R specifications",
+        "url": "https://www.oneplus.in/12r/specs",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "manufacturer spec page (global): chipset, display, battery, charging, weight, dimensions, colours Cool Blue and Iron Gray, 16 GB / 256 GB listed",
+        "title": "OnePlus Global: 12R specifications",
+        "url": "https://www.oneplus.com/global/12r/specs",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "spec database: launch date 23 Jan 2024 and availability; the only source for the launch date",
         "title": "Beebom: OnePlus 12R full specifications",
         "url": "https://gadgets.beebom.com/mobile/oneplus-12r?view=specs",
         "checkedOn": "2026-12-28"
@@ -391,6 +407,10 @@
     "variants": [
       {
         "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
         "priceINR": null
       }
     ],
@@ -410,7 +430,7 @@
     ],
     "cons": [
       "No wireless charging",
-      "Only the 8 GB / 128 GB configuration is listed in the spec source"
+      "Launch date supported only by Beebom"
     ],
     "startingPriceINR": null,
     "priceStatus": "unavailable",
@@ -458,7 +478,19 @@
     },
     "sources": [
       {
-        "covers": "spec database: display, chipset, memory, battery, charging, weight, dimensions, OS, launch and availability dates",
+        "covers": "manufacturer spec page (India): chipset, display, battery, 67 W charging, weight, dimensions, RAM 8 GB and ROM 128/256 GB",
+        "title": "Realme India: 12 Pro specifications",
+        "url": "https://www.realme.com/in/realme-12-pro/specs",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "manufacturer spec page (global): chipset, battery, charging, weight, dimensions, colours Submarine Blue and Navigator Beige",
+        "title": "Realme Global: 12 Pro specifications",
+        "url": "https://www.realme.com/global/realme-12-pro/specs",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "spec database: launch date 29 Jan 2024 and availability; the only source for the launch date",
         "title": "Beebom: Realme 12 Pro 5G full specifications",
         "url": "https://gadgets.beebom.com/mobile/realme-12-pro-5g?view=specs",
         "checkedOn": "2026-12-28"
@@ -469,6 +501,10 @@
     "variants": [
       {
         "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "12 GB / 256 GB",
         "priceINR": null
       }
     ],
@@ -488,7 +524,7 @@
     ],
     "cons": [
       "No wireless charging",
-      "Only the 8 GB / 128 GB configuration is listed in the spec source"
+      "Launch date conflicts between sources; dimensions from one source"
     ],
     "startingPriceINR": null,
     "priceStatus": "unavailable",
@@ -536,7 +572,19 @@
     },
     "sources": [
       {
-        "covers": "spec database: display, chipset, memory, battery, charging, weight, dimensions, OS, launch and availability dates",
+        "covers": "manufacturer spec page (India): chipset, 6.78-inch 120 Hz display, 5000 mAh, 80 W wired, weight, RAM and storage; the page gives no launch date",
+        "title": "Vivo India: V30 specifications",
+        "url": "https://www.vivo.com/in/products/v30",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "independent review: chipset, display, battery, 80 W charging, no wireless charging, weight; states 8 GB / 128 GB priced in India",
+        "title": "Notebookcheck: Vivo V30 series review",
+        "url": "https://www.notebookcheck.net/Vivo-V30-Series.821349.0.html",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "spec database: launch date 07 Mar 2024, dimensions 164.36 x 75.1 x 7.45 mm, colours; the only source for the dimensions and the launch date",
         "title": "Beebom: Vivo V30 5G full specifications",
         "url": "https://gadgets.beebom.com/mobile/vivo-v30-5g?view=specs",
         "checkedOn": "2026-12-28"
