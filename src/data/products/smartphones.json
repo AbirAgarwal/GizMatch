@@ -4038,5 +4038,503 @@
     "dataCompiledOn": "2026-12-28",
     "retailerRatings": [],
     "priceStatus": "unavailable"
+  },
+  {
+    "id": "oneplus-nord-3-5g",
+    "slug": "oneplus-nord-3-5g",
+    "name": "OnePlus Nord 3 5G",
+    "brandId": "oneplus",
+    "categoryId": "smartphones",
+    "model": "Nord 3 5G",
+    "keywords": [
+      "oneplus nord 3 5g",
+      "nord 3 5g"
+    ],
+    "overview": "A mid-range OnePlus 5G phone with a MediaTek Dimensity 9000, a 120 Hz AMOLED display and 80 W charging, launched in India on 5 July 2023.",
+    "keyFeatures": [
+      "Dimensity 9000",
+      "AMOLED, 120 Hz",
+      "5000 mAh, 80 W",
+      "50 MP Sony main camera"
+    ],
+    "pros": [
+      "80 W charging",
+      "Dimensity 9000 at mid-range price"
+    ],
+    "cons": [
+      "RAM type disputed between sources, so not recorded",
+      "Model number not confirmed from a manufacturer page"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "16 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-07-05",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Dimensity 9000",
+      "processor_family": "MediaTek",
+      "display_type": "AMOLED",
+      "refresh_hz": 120,
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "main_camera_mp": 50,
+      "battery_mah": 5000,
+      "charging_w": 80,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "FoneArena: OnePlus Nord 3 price India, specifications",
+      "url": "https://www.fonearena.com/blog/398058/oneplus-nord-3-price-india-specifications.html"
+    },
+    "sources": [
+      {
+        "covers": "India launch on 5 July 2023; Dimensity 9000; 8 GB/128 GB at Rs 33,999 and 16 GB/256 GB at Rs 37,999",
+        "sourceType": "independent_publication",
+        "title": "FoneArena: OnePlus Nord 3 price India, specifications",
+        "url": "https://www.fonearena.com/blog/398058/oneplus-nord-3-price-india-specifications.html",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Dimensity 9000 SoC; 120 Hz AMOLED; 80 W SuperVOOC; 50 MP Sony IMX890",
+        "sourceType": null,
+        "title": "Gizbot: OnePlus Nord 3 launched in India with MediaTek Dimensity 9000 SoC",
+        "url": "https://www.gizbot.com/mobile/news/oneplus-nord-3-launched-in-india-with-mediatek-dimensity-9000-soc-120hz-amoled-display-086166.html",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "samsung-galaxy-m34-5g",
+    "slug": "samsung-galaxy-m34-5g",
+    "name": "Samsung Galaxy M34 5G",
+    "brandId": "samsung",
+    "categoryId": "smartphones",
+    "model": "Galaxy M34 5G",
+    "keywords": [
+      "samsung galaxy m34 5g",
+      "galaxy m34 5g"
+    ],
+    "overview": "A budget Samsung 5G phone with an Exynos 1280, a 6.5-inch 120 Hz Super AMOLED display and a 6000 mAh battery, launched in India on 7 July 2023.",
+    "keyFeatures": [
+      "Exynos 1280",
+      "6.5-inch Super AMOLED, 120 Hz",
+      "6000 mAh, 25 W",
+      "50 MP triple camera"
+    ],
+    "pros": [
+      "Super AMOLED at 120 Hz",
+      "Large battery"
+    ],
+    "cons": [
+      "Launch prices differ between reports, so none are recorded",
+      "Model number not confirmed from a manufacturer page"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "6 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-07-07",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Exynos 1280",
+      "processor_family": "Exynos",
+      "display_in": 6.5,
+      "display_type": "Super AMOLED",
+      "refresh_hz": 120,
+      "ram_gb": 6,
+      "storage_gb": 128,
+      "main_camera_mp": 50,
+      "battery_mah": 6000,
+      "charging_w": 25,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "Samsung India: Samsung launches Galaxy M34 5G in India",
+      "url": "https://news.samsung.com/in/samsung-launches-galaxy-m34-5g-in-india-with-monster-display-camera-and-battery-at-just-inr-16999"
+    },
+    "sources": [
+      {
+        "covers": "India launch on 7 July 2023 by Samsung's own release; Exynos 1280; 6.5-inch 120 Hz Super AMOLED; 6000 mAh; 6 GB/128 GB and 8 GB/128 GB",
+        "sourceType": "official_announcement",
+        "title": "Samsung India: Samsung launches Galaxy M34 5G in India",
+        "url": "https://news.samsung.com/in/samsung-launches-galaxy-m34-5g-in-india-with-monster-display-camera-and-battery-at-just-inr-16999",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch in India on 7 July 2023; 8 GB/256 GB variant added in October 2023",
+        "sourceType": "independent_publication",
+        "title": "Gizmochina: Samsung Galaxy M34 5G launched in India",
+        "url": "https://www.gizmochina.com/2023/07/07/samsung-galaxy-m34-5g-launched-india/",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "iqoo-z7-pro-5g",
+    "slug": "iqoo-z7-pro-5g",
+    "name": "iQOO Z7 Pro 5G",
+    "brandId": "iqoo",
+    "categoryId": "smartphones",
+    "model": "Z7 Pro 5G",
+    "keywords": [
+      "iqoo z7 pro 5g",
+      "z7 pro 5g"
+    ],
+    "overview": "A mid-range iQOO 5G phone with a MediaTek Dimensity 7200, a 6.78-inch 120 Hz AMOLED display and 66 W charging, launched in India on 31 August 2023.",
+    "keyFeatures": [
+      "Dimensity 7200",
+      "6.78-inch AMOLED, 120 Hz",
+      "4600 mAh, 66 W",
+      "64 MP main camera with OIS"
+    ],
+    "pros": [
+      "66 W charging",
+      "120 Hz AMOLED"
+    ],
+    "cons": [
+      "Launch offers lower the effective price",
+      "Model number not confirmed from a manufacturer page"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-08-31",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Dimensity 7200",
+      "processor_family": "MediaTek",
+      "display_in": 6.78,
+      "display_type": "AMOLED",
+      "refresh_hz": 120,
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "main_camera_mp": 64,
+      "battery_mah": 4600,
+      "charging_w": 66,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "GSMArena: iQOO Z7 Pro launched in India with Dimensity 7200 and 66W charging",
+      "url": "https://m.gsmarena.com/iqoo_z7_pro_launched_in_india_with_dimensity_7200_and_66w_charging-news-59737.php"
+    },
+    "sources": [
+      {
+        "covers": "India launch with Dimensity 7200 and 66 W charging; 6.78-inch AMOLED; 4600 mAh; 8 GB/128 GB at Rs 23,999 and 8 GB/256 GB at Rs 24,999",
+        "sourceType": "independent_publication",
+        "title": "GSMArena: iQOO Z7 Pro launched in India with Dimensity 7200 and 66W charging",
+        "url": "https://m.gsmarena.com/iqoo_z7_pro_launched_in_india_with_dimensity_7200_and_66w_charging-news-59737.php",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launch on 31 August 2023",
+        "sourceType": "independent_publication",
+        "title": "Gizmochina: iQOO Z7 Pro launch",
+        "url": "https://www.gizmochina.com/2023/08/31/iqoo-z7-pro-launch/",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "realme-11-pro-5g",
+    "slug": "realme-11-pro-5g",
+    "name": "Realme 11 Pro 5G",
+    "brandId": "realme",
+    "categoryId": "smartphones",
+    "model": "11 Pro 5G",
+    "keywords": [
+      "realme 11 pro 5g",
+      "11 pro 5g"
+    ],
+    "overview": "A mid-range Realme 5G phone with a MediaTek Dimensity 7050, a 6.7-inch 120 Hz curved AMOLED display and 67 W charging, launched in India on 8 June 2023.",
+    "keyFeatures": [
+      "Dimensity 7050",
+      "6.7-inch curved AMOLED, 120 Hz",
+      "5000 mAh, 67 W"
+    ],
+    "pros": [
+      "67 W charging",
+      "Curved 120 Hz AMOLED"
+    ],
+    "cons": [
+      "Pro+ is a separate model and is not included",
+      "Model number not confirmed from a manufacturer page"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-06-08",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Dimensity 7050",
+      "processor_family": "MediaTek",
+      "display_in": 6.7,
+      "display_type": "AMOLED",
+      "refresh_hz": 120,
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "battery_mah": 5000,
+      "charging_w": 67,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "GSMArena: Realme 11 Pro and Realme 11 Pro+ begin international rollout, starting with India",
+      "url": "https://m.gsmarena.com/realme_11_pro_11_pro_plus_india_price_sale_date-news-58808.php"
+    },
+    "sources": [
+      {
+        "covers": "India launch on 8 June 2023; Dimensity 7050; 6.7-inch 120 Hz curved AMOLED; 5000 mAh; 67 W; 8 GB/128 GB at Rs 23,999",
+        "sourceType": "independent_publication",
+        "title": "GSMArena: Realme 11 Pro and Realme 11 Pro+ begin international rollout, starting with India",
+        "url": "https://m.gsmarena.com/realme_11_pro_11_pro_plus_india_price_sale_date-news-58808.php",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Starts at Rs 23,999 for the Realme 11 Pro 5G series in India",
+        "sourceType": "independent_publication",
+        "title": "Beebom: Realme 11 Pro 5G series arrives in India",
+        "url": "https://beebom.com/realme-11-pro-5g-series-launched-india/amp/",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "xiaomi-redmi-12-5g",
+    "slug": "xiaomi-redmi-12-5g",
+    "name": "Redmi 12 5G",
+    "brandId": "xiaomi",
+    "categoryId": "smartphones",
+    "model": "Redmi 12 5G",
+    "keywords": [
+      "redmi 12 5g",
+      "redmi 12 5g"
+    ],
+    "overview": "A budget Redmi 5G phone with a Snapdragon 4 Gen 2, a 6.79-inch 90 Hz LCD and a 5000 mAh battery, launched in India on 1 August 2023.",
+    "keyFeatures": [
+      "Snapdragon 4 Gen 2",
+      "6.79-inch LCD, 90 Hz",
+      "5000 mAh, 18 W",
+      "50 MP rear camera"
+    ],
+    "pros": [
+      "5G on a Snapdragon 4 Gen 2",
+      "90 Hz display"
+    ],
+    "cons": [
+      "Base price differs between sources, so no price is recorded",
+      "Model number not confirmed from a manufacturer page"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "4 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "6 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "8 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-08-01",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Snapdragon 4 Gen 2",
+      "processor_family": "Snapdragon",
+      "display_in": 6.79,
+      "display_type": "IPS LCD",
+      "refresh_hz": 90,
+      "ram_gb": 4,
+      "storage_gb": 128,
+      "main_camera_mp": 50,
+      "battery_mah": 5000,
+      "charging_w": 18,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "Android Authority: Redmi 12 5G launch",
+      "url": "https://www.androidauthority.com/redmi-12-5g-launch-3351424/"
+    },
+    "sources": [
+      {
+        "covers": "India launch on 1 August 2023 as the first phone with Snapdragon 4 Gen 2; 6.79-inch 90 Hz; 5000 mAh; 18 W",
+        "sourceType": null,
+        "title": "Android Authority: Redmi 12 5G launch",
+        "url": "https://www.androidauthority.com/redmi-12-5g-launch-3351424/",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Three configurations: 4 GB/128 GB, 6 GB/128 GB and 8 GB/256 GB; 6.79-inch FHD+ LCD at 90 Hz; 50 MP rear; 8 MP selfie",
+        "sourceType": null,
+        "title": "Business Standard: Xiaomi launches Redmi 12 5G",
+        "url": "https://business-standard.com/amp/technology/tech-news/xiaomi-launched-redmi-12-5g-check-features-price-availability-and-more-123080300416_1.html",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
+  },
+  {
+    "id": "motorola-moto-g54-5g",
+    "slug": "motorola-moto-g54-5g",
+    "name": "Motorola Moto G54 5G",
+    "brandId": "motorola",
+    "categoryId": "smartphones",
+    "model": "Moto G54 5G",
+    "keywords": [
+      "motorola moto g54 5g",
+      "moto g54 5g"
+    ],
+    "overview": "A budget Motorola 5G phone with a MediaTek Dimensity 7020, a 6.5-inch 120 Hz display and a 6000 mAh battery, launched in India on 6 September 2023.",
+    "keyFeatures": [
+      "Dimensity 7020",
+      "6.5-inch IPS LCD, 120 Hz",
+      "6000 mAh battery",
+      "50 MP main camera"
+    ],
+    "pros": [
+      "6000 mAh battery",
+      "Android 13 with promised Android 14"
+    ],
+    "cons": [
+      "Charging speed differs between sources (30 W or 33 W), so not recorded",
+      "India model differs from the global Moto G54"
+    ],
+    "startingPriceINR": null,
+    "variants": [
+      {
+        "label": "8 GB / 128 GB",
+        "priceINR": null
+      },
+      {
+        "label": "12 GB / 256 GB",
+        "priceINR": null
+      }
+    ],
+    "launchedOn": "2023-09-06",
+    "popularityRank": null,
+    "verifiedRating": null,
+    "status": "unknown",
+    "specs": {
+      "processor": "Dimensity 7020",
+      "processor_family": "MediaTek",
+      "display_in": 6.5,
+      "display_type": "IPS LCD",
+      "refresh_hz": 120,
+      "ram_gb": 8,
+      "storage_gb": 128,
+      "main_camera_mp": 50,
+      "battery_mah": 6000,
+      "has_5g": true,
+      "os": "Android"
+    },
+    "retailerIds": [
+      "amazon-in",
+      "flipkart"
+    ],
+    "source": {
+      "name": "Business Today: Moto G54 5G launched, top specs, features, price in India",
+      "url": "https://businesstoday.in/technology/story/moto-g54-5g-launched-top-specs-features-price-in-india-and-everything-else-you-need-to-know-397128-2023-09-06"
+    },
+    "sources": [
+      {
+        "covers": "India launch on 6 September 2023; Dimensity 7020; 8 GB/128 GB and 12 GB/256 GB; from Rs 15,999",
+        "sourceType": null,
+        "title": "Business Today: Moto G54 5G launched, top specs, features, price in India",
+        "url": "https://businesstoday.in/technology/story/moto-g54-5g-launched-top-specs-features-price-in-india-and-everything-else-you-need-to-know-397128-2023-09-06",
+        "checkedOn": "2026-12-28"
+      },
+      {
+        "covers": "Launched at Rs 15,999 on 6 September 2023 with a 6000 mAh battery",
+        "sourceType": "independent_publication",
+        "title": "India TV: Motorola expands G series, Moto G54 5G arrives in India",
+        "url": "https://www.indiatvnews.com/technology/news/motorola-expands-g-series-moto-g54-5g-arrives-in-india-at-rs-15999-2023-09-06-891056",
+        "checkedOn": "2026-12-28"
+      }
+    ],
+    "dataCompiledOn": "2026-12-28",
+    "retailerRatings": [],
+    "priceStatus": "unavailable"
   }
 ]
