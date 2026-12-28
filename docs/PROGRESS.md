@@ -38,6 +38,24 @@ NOT yet done: the public pages and components still read the bundled snapshot th
 - Browser checks of search, filters, comparison, wishlist, questionnaire and variant selection beyond route status codes.
 - Analytics event verification in a running browser session.
 
+## Catalogue expansion and images: blocked on verified sources (this execution)
+
+No products were added in this execution. Attempts to read official manufacturer pages failed:
+- Sony India WH-1000XM5 page: HTTP 403.
+- Logitech MX Master 3S page: HTTP 404 (the URL used may be wrong).
+- Valve Steam Deck page: fetched, but the specifications are loaded by script and were not in the returned HTML.
+- Google Pixel 8a specification page: HTTP 200 with no readable body (script-rendered).
+
+Search-engine results give press coverage, which is not enough to import a product, and the press reports disagreed on at least one launch date.
+
+Image work was not started for the same reason: no product had a verified source to attach an image to. Wikimedia Commons was reachable (HTTP 200), and the sharp library is already installed for WebP conversion.
+
+Repository note: the JSON source drops images (scripts/catalog/model.ts toCanonicalProduct), so repository-stored images need an explicit registry and a rule for the database path. That design is not implemented.
+
+Existing data to review: the source line of the existing audio records says the values are "compiled, not yet checked against the product page". Records include a starting price, retailer ratings and review counts. These need checking against dated sources before they stay on the public site.
+
+Next step: obtain pages that can be read (a pasted page text, a different manufacturer URL, or the Google Store or Sony product pages opened in a browser), then import one verified product per category with its images.
+
 ## Verification run on this phase
 
 - `npx tsc --noEmit`: passes.
