@@ -7,6 +7,7 @@ import { getProducts, buildRetailerListings, getBrandName, getCategory, getProdu
 import { formatDate, formatINR, formatPrice, formatValue } from "@/lib/format";
 import { hasVerifiedPrice } from "@/lib/public-catalogue";
 import { CATEGORY_CONFIG } from "@/lib/catalog";
+import { SOURCE_TYPE_LABELS } from "@/lib/source-management";
 import {
   ProductVisual,
   Breadcrumbs,
@@ -291,6 +292,31 @@ export default async function ProductPage({ params }: Params) {
         retailerRatings={product.retailerRatings}
         qualityRatings={product.qualityRatings}
       />
+
+      {product.sources.length > 0 && (
+        <section aria-labelledby="sources" className="mt-12">
+          <h2 id="sources" className="text-xl font-bold">Sources</h2>
+          <p className="mt-2 text-sm text-muted">
+            Where the details on this page come from. Each source states what it supports.
+          </p>
+          <ul className="mt-4 space-y-3">
+            {product.sources.map((source) => (
+              <li key={`${source.url}-${source.covers}`} className="rounded-lg border border-border p-4 text-sm">
+                <p className="font-semibold">
+                  <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline">
+                    {source.title}
+                  </a>
+                </p>
+                <p className="mt-1 text-muted">
+                  {source.sourceType ? SOURCE_TYPE_LABELS[source.sourceType] : "Source type not recorded"}
+                  {" · "}Supports: {source.covers}
+                  {" · "}Checked {formatDate(source.checkedOn)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section aria-labelledby="retailers" className="mt-12">
         <h2 className="text-xl font-bold">Where to buy</h2>

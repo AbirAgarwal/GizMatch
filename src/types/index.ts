@@ -65,6 +65,8 @@ export interface Variant {
 export interface SourceRecord {
   /** What this source supports, e.g. "release date", "specifications". */
   covers: string;
+  /** Classification of the source. Null for sources that were never classified. */
+  sourceType: "manufacturer" | "official_announcement" | "independent_publication" | null;
   title: string;
   url: string;
   /** Date the page was checked (YYYY-MM-DD). */
